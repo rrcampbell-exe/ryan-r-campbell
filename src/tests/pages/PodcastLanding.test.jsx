@@ -1,10 +1,22 @@
 import { PodcastLanding } from '../../pages'
-import { describe, expect, test } from 'vitest'
+import { afterEach, describe, expect, test, vi } from 'vitest'
 import { screen, render, fireEvent } from '@testing-library/react'
 import ContextAndRouterProvider from '../test-utils'
 
 describe('PodcastLanding', () => {
+  afterEach(() => window.history.replaceState(null, '', '/'))
+
+  test('opens the archive from a shared URL and restores the default URL', () => {
+    window.history.replaceState(null, '', '/podcasts?ref=test#writescast-network')
+    render(<ContextAndRouterProvider><PodcastLanding /></ContextAndRouterProvider>)
+    expect(screen.getByRole('tabpanel', { name: 'The Writescast Network' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('tab', { name: 'R: On Everything' }))
+    expect(window.location.hash).toBe('')
+    expect(window.location.search).toBe('?ref=test')
+  })
+
   test('default snapshot', () => {
+    vi.setSystemTime(new Date('2026-06-01T12:00:00Z')) // Stable copyright year
     const podcastLanding = render(
       <ContextAndRouterProvider>
         <PodcastLanding />

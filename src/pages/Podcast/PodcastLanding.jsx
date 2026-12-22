@@ -1,3 +1,5 @@
+import { PUBLICATION } from '../../constants/site'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { useState } from 'react'
 import { PageWrapper, SubNav, Loading, PodcastTeaser } from '../../components'
 import podcasts from '../../assets/podcasts/pinecast-podcasts'
@@ -5,7 +7,9 @@ import { useDocumentTitle } from '../../hooks'
 
 const PodcastLanding = () => {
   useDocumentTitle('Podcasts | Ryan R. Campbell')
-  const [activePodcast, setActivePodcast] = useState('r-on-everything')
+  const { hash, search } = useLocation()
+  const navigate = useNavigate()
+  const activePodcast = hash === '#writescast-network' ? 'writescast-network' : 'r-on-everything'
   const [episodesPage, setEpisodesPage] = useState(1)
   const [isLoaded, setIsLoaded] = useState(false)
   const episodesToDisplay = 9
@@ -24,7 +28,9 @@ const PodcastLanding = () => {
           { id: 'writescast-network', label: 'The Writescast Network' },
         ]}
         activeTab={activePodcast}
-        onTabChange={setActivePodcast}
+        onTabChange={(id) => {
+          if (id !== activePodcast) navigate({ search, hash: id === 'writescast-network' ? '#writescast-network' : '' })
+        }}
       />
       <main id='main-content' tabIndex={-1} className='Podcast'>
         {activePodcast === 'r-on-everything' ? (
@@ -42,12 +48,12 @@ const PodcastLanding = () => {
               <p><strong>Keep curious.</strong></p>
               <div className='Podcast__button-container'>
                 <a className='btn-primary' href='https://pnc.st/s/r-on-everything' target='_blank' rel='noopener noreferrer'>Subscribe now</a>
-                <a className='btn-secondary' href='https://www.r-on-everything.com/' target='_blank' rel='noopener noreferrer'>Visit R: On Everything</a>
+                <a className='btn-secondary' href={PUBLICATION} target='_blank' rel='noopener noreferrer'>Visit R: On Everything</a>
               </div>
             </div>
             <div className='Podcast__platform-container'>
-              <iframe src="https://pinecast.com/embed/player_playlist/r-on-everything?color.primary=%230D1B2E&amp;color.secondary=%23152642&amp;color.accent=%231E3552" seamless height={400} style={{ border: '2px solid #9E5E2F', borderRadius: '4px', padding: '8px' }} className="pinecast-embed pinecast-player" frameBorder="0" width="100%"></iframe>
-              <iframe src='https://pnc.st/s/r-on-everything/embed' seamless scrolling='no' height={40} className='pinecast-embed' frameBorder='0' width='100%'></iframe>
+              <iframe title="R: On Everything podcast player" src="https://pinecast.com/embed/player_playlist/r-on-everything?color.primary=%230D1B2E&amp;color.secondary=%23152642&amp;color.accent=%231E3552" seamless height={400} style={{ border: '2px solid #9E5E2F', borderRadius: '4px', padding: '8px' }} className="pinecast-embed pinecast-player" frameBorder="0" width="100%"></iframe>
+              <iframe title='Subscribe to R: On Everything' src='https://pnc.st/s/r-on-everything/embed' seamless scrolling='no' height={40} className='pinecast-embed' frameBorder='0' width='100%'></iframe>
             </div>
           </section>
         ) : (

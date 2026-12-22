@@ -20,7 +20,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
           <Route path='/about' element={<GeneralAbout />} />
           <Route path='/resume' element={<ResumePage />} />
           <Route path='/work' element={<WorkPage />} />
-          <Route path='/tech' element={<Navigate to={{ pathname: '/', hash: '#impact' }} replace />} />
+          <Route path='/tech' element={<Navigate to='/work#software-and-product' replace />} />
           <Route path='/:year/:month/:day/:slug/amp?' element={<SubstackRedirect />} />
           <Route path='/blog' element={<SubstackRedirect />} />
           <Route path='/blog/:tag?' element={<SubstackRedirect />} />
