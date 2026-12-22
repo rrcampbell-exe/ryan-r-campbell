@@ -42,11 +42,13 @@ The site brings together professional work and writing, books, podcast episodes,
 ### Install and run locally
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Vite prints the local development URL in the terminal when the server is ready.
+Vite prints the local URL when the server is ready. No local secrets are required. The dev server mounts the same `/api/latest-posts` handler as Vercel. The RSS feed and embedded players require network access. The static production preview serves only built assets.
+
+For agent-assisted work, start with [AGENTS.md](AGENTS.md). It maps common changes to their source files and describes how to verify them.
 
 ## Available commands
 
@@ -57,7 +59,12 @@ Vite prints the local development URL in the terminal when the server is ready.
 | `npm run preview` | Preview the production build locally |
 | `npm test -- --run` | Run the Vitest suite once |
 | `npm run coverage -- --run` | Run tests and generate V8 coverage reports |
-| `npm run lint` | Run ESLint; the configured script applies autofixes |
+| `npm run lint` | Check JavaScript and JSX without editing files |
+| `npm run lint:fix` | Apply available ESLint fixes |
+| `npm run typecheck` | Check TypeScript and TSX without emitting files. JavaScript is included for import resolution. |
+| `npm run check` | Run lint, type checking, tests with coverage and the production build |
+
+Run `npm run check` before handing off code changes. The GitHub Actions workflow runs the same command on pull requests and pushes to main. The Husky pre-push hook runs the test suite with coverage.
 
 Tests are in `src/tests/`, including tests for pages, components, utilities, and the latest-posts API.
 
@@ -99,3 +106,7 @@ Sun, Moon, External Link, Hamburger Menu, Robot, Close, Calendar, Light Bulb, Ch
 ## Contact
 
 For questions, bug reports, or feature suggestions, email [Ryan R. Campbell](mailto:campbell.ryan.r@gmail.com) or [contact him on GitHub](https://github.com/rrcampbell-exe/).
+
+## Forthcoming books
+
+Home and Books share the same forthcoming titles. Edit the entries in `src/constants/forthcoming-books.js`. Optional fields are `cover` (image URL), `relatedReading` (essay URL), and `href` (book URL).

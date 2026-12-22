@@ -161,5 +161,8 @@ archive/
 
 # Playwright / audit screenshots
 .playwright-mcp/
+.playwright-cli/
+playwright-report/
+test-results/
 .vercel
 .env*.local
