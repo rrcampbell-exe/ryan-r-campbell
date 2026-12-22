@@ -166,12 +166,12 @@ exports[`constants should match snapshots > builds 1`] = `
   },
   {
     "alt": "Cover art for the R: On Everything podcast",
-    "description": "I write and produce a podcast about technology, work, and culture.",
+    "description": "Through personal stories, research, and philosophical inquiry, I explore technology, work, culture, creativity, and the strange business of being human.",
     "isPodcast": true,
     "link": "/podcasts",
     "linkText": "Listen to the podcast",
     "logo": "./podcasts/r-on-everything-podcast-cover-art.png",
-    "teaser": "A podcast about technology, work, and culture.",
+    "teaser": "A podcast about staying curious.",
     "title": "R: On Everything",
   },
 ]

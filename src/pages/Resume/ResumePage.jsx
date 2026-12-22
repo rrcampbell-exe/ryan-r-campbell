@@ -13,7 +13,7 @@ import {
 const ResumePage = () => {
   useDocumentTitle('Résumé | Ryan R. Campbell')
   useMetaTags([
-    { type: 'name', name: 'description', content: 'Ryan R. Campbell is a Software Engineer III with experience in frontend applications, APIs, infrastructure, AI adoption research, teaching, and small business operations.' },
+    { type: 'name', name: 'description', content: 'Ryan R. Campbell has experience in software engineering, APIs, infrastructure, AI adoption research, teaching, and small business operations.' },
     { type: 'property', name: 'og:title', content: 'Résumé | Ryan R. Campbell' },
     { type: 'property', name: 'og:description', content: 'A résumé spanning client software, APIs, infrastructure, AI adoption, workshops, and business ownership.' },
     { type: 'property', name: 'twitter:title', content: 'Résumé | Ryan R. Campbell' },
@@ -29,7 +29,7 @@ const ResumePage = () => {
             <p className='section-label'>Résumé</p>
             <h1>Professional experience</h1>
             <p className='resume-hero__lede'>
-              In my current software engineering role, I&apos;ve shipped changes across web interfaces, APIs, and infrastructure. I&apos;ve also led research on AI adoption, taught workshops for designers and engineers, and facilitated panels for C-suite executives. Beyond my work as a software engineer, my background includes running a small business, teaching writing, and publishing.
+              My professional experience spans software engineering, enterprise AI adoption, education, publishing, and entrepreneurship. I&apos;ve built and modernized web applications, researched how people adopt new technologies, taught technical and nontechnical audiences, and helped organizations turn emerging capabilities into practical workflows.
             </p>
             <p className='resume-location'>Milwaukee, Wisconsin</p>
             <nav className='resume-hero__actions' aria-label='Professional links'>
@@ -148,10 +148,10 @@ const ResumePage = () => {
         <section id='get-in-touch' className='resume-section get-in-touch'>
           <div>
             <p className='section-label'>Get in touch</p>
-            <h2>I&apos;m interested in work that demands technical expertise, strategic thinking, and a multidisciplinary perspective.</h2>
+            <h2>Let’s talk.</h2>
           </div>
           <div>
-            <p>If you think there might be a fit, please reach out. I&apos;m happy to share more about my experience, approach, and perspective.</p>
+            <p>If you’re interested in discussing technology, AI adoption, teaching, or the intersection of these disciplines, I’d be happy to connect.</p>
             <button onClick={() => window.open('https://www.linkedin.com/in/ryan-r-campbell/', '_blank')}>
               Get in touch on LinkedIn
             </button>

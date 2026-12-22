@@ -14,7 +14,8 @@ describe('WorkPage', () => {
     expect(screen.getByRole('heading', { name: 'Selected work' })).toBeInTheDocument()
     expect(container.querySelector('.work-hero .section-label')).toHaveTextContent('Work')
     expect(container.querySelector('.work-hero__lede')).not.toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'View résumé' })).toHaveAttribute('href', '/resume')
+    expect(container.querySelector('.work-section').id).toBe('ai-adoption-and-teaching')
+    expect(within(container.querySelector('#public-projects')).getByRole('link', { name: 'View résumé' })).toHaveAttribute('href', '/resume')
     expect(within(container.querySelector('.work-hero__actions')).getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '/contact')
 
     expect(Array.from(container.querySelector('#software-and-product').querySelectorAll('.work-story')).map((story) => story.id)).toEqual([

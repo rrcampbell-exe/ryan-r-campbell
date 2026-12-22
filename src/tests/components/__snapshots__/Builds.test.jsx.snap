@@ -196,12 +196,12 @@ exports[`Builds > default snapshot 1`] = `
         <p
           class="build-tile__teaser"
         >
-          A podcast about technology, work, and culture.
+          A podcast about staying curious.
         </p>
         <p
           class="build-tile__desc"
         >
-          I write and produce a podcast about technology, work, and culture.
+          Through personal stories, research, and philosophical inquiry, I explore technology, work, culture, creativity, and the strange business of being human.
         </p>
         <p
           class="build-tile__tech"
