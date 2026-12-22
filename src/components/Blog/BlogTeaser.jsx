@@ -1,3 +1,4 @@
+import { PUBLICATION } from '../../constants/site'
 import { useEffect, useState } from 'react'
 import PropTypes from 'prop-types'
 import { formatDate } from '../../utils'
@@ -59,7 +60,7 @@ const BlogTeaser = ({
       {hasError && (
         <p role='alert'>
           Latest essays are unavailable right now.{' '}
-          {showFallbackArchiveLink && <a href='https://ryanrcampbell.substack.com/'>Browse the Substack archive.</a>}
+          {showFallbackArchiveLink && <a href={PUBLICATION}>Browse the Substack archive.</a>}
         </p>
       )}
       {teaserPosts.map((post) => (
@@ -68,7 +69,7 @@ const BlogTeaser = ({
             <h3>{post.title.rendered}</h3>
             {!isGeneralLandingPage && <span>Posted on {formatDate(post.date)}</span>}
             <p>{post.excerpt.rendered}</p>
-            <a href={post.link}>{isGeneralLandingPage ? 'Visit me on Substack here' : 'Read the full post'}</a>
+            <a href={post.link}>{isGeneralLandingPage ? 'Read the essay' : 'Read the full post'}</a>
             {!isGeneralLandingPage && <div className='content-post-underline' />}
           </div>
         </div>

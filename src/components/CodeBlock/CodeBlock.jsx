@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types'
 import { useState } from 'react'
 import { CopySVG, CheckmarkSVG } from '../../assets/svg'
 
@@ -26,3 +27,6 @@ export const CodeBlock = ({ code }) => {
     </div>
   )
 }
+
+CodeSpan.propTypes = { text: PropTypes.node }
+CodeBlock.propTypes = { code: PropTypes.string }

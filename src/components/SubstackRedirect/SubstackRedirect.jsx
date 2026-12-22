@@ -1,3 +1,4 @@
+import { PUBLICATION } from '../../constants/site'
 import { useEffect } from 'react'
 import { useParams } from 'react-router-dom'
 
@@ -6,11 +7,11 @@ const SubstackRedirect = () => {
 
   useEffect(() => {
     if (slug && slug !== 'all-blog-posts-now-on-substack') {
-      window.location.replace(`https://ryanrcampbell.substack.com/p/${slug}`)
+      window.location.replace(`${PUBLICATION}p/${slug}`)
     } else if (tag) {
-      window.location.replace(`https://ryanrcampbell.substack.com/t/${tag}`)
+      window.location.replace(`${PUBLICATION}t/${tag}`)
     } else {
-      window.location.replace('https://ryanrcampbell.substack.com')
+      window.location.replace(PUBLICATION)
     }
   }, [slug, tag])
 

@@ -1,4 +1,4 @@
-import React from 'react'
+import PropTypes from 'prop-types'
 import { CalendarSVG, LightBulbSVG, BullhornSVG } from '../../assets/svg'
 
 const NotificationBanner = ({ title, text, type, colorScheme }) => {
@@ -26,6 +26,13 @@ const NotificationBanner = ({ title, text, type, colorScheme }) => {
       </div>
     </div>
   )
+}
+
+NotificationBanner.propTypes = {
+  title: PropTypes.node,
+  text: PropTypes.node,
+  type: PropTypes.string,
+  colorScheme: PropTypes.string,
 }
 
 export default NotificationBanner

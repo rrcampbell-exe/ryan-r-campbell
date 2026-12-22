@@ -34,13 +34,15 @@ export const parseFeed = (xml, limit = 2) =>
   })
 
 export default async function handler(req, res) {
+  res.setHeader('Content-Type', 'application/json; charset=utf-8')
   try {
     const response = await fetch(FEED_URL)
     if (!response.ok) throw new Error(`Feed responded ${response.status}`)
     const posts = parseFeed(await response.text())
     res.setHeader('Cache-Control', 's-maxage=3600, stale-while-revalidate=86400')
-    res.status(200).json(posts)
+    res.end(JSON.stringify(posts))
   } catch (error) {
-    res.status(502).json({ error: 'Unable to load feed' })
+    res.statusCode = 502
+    res.end(JSON.stringify({ error: 'Unable to load feed' }))
   }
 }

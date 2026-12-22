@@ -1,4 +1,4 @@
-import React from 'react'
+import PropTypes from 'prop-types'
 import { useNavigate } from 'react-router-dom'
 
 const BlogTags = ({ tags, year, tagsQty }) => {
@@ -23,6 +23,12 @@ const BlogTags = ({ tags, year, tagsQty }) => {
       </div>
     </div>
   )
+}
+
+BlogTags.propTypes = {
+  tags: PropTypes.arrayOf(PropTypes.string),
+  year: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+  tagsQty: PropTypes.number,
 }
 
 export default BlogTags

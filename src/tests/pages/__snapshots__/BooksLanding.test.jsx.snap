@@ -18,7 +18,7 @@ exports[`BooksLanding > default snapshot 1`] = `
           class="Header"
         >
           <a
-            aria-label="Home"
+            aria-label="Home – Ryan R. Campbell, international book awards finalist"
             class="link wordmark-link"
             href="/"
           >
@@ -53,13 +53,13 @@ exports[`BooksLanding > default snapshot 1`] = `
             </a>
             <a
               class="header-nav__link"
-              href="/podcasts"
+              href="/books"
             >
-              listen
+              books
             </a>
             <a
               class="header-nav__link"
-              href="https://r-on-everything.com"
+              href="https://www.r-on-everything.com/"
               rel="noopener noreferrer"
               target="_blank"
             >
@@ -67,21 +67,15 @@ exports[`BooksLanding > default snapshot 1`] = `
             </a>
             <a
               class="header-nav__link"
-              href="/books"
+              href="/podcasts"
             >
-              books
+              listen
             </a>
             <a
               class="header-nav__link"
               href="/work"
             >
               work
-            </a>
-            <a
-              class="header-nav__link"
-              href="/resume"
-            >
-              résumé
             </a>
             <a
               class="header-nav__link"
@@ -183,6 +177,24 @@ exports[`BooksLanding > default snapshot 1`] = `
               class="section"
             >
               <a
+                href="#forthcoming"
+              >
+                Forthcoming
+              </a>
+            </div>
+            <div
+              class="section"
+            >
+              <a
+                href="#published-fiction"
+              >
+                Published Fiction
+              </a>
+            </div>
+            <div
+              class="section"
+            >
+              <a
                 href="#scambait"
               >
                 Scambait
@@ -244,6 +256,16 @@ exports[`BooksLanding > default snapshot 1`] = `
               class="SubNav__mobile-links"
             >
               <a
+                href="#forthcoming"
+              >
+                Forthcoming
+              </a>
+              <a
+                href="#published-fiction"
+              >
+                Published Fiction
+              </a>
+              <a
                 href="#scambait"
               >
                 Scambait
@@ -284,15 +306,66 @@ exports[`BooksLanding > default snapshot 1`] = `
           <header
             class="books-page-heading"
           >
-            <p
-              class="section-label"
-            >
-              Published works
-            </p>
             <h1>
               Books
             </h1>
           </header>
+          <section
+            aria-labelledby="forthcoming-title"
+            class="forthcoming"
+            id="forthcoming"
+          >
+            <p
+              class="section-label"
+            >
+              Forthcoming in 2027
+            </p>
+            <h2
+              id="forthcoming-title"
+            >
+              Two books about the way we work.
+            </h2>
+            <div
+              class="forthcoming__titles"
+            >
+              <article>
+                <h3>
+                  <cite>
+                    The Cosmically Conscious Corporation
+                  </cite>
+                </h3>
+                <p>
+                  What changes when a business takes seriously its place in a world larger than itself? An exploration of purpose, perspective, and the responsibilities organizations have to the people and communities whose lives they shape.
+                </p>
+                <a
+                  href="https://www.r-on-everything.com/p/what-happens-after-we-look-up"
+                >
+                  Read the related essay →
+                </a>
+              </article>
+              <article>
+                <h3>
+                  <cite>
+                    Make AI Earn Its Place
+                  </cite>
+                </h3>
+                <p>
+                  Before we ask artificial intelligence to solve a problem, how certain are we that we’ve identified the right one? A practical guide to making better decisions about when, why, and how to use AI.
+                </p>
+              </article>
+            </div>
+            <a
+              class="btn-secondary"
+              href="https://www.r-on-everything.com/subscribe"
+            >
+              Get publication updates through R: On Everything
+            </a>
+          </section>
+          <h2
+            id="published-fiction"
+          >
+            Published fiction
+          </h2>
           <div>
             <div
               class="section-wrapper book-section"
@@ -1664,7 +1737,8 @@ exports[`BooksLanding > default snapshot 1`] = `
               <p
                 class="footer-tagline"
               >
-                software engineer & author.
+                author & technologist
+                .
               </p>
             </div>
             <nav
@@ -1686,14 +1760,14 @@ exports[`BooksLanding > default snapshot 1`] = `
                 </li>
                 <li>
                   <a
-                    href="/about"
+                    href="/books"
                   >
-                    About
+                    Books
                   </a>
                 </li>
                 <li>
                   <a
-                    href="https://r-on-everything.com"
+                    href="https://www.r-on-everything.com/"
                     rel="noopener noreferrer"
                     target="_blank"
                   >
@@ -1709,16 +1783,23 @@ exports[`BooksLanding > default snapshot 1`] = `
                 </li>
                 <li>
                   <a
-                    href="/books"
+                    href="/work"
                   >
-                    Books
+                    Work
                   </a>
                 </li>
                 <li>
                   <a
-                    href="/work"
+                    href="/about"
                   >
-                    Work
+                    About
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/contact"
+                  >
+                    Contact
                   </a>
                 </li>
                 <li>
@@ -1732,14 +1813,7 @@ exports[`BooksLanding > default snapshot 1`] = `
                   <a
                     href="/ai"
                   >
-                    AI
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/contact"
-                  >
-                    Contact
+                    AI Philosophy
                   </a>
                 </li>
               </ul>
@@ -1764,15 +1838,6 @@ exports[`BooksLanding > default snapshot 1`] = `
                 </li>
                 <li>
                   <a
-                    href="https://ryanrcampbell.substack.com"
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    Substack
-                  </a>
-                </li>
-                <li>
-                  <a
                     href="https://github.com/rrcampbell-exe"
                     rel="noopener noreferrer"
                     target="_blank"
@@ -1781,39 +1846,6 @@ exports[`BooksLanding > default snapshot 1`] = `
                   </a>
                 </li>
               </ul>
-            </div>
-            <div
-              class="footer-contact"
-            >
-              <span
-                class="footer-nav-label"
-              >
-                Contact (Gmail)
-              </span>
-              <div
-                class="footer-contact__grid"
-              >
-                <div>
-                  <p
-                    class="footer-contact__label"
-                  >
-                    professional
-                  </p>
-                  <p>
-                    campbell.ryan.r
-                  </p>
-                </div>
-                <div>
-                  <p
-                    class="footer-contact__label"
-                  >
-                    authorly
-                  </p>
-                  <p>
-                    rrcampbellwrites
-                  </p>
-                </div>
-              </div>
             </div>
           </div>
           <div
@@ -1843,7 +1875,7 @@ exports[`BooksLanding > default snapshot 1`] = `
         class="Header"
       >
         <a
-          aria-label="Home"
+          aria-label="Home – Ryan R. Campbell, international book awards finalist"
           class="link wordmark-link"
           href="/"
         >
@@ -1878,13 +1910,13 @@ exports[`BooksLanding > default snapshot 1`] = `
           </a>
           <a
             class="header-nav__link"
-            href="/podcasts"
+            href="/books"
           >
-            listen
+            books
           </a>
           <a
             class="header-nav__link"
-            href="https://r-on-everything.com"
+            href="https://www.r-on-everything.com/"
             rel="noopener noreferrer"
             target="_blank"
           >
@@ -1892,21 +1924,15 @@ exports[`BooksLanding > default snapshot 1`] = `
           </a>
           <a
             class="header-nav__link"
-            href="/books"
+            href="/podcasts"
           >
-            books
+            listen
           </a>
           <a
             class="header-nav__link"
             href="/work"
           >
             work
-          </a>
-          <a
-            class="header-nav__link"
-            href="/resume"
-          >
-            résumé
           </a>
           <a
             class="header-nav__link"
@@ -2008,6 +2034,24 @@ exports[`BooksLanding > default snapshot 1`] = `
             class="section"
           >
             <a
+              href="#forthcoming"
+            >
+              Forthcoming
+            </a>
+          </div>
+          <div
+            class="section"
+          >
+            <a
+              href="#published-fiction"
+            >
+              Published Fiction
+            </a>
+          </div>
+          <div
+            class="section"
+          >
+            <a
               href="#scambait"
             >
               Scambait
@@ -2069,6 +2113,16 @@ exports[`BooksLanding > default snapshot 1`] = `
             class="SubNav__mobile-links"
           >
             <a
+              href="#forthcoming"
+            >
+              Forthcoming
+            </a>
+            <a
+              href="#published-fiction"
+            >
+              Published Fiction
+            </a>
+            <a
               href="#scambait"
             >
               Scambait
@@ -2109,15 +2163,66 @@ exports[`BooksLanding > default snapshot 1`] = `
         <header
           class="books-page-heading"
         >
-          <p
-            class="section-label"
-          >
-            Published works
-          </p>
           <h1>
             Books
           </h1>
         </header>
+        <section
+          aria-labelledby="forthcoming-title"
+          class="forthcoming"
+          id="forthcoming"
+        >
+          <p
+            class="section-label"
+          >
+            Forthcoming in 2027
+          </p>
+          <h2
+            id="forthcoming-title"
+          >
+            Two books about the way we work.
+          </h2>
+          <div
+            class="forthcoming__titles"
+          >
+            <article>
+              <h3>
+                <cite>
+                  The Cosmically Conscious Corporation
+                </cite>
+              </h3>
+              <p>
+                What changes when a business takes seriously its place in a world larger than itself? An exploration of purpose, perspective, and the responsibilities organizations have to the people and communities whose lives they shape.
+              </p>
+              <a
+                href="https://www.r-on-everything.com/p/what-happens-after-we-look-up"
+              >
+                Read the related essay →
+              </a>
+            </article>
+            <article>
+              <h3>
+                <cite>
+                  Make AI Earn Its Place
+                </cite>
+              </h3>
+              <p>
+                Before we ask artificial intelligence to solve a problem, how certain are we that we’ve identified the right one? A practical guide to making better decisions about when, why, and how to use AI.
+              </p>
+            </article>
+          </div>
+          <a
+            class="btn-secondary"
+            href="https://www.r-on-everything.com/subscribe"
+          >
+            Get publication updates through R: On Everything
+          </a>
+        </section>
+        <h2
+          id="published-fiction"
+        >
+          Published fiction
+        </h2>
         <div>
           <div
             class="section-wrapper book-section"
@@ -3489,7 +3594,8 @@ exports[`BooksLanding > default snapshot 1`] = `
             <p
               class="footer-tagline"
             >
-              software engineer & author.
+              author & technologist
+              .
             </p>
           </div>
           <nav
@@ -3511,14 +3617,14 @@ exports[`BooksLanding > default snapshot 1`] = `
               </li>
               <li>
                 <a
-                  href="/about"
+                  href="/books"
                 >
-                  About
+                  Books
                 </a>
               </li>
               <li>
                 <a
-                  href="https://r-on-everything.com"
+                  href="https://www.r-on-everything.com/"
                   rel="noopener noreferrer"
                   target="_blank"
                 >
@@ -3534,16 +3640,23 @@ exports[`BooksLanding > default snapshot 1`] = `
               </li>
               <li>
                 <a
-                  href="/books"
+                  href="/work"
                 >
-                  Books
+                  Work
                 </a>
               </li>
               <li>
                 <a
-                  href="/work"
+                  href="/about"
                 >
-                  Work
+                  About
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/contact"
+                >
+                  Contact
                 </a>
               </li>
               <li>
@@ -3557,14 +3670,7 @@ exports[`BooksLanding > default snapshot 1`] = `
                 <a
                   href="/ai"
                 >
-                  AI
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/contact"
-                >
-                  Contact
+                  AI Philosophy
                 </a>
               </li>
             </ul>
@@ -3589,15 +3695,6 @@ exports[`BooksLanding > default snapshot 1`] = `
               </li>
               <li>
                 <a
-                  href="https://ryanrcampbell.substack.com"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  Substack
-                </a>
-              </li>
-              <li>
-                <a
                   href="https://github.com/rrcampbell-exe"
                   rel="noopener noreferrer"
                   target="_blank"
@@ -3606,39 +3703,6 @@ exports[`BooksLanding > default snapshot 1`] = `
                 </a>
               </li>
             </ul>
-          </div>
-          <div
-            class="footer-contact"
-          >
-            <span
-              class="footer-nav-label"
-            >
-              Contact (Gmail)
-            </span>
-            <div
-              class="footer-contact__grid"
-            >
-              <div>
-                <p
-                  class="footer-contact__label"
-                >
-                  professional
-                </p>
-                <p>
-                  campbell.ryan.r
-                </p>
-              </div>
-              <div>
-                <p
-                  class="footer-contact__label"
-                >
-                  authorly
-                </p>
-                <p>
-                  rrcampbellwrites
-                </p>
-              </div>
-            </div>
           </div>
         </div>
         <div

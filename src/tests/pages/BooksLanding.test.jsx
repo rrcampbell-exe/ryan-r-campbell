@@ -5,6 +5,7 @@ import ContextAndRouterProvider from '../test-utils'
 
 describe('BooksLanding', () => {
   test('default snapshot', () => {
+    vi.setSystemTime(new Date('2026-06-01T12:00:00Z')) // Stable copyright year
     const booksLanding = render(
       <ContextAndRouterProvider>
         <BooksLanding />
@@ -32,7 +33,7 @@ describe('BooksLanding', () => {
 
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
     expect(screen.getByRole('heading', { name: 'Books', level: 1 })).toBeInTheDocument()
-    expect(screen.getByText('Published works')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'Published fiction' })).toBeInTheDocument()
     await waitFor(() => expect(document.title).toBe('Books | Ryan R. Campbell'))
   })
 
@@ -109,9 +110,9 @@ describe('BooksLanding', () => {
   
     // Simulate a click event on the button, verify correct URL is opened
     fireEvent.click(imminentDawnLearnMoreButton)
-    expect(window.open).toHaveBeenCalledWith('https://ryanrcampbell.substack.com/p/what-happened-to-the-empathy-series', '_blank')
+    expect(window.open).toHaveBeenCalledWith('https://www.r-on-everything.com/p/what-happened-to-the-empathy-series', '_blank')
 
     fireEvent.click(mourningDoveLearnMoreButton)
-    expect(window.open).toHaveBeenCalledWith('https://ryanrcampbell.substack.com/p/what-happened-to-the-empathy-series', '_blank')
+    expect(window.open).toHaveBeenCalledWith('https://www.r-on-everything.com/p/what-happened-to-the-empathy-series', '_blank')
   })
 })

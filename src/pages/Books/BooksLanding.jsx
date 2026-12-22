@@ -1,3 +1,5 @@
+import { PUBLICATION } from '../../constants/site'
+import ForthcomingBooks from '../../components/Books/ForthcomingBooks'
 import { SubNav, Reviews, PageWrapper } from '../../components'
 import { books, featuredIn, awards } from '../../constants'
 import Tilt from 'react-parallax-tilt'
@@ -6,16 +8,19 @@ import { useDocumentTitle } from '../../hooks'
 const BooksLanding = () => {
   useDocumentTitle('Books | Ryan R. Campbell')
 
+  const sections = ['forthcoming', 'published-fiction', ...books.map(book => book.id), 'featured-in', 'awards']
+
   return (
     <PageWrapper pageTitle='international book awards finalist'>
-      <SubNav sections={['scambait', 'and-ampersand', 'imminent-dawn', 'mourning-dove', 'featured-in', 'awards']} />
+      <SubNav sections={sections} />
       <main id='main-content' tabIndex={-1} className='Books-landing'>
         <header className='books-page-heading'>
-          <p className='section-label'>Published works</p>
           <h1>Books</h1>
         </header>
-        {books.map((book, index) => (
-          <div key={index}>
+        <ForthcomingBooks />
+        <h2 id='published-fiction'>Published fiction</h2>
+        {books.map((book) => (
+          <div key={book.id}>
             <div id={book.id} className='section-wrapper book-section'>
                 {book.cover && <div className='book-wrapper'>
                   <div
@@ -52,7 +57,7 @@ const BooksLanding = () => {
                 <div className='book-cta-button-container'>
                   {book.readMoreLink && <button data-testid={book.id} onClick={() => window.open(`${book.readMoreLink}`, '_blank')}>Read a sample</button>}
                   {book.buyLink && <button data-testid={book.buyLink} onClick={() => window.open(`${book.buyLink}`, '_blank')}>Buy this book</button>}
-                  {book.disclaimer && <button data-testid={`${book.id}-disclaimer`}onClick={() => window.open('https://ryanrcampbell.substack.com/p/what-happened-to-the-empathy-series', '_blank')}>Learn more</button>}
+                  {book.disclaimer && <button data-testid={`${book.id}-disclaimer`} onClick={() => window.open(PUBLICATION + 'p/what-happened-to-the-empathy-series', '_blank')}>Learn more</button>}
                 </div>
               </div>
             </div>

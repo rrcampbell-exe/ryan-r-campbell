@@ -1,18 +1,7 @@
 import { useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { HamburgerIcon, CloseSVG } from '../../assets/svg'
-
-const NAV_LINKS = [
-  { to: '/',        label: 'home' },
-  { to: '/podcasts', label: 'listen' },
-  { href: 'https://ryanrcampbell.substack.com', label: 'read' },
-  { to: '/books',   label: 'books' },
-  { to: '/work',    label: 'work' },
-  { to: '/about',   label: 'about' },
-  { to: '/resume',   label: 'résumé' },
-  { to: '/ai',      label: 'AI' },
-  { to: '/contact', label: 'contact' },
-]
+import { NAV_LINKS } from '../../constants/site'
 
 const HamburgerMenu = () => {
   const [menuIsOpen, setMenuIsOpen] = useState(false)
@@ -52,6 +41,17 @@ const HamburgerMenu = () => {
             className='menu-content'
             aria-label='Site navigation'
             onKeyDown={(event) => {
+              if (event.key === 'Tab') {
+                const first = event.currentTarget.querySelector('button')
+                const last = event.currentTarget.querySelector('a:last-child')
+                if (event.shiftKey && event.target === first) {
+                  event.preventDefault()
+                  last.focus()
+                } else if (!event.shiftKey && event.target === last) {
+                  event.preventDefault()
+                  first.focus()
+                }
+              }
               if (event.key === 'Escape') {
                 event.preventDefault()
                 closeMenu()
@@ -61,6 +61,7 @@ const HamburgerMenu = () => {
             <div className='icon-container'>
               <button
                 type='button'
+                autoFocus
                 className='menu-close-button'
                 onClick={closeMenu}
                 data-testid='close-button'

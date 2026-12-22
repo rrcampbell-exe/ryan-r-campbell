@@ -21,7 +21,7 @@ describe('HamburgerMenu', () => {
 
     expect(queryByRole('navigation', { name: 'Site navigation' })).not.toBeInTheDocument()
   })
-  test('should have eight link components', () => {
+  test('shows the primary links in order', () => {
     const { getAllByRole, getByRole } = render(
       <ContextAndRouterProvider>
         <HamburgerMenu />
@@ -29,7 +29,7 @@ describe('HamburgerMenu', () => {
     )
     fireEvent.click(getByRole('button', { name: 'Open navigation menu' }))
     const links = getAllByRole('link')
-    expect(links.length).toBe(9)
+    expect(links.map(link => link.textContent)).toEqual(['home', 'books', 'read', 'listen', 'work', 'about', 'contact'])
   })
   test('should show the active link', () => {
     const { getAllByRole, getByRole } = render(

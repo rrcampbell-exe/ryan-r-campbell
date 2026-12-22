@@ -1,25 +1,33 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import { resolve } from 'path'
+import { resolve } from 'node:path'
+import latestPosts from './api/latest-posts.js'
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    {
+      name: 'local-latest-posts',
+      configureServer(server) {
+        server.middlewares.use('/api/latest-posts', latestPosts)
+      },
+    },
+  ],
   resolve: {
     alias: {
-      '@': resolve(__dirname, 'src'),
-      '@components': resolve(__dirname, 'src/components'),
-      '@constants': resolve(__dirname, 'src/constants'),
-      '@assets': resolve(__dirname, 'src/assets'),
-      '@pages': resolve(__dirname, 'src/pages'),
-      '@utils': resolve(__dirname, 'src/utils'),
-      '@hooks': resolve(__dirname, 'src/hooks'),
+      '@': resolve(import.meta.dirname, 'src'),
+      '@components': resolve(import.meta.dirname, 'src/components'),
+      '@constants': resolve(import.meta.dirname, 'src/constants'),
+      '@assets': resolve(import.meta.dirname, 'src/assets'),
+      '@pages': resolve(import.meta.dirname, 'src/pages'),
+      '@utils': resolve(import.meta.dirname, 'src/utils'),
+      '@hooks': resolve(import.meta.dirname, 'src/hooks'),
     },
   },
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/tests/setup.js'],
-    testMatch: ['./tests/**/*.test.js'],
     globals: true,
     coverage: {
       provider: 'v8',

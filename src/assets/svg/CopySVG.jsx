@@ -1,5 +1,4 @@
-import React from 'react'
-
+import PropTypes from 'prop-types'
 const CopySVG = ({ className }) => {
   return (
       <svg width="15px " height="15px" viewBox="0 0 24 24" fill="#ffffff" xmlns="http://www.w3.org/2000/svg" className={className}>
@@ -7,6 +6,10 @@ const CopySVG = ({ className }) => {
         <path d="M6 3H16C16.5523 3 17 2.55228 17 2C17 1.44772 16.5523 1 16 1H6C4.34315 1 3 2.34315 3 4V18C3 18.5523 3.44772 19 4 19C4.55228 19 5 18.5523 5 18V4C5 3.44772 5.44772 3 6 3Z" fill="ffffff"/>
       </svg>
   )
+}
+
+CopySVG.propTypes = {
+  className: PropTypes.string,
 }
 
 export default CopySVG

@@ -286,7 +286,7 @@ exports[`AboutContents > LongStory default snapshot 1`] = `
       <p>
         Yup, there was no keeping me away from those novels I'd been working on. Despite the daily grind, I'd still been at the hustle: getting up early to write before work, writing on my lunch breaks, writing when I got home, still attending those critique groups on the weekends... the list goes on. It's also during this window that I founded 
         <a
-          href="/podcasts"
+          href="/podcasts#writescast-network"
         >
           the Writescast Network
         </a>
@@ -443,18 +443,18 @@ exports[`AboutContents > LongStory default snapshot 1`] = `
         
             
         <p>
-          But, just as I dedicated myself to getting the absolute most out of my bootcamp experience, I embraced the challenges of my new career as well, all while finding ways to apply my skill set from publishing in the software engineering space. After only seven months as an associate engineer, my commitment to squashing security vulnerabilities, developing documentation for Kubernetes namespace migrations, and starting a company-internal podcast to improve cross-functional communication had earned me a promotion (more on what I've done in the software engineering space can be found in the "boasts" section of 
+          But, just as I dedicated myself to getting the absolute most out of my bootcamp experience, I embraced the challenges of my new career as well, all while finding ways to apply my skill set from publishing in the software engineering space. After only seven months as an associate engineer, my commitment to squashing security vulnerabilities, developing documentation for Kubernetes namespace migrations, and starting a company-internal podcast to improve cross-functional communication had earned me a promotion. Curious about what came next? Here’s a bit more about 
           <a
-            href="/#impact"
+            href="/work#software-and-product"
           >
-            the tech hub
+            the software I’ve helped build
           </a>
-          ).
+          .
         </p>
         
             
         <p>
-          In my current role, I continue to complement my burgeoning technical repetoire with skills from my past by speaking at company events, representing my teams in Hackathon presentations, and writing on tech topics for the company-internal blog. That work now also includes a strong focus on 
+          In my current role, I continue to complement my burgeoning technical repertoire with skills from my past by speaking at company events, representing my teams in Hackathon presentations, and writing on tech topics for the company-internal blog. That work now also includes a strong focus on 
           <a
             href="/ai"
           >
@@ -534,13 +534,13 @@ exports[`AboutContents > ShortStory default snapshot 1`] = `
       <p>
         It's in following that sense of wonder that I've been most comfortable over the years. Whether interviewing dozens (a hundred? more?) of authors and publishing professionals for 
         <a
-          href="/podcasts"
+          href="/podcasts#writescast-network"
         >
           the Writescast Network
         </a>
         , immersing myself in the 
         <a
-          href="/author"
+          href="/books"
         >
           writing of another manuscript
         </a>

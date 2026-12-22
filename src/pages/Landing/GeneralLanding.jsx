@@ -1,3 +1,5 @@
+import { PROFESSIONAL_TITLE, PUBLICATION } from '../../constants/site'
+import ForthcomingBooks from '../../components/Books/ForthcomingBooks'
 import { Link, useNavigate } from 'react-router-dom'
 import { useState } from 'react'
 import { Books, BlogTeaser, PageWrapper } from '../../components'
@@ -5,39 +7,44 @@ import { useDocumentTitle, useMetaTags } from '../../hooks'
 import ReactModal from 'react-modal'
 import PropTypes from 'prop-types'
 
+const description = 'Ryan R. Campbell is an author and technologist exploring work, creativity, and the strange business of being human. He hosts R: On Everything.'
+
 const GeneralLanding = ({ pageNotFound }) => {
   const navigate = useNavigate()
   const [latestEssayLink, setLatestEssayLink] = useState(null)
   useDocumentTitle('Ryan R. Campbell')
   useMetaTags([
-    { type: 'name', name: 'description', content: 'Ryan R. Campbell works across software engineering, product development, AI adoption, and writing.' },
+    { type: 'name', name: 'description', content: description },
     { type: 'property', name: 'og:title', content: 'Ryan R. Campbell' },
-    { type: 'property', name: 'og:description', content: 'Ryan R. Campbell works across software engineering, product development, AI adoption, and writing.' },
+    { type: 'property', name: 'og:description', content: description },
     { type: 'property', name: 'twitter:title', content: 'Ryan R. Campbell' },
-    { type: 'property', name: 'twitter:description', content: 'Ryan R. Campbell works across software engineering, product development, AI adoption, and writing.' },
+    { type: 'property', name: 'twitter:description', content: description },
   ])
 
   return (
-    <PageWrapper pageTitle='Software Engineer & Author'>
+    <PageWrapper pageTitle={PROFESSIONAL_TITLE}>
 
       <main id='main-content' tabIndex={-1} className='General-landing'>
         <section className='editorial-hero'>
           <div className='editorial-hero__copy'>
             <h1>Ryan R. Campbell</h1>
             <p className='editorial-hero__lede'>
-              My work moves between technology, writing, teaching, and the strange business of being human.
+              I&apos;m an author and technologist exploring work, creativity, and the strange business of being human.
+            </p>
+            <p className='editorial-hero__lede'>
+              I write fiction and nonfiction, host <em>R: On Everything</em>, and help organizations make thoughtful use of artificial intelligence.
             </p>
             <div className='editorial-hero__actions'>
-              <Link to='/podcasts' className='btn-primary'>Listen to the podcast</Link>
+              <Link to='/books' className='btn-primary'>Explore my books</Link>
+              <Link to='/podcasts' className='btn-secondary'>Listen to the podcast</Link>
               <a
-                href={latestEssayLink || 'https://ryanrcampbell.substack.com/'}
+                href={latestEssayLink || PUBLICATION}
                 target='_blank'
                 rel='noopener noreferrer'
-                className='btn-secondary'
+                className='text-link'
               >
-                Read the latest essay
+                Read my latest essay
               </a>
-              <Link to='/work' className='text-link'>Explore my work →</Link>
             </div>
           </div>
           <div className='editorial-hero__art'>
@@ -45,19 +52,14 @@ const GeneralLanding = ({ pageNotFound }) => {
           </div>
         </section>
 
+        <ForthcomingBooks />
+
         <section className='editorial-feature'>
-          <div className='editorial-section-heading'>
-            <div>
-              <p className='section-label'>R: On Everything</p>
-              <h2>A podcast about staying curious.</h2>
-            </div>
-            <p>Each episode follows a question wherever it leads, looking for the possibilities hiding between easy extremes.</p>
-          </div>
           <div className='editorial-feature__grid'>
             <div className='editorial-feature__copy'>
-              <h3>R: On Everything</h3>
-              <p>In an ever-changing world, staying human requires more than keeping up. It requires paying attention to what&apos;s changing us.</p>
-              <p>Blending personal stories, research, and philosophical inquiry, the show asks how we might live, work, and create with greater curiosity and agency.</p>
+              <p className='section-label'>Podcast</p>
+              <h2>R: On Everything</h2>
+              <p>Each episode follows a question wherever it leads, looking for the possibilities hiding between easy extremes.</p>
               <Link to='/podcasts' className='text-link'>Explore the podcast →</Link>
             </div>
             <iframe title='R: On Everything podcast player' src='https://pinecast.com/embed/player_playlist/r-on-everything?color.primary=%230D1B2E&amp;color.secondary=%23152642&amp;color.accent=%231E3552' height='320' frameBorder='0' width='100%' />
@@ -81,21 +83,21 @@ const GeneralLanding = ({ pageNotFound }) => {
             <iframe
               className='editorial-writing__embed'
               title='Subscribe to Ryan R. Campbell&apos;s blog'
-              src='https://www.r-on-everything.com/embed?transparent=1&light=1'
+              src={PUBLICATION + 'embed?transparent=1&light=1'}
               width='480'
               height='320'
               frameBorder='0'
               scrolling='no'
             />
           </div>
-          <a href='https://ryanrcampbell.substack.com' target='_blank' rel='noopener noreferrer' className='editorial-section-link text-link'>Read more on Substack →</a>
+          <a href={PUBLICATION} target='_blank' rel='noopener noreferrer' className='editorial-section-link text-link'>Browse all essays →</a>
         </section>
 
         <section className='editorial-books'>
           <div className='editorial-section-heading'>
             <div>
               <p className='section-label'>Books</p>
-              <h2>Stories and the work behind the questions.</h2>
+              <h2>Fiction for a curious world.</h2>
             </div>
           </div>
           <Books hideEmpathy />
@@ -104,10 +106,10 @@ const GeneralLanding = ({ pageNotFound }) => {
 
         <section className='editorial-work-note'>
           <p className='section-label'>Selected work</p>
-          <h2>Software, research, teaching, and independent projects.</h2>
+          <h2>Research, teaching, software, and independent projects.</h2>
           <nav className='editorial-work-note__links' aria-label='Selected work examples'>
-            <Link to='/work#money-movement-application-migration' className='text-link'>Financial software migration →</Link>
             <Link to='/work#ai-adoption-survey' className='text-link'>AI adoption research →</Link>
+            <Link to='/work#money-movement-application-migration' className='text-link'>Financial software migration →</Link>
             <Link to='/work#public-projects' className='text-link'>Independent projects →</Link>
           </nav>
         </section>

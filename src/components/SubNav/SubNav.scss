@@ -55,6 +55,10 @@
     white-space: nowrap;
     scrollbar-width: none;
 
+    @media (max-width: 1300px) {
+      gap: var(--space-4);
+    }
+
     &::-webkit-scrollbar { display: none; }
   }
 

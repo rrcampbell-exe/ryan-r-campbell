@@ -59,7 +59,7 @@ describe('BlogTeaser', () => {
     expect(await screen.findByRole('heading', { name: 'Latest essay' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Previous essay' })).toBeInTheDocument()
     expect(screen.getByText('The latest essay excerpt.')).toBeInTheDocument()
-    expect(screen.getAllByRole('link', { name: 'Visit me on Substack here' })[0]).toHaveAttribute('href', feedPosts[0].link)
+    expect(screen.getAllByRole('link', { name: 'Read the essay' })[0]).toHaveAttribute('href', feedPosts[0].link)
     expect(fetch).toHaveBeenCalledWith('/api/latest-posts')
   })
 
@@ -94,6 +94,6 @@ describe('BlogTeaser', () => {
     renderTeaser()
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Latest essays are unavailable right now.')
-    expect(screen.getByRole('link', { name: 'Browse the Substack archive.' })).toHaveAttribute('href', 'https://ryanrcampbell.substack.com/')
+    expect(screen.getByRole('link', { name: 'Browse the Substack archive.' })).toHaveAttribute('href', 'https://www.r-on-everything.com/')
   })
 })

@@ -47,13 +47,13 @@ exports[`PageWrapper > default snapshot 1`] = `
             </a>
             <a
               class="header-nav__link"
-              href="/podcasts"
+              href="/books"
             >
-              listen
+              books
             </a>
             <a
               class="header-nav__link"
-              href="https://r-on-everything.com"
+              href="https://www.r-on-everything.com/"
               rel="noopener noreferrer"
               target="_blank"
             >
@@ -61,21 +61,15 @@ exports[`PageWrapper > default snapshot 1`] = `
             </a>
             <a
               class="header-nav__link"
-              href="/books"
+              href="/podcasts"
             >
-              books
+              listen
             </a>
             <a
               class="header-nav__link"
               href="/work"
             >
               work
-            </a>
-            <a
-              class="header-nav__link"
-              href="/resume"
-            >
-              résumé
             </a>
             <a
               class="header-nav__link"
@@ -198,7 +192,8 @@ exports[`PageWrapper > default snapshot 1`] = `
               <p
                 class="footer-tagline"
               >
-                software engineer & author.
+                author & technologist
+                .
               </p>
             </div>
             <nav
@@ -220,14 +215,14 @@ exports[`PageWrapper > default snapshot 1`] = `
                 </li>
                 <li>
                   <a
-                    href="/about"
+                    href="/books"
                   >
-                    About
+                    Books
                   </a>
                 </li>
                 <li>
                   <a
-                    href="https://r-on-everything.com"
+                    href="https://www.r-on-everything.com/"
                     rel="noopener noreferrer"
                     target="_blank"
                   >
@@ -243,16 +238,23 @@ exports[`PageWrapper > default snapshot 1`] = `
                 </li>
                 <li>
                   <a
-                    href="/books"
+                    href="/work"
                   >
-                    Books
+                    Work
                   </a>
                 </li>
                 <li>
                   <a
-                    href="/work"
+                    href="/about"
                   >
-                    Work
+                    About
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/contact"
+                  >
+                    Contact
                   </a>
                 </li>
                 <li>
@@ -266,14 +268,7 @@ exports[`PageWrapper > default snapshot 1`] = `
                   <a
                     href="/ai"
                   >
-                    AI
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/contact"
-                  >
-                    Contact
+                    AI Philosophy
                   </a>
                 </li>
               </ul>
@@ -298,15 +293,6 @@ exports[`PageWrapper > default snapshot 1`] = `
                 </li>
                 <li>
                   <a
-                    href="https://ryanrcampbell.substack.com"
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    Substack
-                  </a>
-                </li>
-                <li>
-                  <a
                     href="https://github.com/rrcampbell-exe"
                     rel="noopener noreferrer"
                     target="_blank"
@@ -315,39 +301,6 @@ exports[`PageWrapper > default snapshot 1`] = `
                   </a>
                 </li>
               </ul>
-            </div>
-            <div
-              class="footer-contact"
-            >
-              <span
-                class="footer-nav-label"
-              >
-                Contact (Gmail)
-              </span>
-              <div
-                class="footer-contact__grid"
-              >
-                <div>
-                  <p
-                    class="footer-contact__label"
-                  >
-                    professional
-                  </p>
-                  <p>
-                    campbell.ryan.r
-                  </p>
-                </div>
-                <div>
-                  <p
-                    class="footer-contact__label"
-                  >
-                    authorly
-                  </p>
-                  <p>
-                    rrcampbellwrites
-                  </p>
-                </div>
-              </div>
             </div>
           </div>
           <div
@@ -406,13 +359,13 @@ exports[`PageWrapper > default snapshot 1`] = `
           </a>
           <a
             class="header-nav__link"
-            href="/podcasts"
+            href="/books"
           >
-            listen
+            books
           </a>
           <a
             class="header-nav__link"
-            href="https://r-on-everything.com"
+            href="https://www.r-on-everything.com/"
             rel="noopener noreferrer"
             target="_blank"
           >
@@ -420,21 +373,15 @@ exports[`PageWrapper > default snapshot 1`] = `
           </a>
           <a
             class="header-nav__link"
-            href="/books"
+            href="/podcasts"
           >
-            books
+            listen
           </a>
           <a
             class="header-nav__link"
             href="/work"
           >
             work
-          </a>
-          <a
-            class="header-nav__link"
-            href="/resume"
-          >
-            résumé
           </a>
           <a
             class="header-nav__link"
@@ -557,7 +504,8 @@ exports[`PageWrapper > default snapshot 1`] = `
             <p
               class="footer-tagline"
             >
-              software engineer & author.
+              author & technologist
+              .
             </p>
           </div>
           <nav
@@ -579,14 +527,14 @@ exports[`PageWrapper > default snapshot 1`] = `
               </li>
               <li>
                 <a
-                  href="/about"
+                  href="/books"
                 >
-                  About
+                  Books
                 </a>
               </li>
               <li>
                 <a
-                  href="https://r-on-everything.com"
+                  href="https://www.r-on-everything.com/"
                   rel="noopener noreferrer"
                   target="_blank"
                 >
@@ -602,16 +550,23 @@ exports[`PageWrapper > default snapshot 1`] = `
               </li>
               <li>
                 <a
-                  href="/books"
+                  href="/work"
                 >
-                  Books
+                  Work
                 </a>
               </li>
               <li>
                 <a
-                  href="/work"
+                  href="/about"
                 >
-                  Work
+                  About
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/contact"
+                >
+                  Contact
                 </a>
               </li>
               <li>
@@ -625,14 +580,7 @@ exports[`PageWrapper > default snapshot 1`] = `
                 <a
                   href="/ai"
                 >
-                  AI
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/contact"
-                >
-                  Contact
+                  AI Philosophy
                 </a>
               </li>
             </ul>
@@ -657,15 +605,6 @@ exports[`PageWrapper > default snapshot 1`] = `
               </li>
               <li>
                 <a
-                  href="https://ryanrcampbell.substack.com"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  Substack
-                </a>
-              </li>
-              <li>
-                <a
                   href="https://github.com/rrcampbell-exe"
                   rel="noopener noreferrer"
                   target="_blank"
@@ -674,39 +613,6 @@ exports[`PageWrapper > default snapshot 1`] = `
                 </a>
               </li>
             </ul>
-          </div>
-          <div
-            class="footer-contact"
-          >
-            <span
-              class="footer-nav-label"
-            >
-              Contact (Gmail)
-            </span>
-            <div
-              class="footer-contact__grid"
-            >
-              <div>
-                <p
-                  class="footer-contact__label"
-                >
-                  professional
-                </p>
-                <p>
-                  campbell.ryan.r
-                </p>
-              </div>
-              <div>
-                <p
-                  class="footer-contact__label"
-                >
-                  authorly
-                </p>
-                <p>
-                  rrcampbellwrites
-                </p>
-              </div>
-            </div>
           </div>
         </div>
         <div

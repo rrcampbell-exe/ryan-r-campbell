@@ -1,3 +1,4 @@
+import { WRITESCAST } from '../../constants/site'
 import { Link } from 'react-router-dom'
 import { Builds, PageWrapper } from '../../components'
 import { otherProjects, publicProjects } from '../../constants'
@@ -37,7 +38,7 @@ const AI_ADOPTION_AND_TEACHING_STORIES = [
     title: 'Internal AI Hub',
     description: 'I led the first implementation of an internal hub where engineers can find and share AI workflows. I helped build the Skills Library and MCP Registry and wrote reusable engineering workflows.',
     link: '/ai',
-    linkText: 'Read the AI enablement essay',
+    linkText: 'AI Philosophy',
   },
   {
     id: 'designer-ai-workshops',
@@ -54,6 +55,8 @@ const BUSINESS_AND_WRITING_STORIES = [
   },
   {
     id: 'writescast-network',
+    link: WRITESCAST,
+    linkText: 'Browse the Writescast archive',
     title: 'Writing, publishing, and teaching',
     description: 'I founded the Writescast Network and produced more than 120 episodes. I publish books and have taught writing workshops for UW Continuing Studies and writers’ conferences.',
   },
@@ -77,22 +80,21 @@ const WorkPage = () => {
             <p className='section-label'>Work</p>
             <h1>Selected work</h1>
             <div className='work-hero__actions'>
-              <Link to='/resume' className='btn-primary'>View résumé</Link>
-              <Link to='/contact' className='btn-secondary'>Contact</Link>
+              <Link to='/contact' className='btn-primary'>Contact</Link>
             </div>
           </div>
         </section>
 
-        <section id='software-and-product' className='work-section'>
+        <section id='ai-adoption-and-teaching' className='work-section'>
           <div className='work-section__heading'>
             <div>
               <p className='section-label'>Northwestern Mutual</p>
-              <h2>Software and product</h2>
+              <h2>AI adoption and teaching</h2>
             </div>
-            <p>Client experiences, shared interfaces, application migrations, and platform changes.</p>
+            <p>Research, implementation, and practical instruction for teams adopting new tools.</p>
           </div>
           <div className='work-stories'>
-            {SOFTWARE_AND_PRODUCT_STORIES.map((story, index) => (
+            {AI_ADOPTION_AND_TEACHING_STORIES.map((story, index) => (
               <article className='work-story' id={story.id} key={story.id}>
                 <p className='work-story__index'>{String(index + 1).padStart(2, '0')}</p>
                 <div>
@@ -105,16 +107,16 @@ const WorkPage = () => {
           </div>
         </section>
 
-        <section id='ai-adoption-and-teaching' className='work-section work-section--band'>
+        <section id='software-and-product' className='work-section work-section--band'>
           <div className='work-section__heading'>
             <div>
               <p className='section-label'>Northwestern Mutual</p>
-              <h2>AI adoption and teaching</h2>
+              <h2>Software and product</h2>
             </div>
-            <p>Research, implementation, and practical instruction for teams adopting new tools.</p>
+            <p>Client experiences, shared interfaces, application migrations, and platform changes.</p>
           </div>
           <div className='work-stories'>
-            {AI_ADOPTION_AND_TEACHING_STORIES.map((story, index) => (
+            {SOFTWARE_AND_PRODUCT_STORIES.map((story, index) => (
               <article className='work-story' id={story.id} key={story.id}>
                 <p className='work-story__index'>{String(index + 1).padStart(2, '0')}</p>
                 <div>
@@ -142,6 +144,7 @@ const WorkPage = () => {
                 <div>
                   <h3>{story.title}</h3>
                   <p>{story.description}</p>
+                  {story.link && <Link to={story.link} className='text-link'>{story.linkText} →</Link>}
                 </div>
               </article>
             ))}
@@ -156,6 +159,9 @@ const WorkPage = () => {
             </div>
           </div>
           <Builds items={[...publicProjects, ...otherProjects]} />
+          <div className='work-hero__actions'>
+            <Link to='/resume' className='btn-primary'>View résumé</Link>
+          </div>
         </section>
       </main>
     </PageWrapper>
