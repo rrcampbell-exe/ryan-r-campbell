@@ -1,1 +1,1 @@
-npm test run --coverage
+npm run coverage -- --run
