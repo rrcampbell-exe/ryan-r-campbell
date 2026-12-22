@@ -1,4 +1,4 @@
-import React from 'react'
+import PropTypes from 'prop-types'
 import { reviews } from '../../constants'
 import { QuotesSVG } from '../../assets/svg'
 
@@ -23,6 +23,12 @@ const Reviews = ({ selectReviews, bookIdToDisplay, shadowBg }) => {
       </div>
     </div>
   )
+}
+
+Reviews.propTypes = {
+  selectReviews: PropTypes.bool,
+  bookIdToDisplay: PropTypes.string,
+  shadowBg: PropTypes.bool,
 }
 
 export default Reviews

@@ -1,4 +1,4 @@
-import React from 'react'
+import PropTypes from 'prop-types'
 import { MicrophoneSVG } from '../../assets/svg'
 
 const Loading = ({ height }) => {
@@ -10,6 +10,10 @@ const Loading = ({ height }) => {
       </div>
     </div>
   )
+}
+
+Loading.propTypes = {
+  height: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
 }
 
 export default Loading

@@ -1,8 +1,7 @@
 import { describe, expect, test } from 'vitest'
-import { render, fireEvent } from '@testing-library/react'
+import { render } from '@testing-library/react'
 import ContextAndRouterProvider from '../test-utils'
 import { Reviews } from '../../components'
-import { reviews } from '../../constants'
 
 describe('Reviews', () => {
   test('should render Reviews', () => {

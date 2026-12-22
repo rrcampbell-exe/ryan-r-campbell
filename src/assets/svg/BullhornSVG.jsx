@@ -1,5 +1,3 @@
-import React from 'react'
-
 const BullhornSVG = () =>
   <svg className='bullhorn-svg' width="40px" height="40px" viewBox="0 0 32.00 32.00" version="1.1" xmlns="http://www.w3.org/2000/svg" transform="rotate(0)" strokeWidth="0.00032">
     <g id="SVGRepo_bgCarrier" strokeWidth="0"/>

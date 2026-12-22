@@ -1,4 +1,4 @@
-import React from 'react'
+import PropTypes from 'prop-types'
 import { QuotesSVG } from '../../assets/svg'
 
 const Quote = ({ text }) => {
@@ -10,6 +10,10 @@ const Quote = ({ text }) => {
       </div>
     </div>
   )
+}
+
+Quote.propTypes = {
+  text: PropTypes.node,
 }
 
 export default Quote

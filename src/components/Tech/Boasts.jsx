@@ -1,4 +1,3 @@
-import React from 'react'
 import { boasts } from '../../constants'
 
 const Boasts = () => {

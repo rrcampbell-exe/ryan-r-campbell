@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react'
+import PropTypes from 'prop-types'
+import { useState, useEffect } from 'react'
 
 const PopText = ({ children, slow }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -12,7 +13,7 @@ const PopText = ({ children, slow }) => {
     }, timeout)
 
     return () => clearInterval(interval)
-  }, [children])
+  }, [children, timeout])
 
   useEffect(() => {
     setCurrentContent(children[currentIndex])
@@ -24,5 +25,10 @@ const PopText = ({ children, slow }) => {
     </div>
   );
 };
+
+PopText.propTypes = {
+  children: PropTypes.arrayOf(PropTypes.node),
+  slow: PropTypes.bool,
+}
 
 export default PopText

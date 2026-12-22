@@ -1,4 +1,4 @@
-import React from 'react'
+import PropTypes from 'prop-types'
 import podcasts from '../../assets/podcasts/pinecast-podcasts'
 import { Link, useNavigate } from 'react-router-dom'
 import { formatDate, buildNavURL } from '../../utils'
@@ -26,6 +26,11 @@ const PodcastTeaser = ({ episodesToDisplay, episodesPage }) => {
       ))}
     </div>
   )
+}
+
+PodcastTeaser.propTypes = {
+  episodesToDisplay: PropTypes.number,
+  episodesPage: PropTypes.number,
 }
 
 export default PodcastTeaser
