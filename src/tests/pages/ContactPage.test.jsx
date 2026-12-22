@@ -1,10 +1,11 @@
 import { ContactPage } from '../../pages'
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 import { screen, render } from '@testing-library/react'
 import ContextAndRouterProvider from '../test-utils'
 
 describe('ContactPage', () => {
   test('default snapshot', () => {
+    vi.setSystemTime(new Date('2026-06-01T12:00:00Z')) // Stable copyright year
     const contactPage = render(
       <ContextAndRouterProvider>
         <ContactPage />
@@ -26,7 +27,7 @@ describe('ContactPage', () => {
         <ContactPage />
       </ContextAndRouterProvider>
     )
-    const authorInquiries = screen.getAllByText('rrcampbellwrites')
+    const authorInquiries = screen.getAllByText('rrcampbellwrites (gmail)')
     expect(authorInquiries[0]).toBeInTheDocument()
   })
   test('should have a link to subscribe on substack', () => {
@@ -35,7 +36,7 @@ describe('ContactPage', () => {
         <ContactPage />
       </ContextAndRouterProvider>
     )
-    const subscribeLink = screen.getByText('Substack', { selector: 'a' })
+    const subscribeLink = screen.getByRole('link', { name: /Subscribe on Substack/ })
     expect(subscribeLink).toBeInTheDocument()
   })
   test('should have a link to connect on LinkedIn', () => {

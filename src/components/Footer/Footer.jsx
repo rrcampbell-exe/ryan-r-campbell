@@ -1,3 +1,4 @@
+import { NAV_LINKS, PROFESSIONAL_TITLE } from '../../constants/site'
 import { Link, useLocation } from 'react-router-dom'
 
 const Footer = () => {
@@ -12,25 +13,22 @@ const Footer = () => {
           <Link to='/' className='footer-wordmark' aria-label='Home'>
             ryan r<span className='footer-dot'>.</span> campbell
           </Link>
-          <p className='footer-tagline'>software engineer &amp; author.</p>
+          <p className='footer-tagline'>{PROFESSIONAL_TITLE.toLowerCase()}.</p>
         </div>
 
         <nav className='footer-nav' aria-label='Footer navigation'>
           <span className='footer-nav-label'>Navigate</span>
           <ul>
-            <li><Link to='/'>Home</Link></li>
-            <li><Link to='/about'>About</Link></li>
-            <li>
-              <a href='https://r-on-everything.com' target='_blank' rel='noopener noreferrer'>
-                Read
-              </a>
-            </li>
-            <li><Link to='/podcasts'>Listen</Link></li>
-            <li><Link to='/books'>Books</Link></li>
-            <li><Link to='/work'>Work</Link></li>
+            {NAV_LINKS.map(({ to, href, label }) => {
+              const name = label[0].toUpperCase() + label.slice(1)
+              return (
+                <li key={label}>
+                  {to ? <Link to={to}>{name}</Link> : <a href={href} target='_blank' rel='noopener noreferrer'>{name}</a>}
+                </li>
+              )
+            })}
             <li><Link to='/resume'>Résumé</Link></li>
-            <li><Link to='/ai'>AI</Link></li>
-            <li><Link to='/contact'>Contact</Link></li>
+            <li><Link to='/ai'>AI Philosophy</Link></li>
           </ul>
         </nav>
 
@@ -48,15 +46,6 @@ const Footer = () => {
             </li>
             <li>
               <a
-                href='https://ryanrcampbell.substack.com'
-                target='_blank'
-                rel='noopener noreferrer'
-              >
-                Substack
-              </a>
-            </li>
-            <li>
-              <a
                 href='https://github.com/rrcampbell-exe'
                 target='_blank'
                 rel='noopener noreferrer'
@@ -65,20 +54,6 @@ const Footer = () => {
               </a>
             </li>
           </ul>
-        </div>
-
-        <div className='footer-contact'>
-          <span className='footer-nav-label'>Contact (Gmail)</span>
-          <div className='footer-contact__grid'>
-            <div>
-              <p className='footer-contact__label'>professional</p>
-              <p>campbell.ryan.r</p>
-            </div>
-            <div>
-              <p className='footer-contact__label'>authorly</p>
-              <p>rrcampbellwrites</p>
-            </div>
-          </div>
         </div>
       </div>
 

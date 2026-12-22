@@ -1,10 +1,11 @@
 import { PodcastEpisode } from '../../pages'
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 import { screen, render } from '@testing-library/react'
 import ContextAndRouterProvider from '../test-utils'
 
 describe('PodcastEpisode', () => {
   test('default snapshot', () => {
+    vi.setSystemTime(new Date('2026-06-01T12:00:00Z')) // Stable copyright year
     const podcastEpisode = render(
       <ContextAndRouterProvider>
         <PodcastEpisode />

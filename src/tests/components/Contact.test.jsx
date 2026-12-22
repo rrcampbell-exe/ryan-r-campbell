@@ -28,6 +28,6 @@ describe('Contact', () => {
     const subscriptionLink = getByText('Subscribe on Substack', { selector: 'p' })
     expect(subscriptionLink.parentElement).toHaveAttribute('rel', 'noopener noreferrer')
     expect(subscriptionLink.parentElement).toHaveAttribute('target', '_blank')
-    expect(subscriptionLink.parentElement).toHaveAttribute('href', 'https://ryanrcampbell.substack.com/subscribe')
+    expect(subscriptionLink.parentElement).toHaveAttribute('href', 'https://www.r-on-everything.com/subscribe')
   })
 })

@@ -1,10 +1,11 @@
 import GeneralAbout from '../../pages/About/GeneralAbout'
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 import { render, fireEvent, screen } from '@testing-library/react'
 import ContextAndRouterProvider from '../test-utils'
 
 describe('GeneralAbout', () => {
   test('default snapshot', () => {
+    vi.setSystemTime(new Date('2026-06-01T12:00:00Z')) // Stable copyright year
     const generalAbout = render(
       <ContextAndRouterProvider>
         <GeneralAbout />

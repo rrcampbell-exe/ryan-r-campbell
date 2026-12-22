@@ -1,3 +1,4 @@
+import { SUBSCRIBE } from '../../constants/site'
 import { ExternalLinkSVG } from '../../assets/svg'
 
 const Contact = () => {
@@ -13,7 +14,7 @@ const Contact = () => {
       </div>
       <div className='contact-option'>
         <h3>subscribe</h3>
-        <a href='https://ryanrcampbell.substack.com/subscribe' rel='noopener noreferrer' target='_blank' className='subscription-link'><p>Subscribe on Substack <ExternalLinkSVG /></p></a>
+        <a href={SUBSCRIBE} rel='noopener noreferrer' target='_blank' className='subscription-link'><p>Subscribe on Substack <ExternalLinkSVG /></p></a>
       </div>
       <div className='contact-option'>
         <h3>connect</h3>

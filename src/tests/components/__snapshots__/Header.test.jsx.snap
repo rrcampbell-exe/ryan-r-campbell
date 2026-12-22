@@ -38,13 +38,13 @@ exports[`Header > default snapshot 1`] = `
           </a>
           <a
             class="header-nav__link"
-            href="/podcasts"
+            href="/books"
           >
-            listen
+            books
           </a>
           <a
             class="header-nav__link"
-            href="https://r-on-everything.com"
+            href="https://www.r-on-everything.com/"
             rel="noopener noreferrer"
             target="_blank"
           >
@@ -52,21 +52,15 @@ exports[`Header > default snapshot 1`] = `
           </a>
           <a
             class="header-nav__link"
-            href="/books"
+            href="/podcasts"
           >
-            books
+            listen
           </a>
           <a
             class="header-nav__link"
             href="/work"
           >
             work
-          </a>
-          <a
-            class="header-nav__link"
-            href="/resume"
-          >
-            résumé
           </a>
           <a
             class="header-nav__link"
@@ -193,13 +187,13 @@ exports[`Header > default snapshot 1`] = `
         </a>
         <a
           class="header-nav__link"
-          href="/podcasts"
+          href="/books"
         >
-          listen
+          books
         </a>
         <a
           class="header-nav__link"
-          href="https://r-on-everything.com"
+          href="https://www.r-on-everything.com/"
           rel="noopener noreferrer"
           target="_blank"
         >
@@ -207,21 +201,15 @@ exports[`Header > default snapshot 1`] = `
         </a>
         <a
           class="header-nav__link"
-          href="/books"
+          href="/podcasts"
         >
-          books
+          listen
         </a>
         <a
           class="header-nav__link"
           href="/work"
         >
           work
-        </a>
-        <a
-          class="header-nav__link"
-          href="/resume"
-        >
-          résumé
         </a>
         <a
           class="header-nav__link"

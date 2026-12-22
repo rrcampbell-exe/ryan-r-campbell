@@ -78,6 +78,7 @@ afterEach(() => {
 
 describe('PageWrapper', () => {
   test('default snapshot', () => {
+    vi.setSystemTime(new Date('2026-06-01T12:00:00Z')) // Stable copyright year
     const pageWrapper = render(
       <ContextAndRouterProvider>
         <PageWrapper />

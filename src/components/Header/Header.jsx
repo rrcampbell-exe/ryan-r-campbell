@@ -1,22 +1,12 @@
 import PropTypes from 'prop-types'
 import { Link, NavLink } from 'react-router-dom'
 import { HamburgerMenu } from '../'
-
-const NAV_LINKS = [
-  { to: '/',         label: 'home' },
-  { to: '/podcasts', label: 'listen' },
-  { href: 'https://r-on-everything.com', label: 'read' },
-  { to: '/books',    label: 'books' },
-  { to: '/work',     label: 'work' },
-  { to: '/resume',   label: 'résumé' },
-  { to: '/about',    label: 'about' },
-  { to: '/contact',  label: 'contact' },
-]
+import { NAV_LINKS } from '../../constants/site'
 
 const Header = ({ pageTitle }) => {
   return (
     <header className='Header'>
-      <Link to='/' className='link wordmark-link' aria-label='Home'>
+      <Link to='/' className='link wordmark-link' aria-label={pageTitle ? `Home – Ryan R. Campbell, ${pageTitle}` : 'Home'}>
         <span className='wordmark'>
           ryan r<span className='wordmark-dot'>.</span> campbell
         </span>

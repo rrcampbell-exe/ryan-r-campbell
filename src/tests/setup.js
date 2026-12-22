@@ -9,6 +9,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup()
+  vi.useRealTimers()
 })
 
 Object.defineProperty(window, 'matchMedia', {

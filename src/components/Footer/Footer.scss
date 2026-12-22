@@ -10,7 +10,7 @@
 
   .footer-inner {
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1.4fr;
+    grid-template-columns: 2fr 2fr 1fr;
     gap: var(--space-8);
     margin-bottom: var(--space-8);
     max-width: var(--content-max);
@@ -102,49 +102,6 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
-  }
-
-  // Contact column
-  .footer-contact {
-    .footer-contact__grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--space-4);
-    }
-
-    a {
-      display: inline-block;
-      font-size: 0.8rem;
-      font-weight: 400;
-      color: var(--slate);
-      text-decoration: none;
-      overflow-wrap: anywhere;
-      transition: color var(--fast);
-
-      &:hover { color: var(--cream); }
-    }
-
-    p {
-      font-size: 0.8rem;
-      font-weight: 300;
-      color: var(--slate);
-      line-height: 1.6;
-      font-style: italic;
-      margin: 0;
-    }
-  }
-
-  .footer-contact__label {
-    font-style: normal !important;
-    font-size: 0.72rem !important;
-    font-weight: 500 !important;
-    letter-spacing: 0.08em;
-    color: var(--parchment) !important;
-    margin-bottom: var(--space-1) !important;
-  }
-
-  @media (max-width: 540px) {
-    .footer-contact .footer-contact__grid { grid-template-columns: 1fr; }
   }
 
   // Bottom bar
