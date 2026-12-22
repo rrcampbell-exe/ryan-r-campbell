@@ -1,5 +1,5 @@
-import { describe, expect, test } from 'vitest'
-import { parseFeed } from '../../../api/latest-posts.js'
+import { afterEach, describe, expect, test, vi } from 'vitest'
+import handler, { parseFeed } from '../../../api/latest-posts.js'
 
 const feed = `<?xml version="1.0"?>
 <rss><channel>
@@ -46,5 +46,33 @@ describe('parseFeed', () => {
 
   test('honors a custom result limit', () => {
     expect(parseFeed(feed, 1)).toHaveLength(1)
+  })
+})
+
+describe('GET /api/latest-posts', () => {
+  afterEach(() => vi.unstubAllGlobals())
+
+  const response = () => ({ statusCode: 200, setHeader: vi.fn(), end: vi.fn() })
+
+  test('returns the two latest posts as cacheable JSON', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, text: async () => feed }))
+    const res = response()
+    await handler({}, res)
+
+    expect(fetch).toHaveBeenCalledWith('https://www.r-on-everything.com/feed')
+    expect(res.statusCode).toBe(200)
+    expect(res.setHeader).toHaveBeenCalledWith('Content-Type', 'application/json; charset=utf-8')
+    expect(res.setHeader).toHaveBeenCalledWith('Cache-Control', 's-maxage=3600, stale-while-revalidate=86400')
+    expect(JSON.parse(res.end.mock.calls[0][0])).toEqual(parseFeed(feed))
+  })
+
+  test('returns a generic error without caching an upstream failure', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 503 }))
+    const res = response()
+    await handler({}, res)
+
+    expect(res.statusCode).toBe(502)
+    expect(res.setHeader).not.toHaveBeenCalledWith('Cache-Control', expect.anything())
+    expect(JSON.parse(res.end.mock.calls[0][0])).toEqual({ error: 'Unable to load feed' })
   })
 })
