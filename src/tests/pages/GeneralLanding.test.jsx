@@ -1,12 +1,15 @@
 import GeneralLanding from '../../pages/Landing/GeneralLanding'
-import { afterEach, describe, expect, test, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { render, screen, waitFor, within } from '@testing-library/react'
 import ContextAndRouterProvider from '../test-utils'
 
+// Static layout tests keep the feed pending. Feed tests supply their own responses.
+beforeEach(() => vi.stubGlobal('fetch', () => new Promise(() => {})))
 afterEach(() => vi.unstubAllGlobals())
 
 describe('GeneralLanding', () => {
   test('default snapshot', () => {
+    vi.setSystemTime(new Date('2026-06-01T12:00:00Z')) // Stable copyright year
     const generalLanding = render(
       <ContextAndRouterProvider>
         <GeneralLanding />
@@ -53,7 +56,7 @@ describe('GeneralLanding', () => {
     expect(heroImage).toHaveAttribute('height', '1312')
   })
 
-  test('uses the latest essay permalink in the editorial hero and keeps work and résumé in navigation', async () => {
+  test('uses the latest essay permalink in the editorial hero and prioritizes books', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
       ok: true,
       json: async () => [{
@@ -69,31 +72,31 @@ describe('GeneralLanding', () => {
         <GeneralLanding />
       </ContextAndRouterProvider>
     )
-    await screen.findByRole('link', { name: 'Read the latest essay' })
+    await screen.findByRole('link', { name: 'Read my latest essay' })
 
     expect(screen.getByRole('heading', { name: 'Ryan R. Campbell', level: 1 })).toBeInTheDocument()
-    expect(screen.getByText('Software Engineer & Author')).toBeInTheDocument()
-    expect(screen.getByText('My work moves between technology, writing, teaching, and the strange business of being human.')).toBeInTheDocument()
+    expect(screen.getByText('Author & Technologist')).toBeInTheDocument()
+    expect(screen.getByText("I'm an author and technologist exploring work, creativity, and the strange business of being human.")).toBeInTheDocument()
 
     const heroLinks = Array.from(container.querySelectorAll('.editorial-hero__actions a'))
     expect(heroLinks.map((link) => link.textContent.trim())).toEqual([
+      'Explore my books',
       'Listen to the podcast',
-      'Read the latest essay',
-      'Explore my work →',
+      'Read my latest essay',
     ])
     await waitFor(() => {
-      expect(heroLinks[1]).toHaveAttribute('href', 'https://www.r-on-everything.com/p/latest-essay')
+      expect(heroLinks[2]).toHaveAttribute('href', 'https://www.r-on-everything.com/p/latest-essay')
     })
     expect(heroLinks.map((link) => link.getAttribute('href'))).toEqual([
+      '/books',
       '/podcasts',
       'https://www.r-on-everything.com/p/latest-essay',
-      '/work',
     ])
-    expect(heroLinks[1]).toHaveAttribute('target', '_blank')
-    expect(heroLinks[1]).toHaveAttribute('rel', 'noopener noreferrer')
+    expect(heroLinks[2]).toHaveAttribute('target', '_blank')
+    expect(heroLinks[2]).toHaveAttribute('rel', 'noopener noreferrer')
 
     const headerNav = within(container.querySelector('.header-nav'))
-    expect(headerNav.getByRole('link', { name: 'résumé' })).toHaveAttribute('href', '/resume')
+    expect(headerNav.queryByRole('link', { name: 'résumé' })).not.toBeInTheDocument()
     expect(headerNav.getByRole('link', { name: 'contact' })).toHaveAttribute('href', '/contact')
     expect(screen.getByRole('link', { name: 'Financial software migration →' })).toHaveAttribute('href', '/work#money-movement-application-migration')
     expect(screen.getByRole('link', { name: 'AI adoption research →' })).toHaveAttribute('href', '/work#ai-adoption-survey')
@@ -113,10 +116,10 @@ describe('GeneralLanding', () => {
     expect(alert).toHaveTextContent('Latest essays are unavailable right now.')
     expect(within(alert).queryByRole('link')).not.toBeInTheDocument()
 
-    const archiveLinks = container.querySelectorAll('.editorial-writing a[href^="https://ryanrcampbell.substack.com"]')
+    const archiveLinks = container.querySelectorAll('.editorial-writing a[href="https://www.r-on-everything.com/"]')
     expect(archiveLinks).toHaveLength(1)
     const archiveLink = archiveLinks[0]
-    expect(archiveLink).toHaveTextContent('Read more on Substack →')
+    expect(archiveLink).toHaveTextContent('Browse all essays →')
   })
 
   test('should render correct number of teasers', async () => {
@@ -135,10 +138,10 @@ describe('GeneralLanding', () => {
     )
 
     await waitFor(() => {
-      const teasers = container.querySelectorAll('.content-post')
+      const teasers = container.querySelectorAll('.content-post > a')
       expect(teasers.length).toBe(2)
     })
-    expect(screen.getByRole('link', { name: 'Read the latest essay' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Read my latest essay' })).toHaveAttribute(
       'href',
       'https://www.r-on-everything.com/p/latest'
     )
@@ -156,18 +159,6 @@ describe('GeneralLanding', () => {
     expect(githubLink).toBeInTheDocument()
   })
 
-  test('should render a link to Substack', () => {
-    const { getAllByRole } = render(
-      <ContextAndRouterProvider>
-        <GeneralLanding />
-      </ContextAndRouterProvider>
-    )
-
-    const links = getAllByRole('link')
-    const substackLink = links.find(l => l.href.includes('substack.com'))
-    expect(substackLink).toBeInTheDocument()
-  })
-
   test('should surface the AI page in navigation', () => {
     render(
       <ContextAndRouterProvider>
@@ -175,7 +166,7 @@ describe('GeneralLanding', () => {
       </ContextAndRouterProvider>
     )
 
-    const aiLinks = screen.getAllByRole('link', { name: 'AI' })
+    const aiLinks = screen.getAllByRole('link', { name: 'AI Philosophy' })
     expect(aiLinks.length).toBeGreaterThanOrEqual(1)
     expect(aiLinks.every((link) => link.getAttribute('href') === '/ai')).toBe(true)
   })

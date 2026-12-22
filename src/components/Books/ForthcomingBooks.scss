@@ -1,0 +1,44 @@
+.forthcoming, #published-fiction {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  scroll-margin-top: var(--anchor-offset);
+  border-top: 1px solid var(--glass-border);
+  padding-top: var(--space-12);
+}
+
+.forthcoming {
+  padding-bottom: var(--space-12);
+
+  h2 { margin: var(--space-3) 0 0; }
+  h3 { color: var(--cream); margin-bottom: var(--space-4); }
+  img { width: min(40%, 10rem); margin-bottom: var(--space-4); }
+
+  &__titles {
+    margin: var(--space-8) 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-12);
+
+    article {
+      border-top: 1px solid var(--copper);
+      padding-top: var(--space-6);
+      overflow-wrap: anywhere;
+    }
+
+    p { max-width: 55ch; line-height: 1.75; }
+
+    @media (max-width: 760px) {
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+    }
+  }
+
+  .btn-secondary {
+    max-width: 100%;
+    text-align: center;
+    white-space: normal;
+    line-height: 1.5;
+  }
+}
+
+.Books-landing .forthcoming { margin-top: var(--space-8); }
