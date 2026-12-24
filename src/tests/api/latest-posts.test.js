@@ -76,3 +76,55 @@ describe('GET /api/latest-posts', () => {
     expect(JSON.parse(res.end.mock.calls[0][0])).toEqual({ error: 'Unable to load feed' })
   })
 })
+
+describe('Substack essay selection', () => {
+  const item = (slug, fields = '') => `<item>
+    <link>https://www.r-on-everything.com/p/${slug}?ref=home&amp;source=rss</link>
+    <pubDate>Thu, 17 Dec 2026 15:04:27 GMT</pubDate>
+    <title>${slug}</title>${fields}
+  </item>`
+  const article = html => `<content:encoded><![CDATA[${html}]]></content:encoded>`
+  const episode = id => `<a href="https://pnc.st/s/r-on-everything/${id}/show">Episode ${id}</a>`
+  const rss = (...items) => `<rss><channel>${items.join('')}</channel></rss>`
+
+  test('uses the share image before embedded images, preserving the escaped URLs and plain text', () => {
+    const [post] = parseFeed(rss(item('essay', `
+      <guid isPermaLink="false">post-42</guid>
+      <description><![CDATA[We&#8217;re <em>here</em> &amp; now]]></description>
+      <enclosure type="image/jpeg" length="0" url="https://substackcdn.com/cover.jpg?w=1200&amp;fit=scale"/>
+      ${article('<img src="https://substackcdn.com/inline.jpg">')}`)))
+    expect(post).toMatchObject({
+      id: 'post-42', slug: 'essay', link: 'https://www.r-on-everything.com/p/essay?ref=home&source=rss',
+      image: 'https://substackcdn.com/cover.jpg?w=1200&fit=scale',
+      excerpt: { rendered: 'We’re here & now' }
+    })
+  })
+
+  test('falls back to RSS media or an inline lead, skipping tracking pixels and unsafe sources', () => {
+    const posts = parseFeed(rss(
+      item('media', '<media:thumbnail url="https://substackcdn.com/thumb.png" />'),
+      item('inline', article('<img width="1" src="https://example.com/pixel"><img src="https://substackcdn.com/lead.png">')),
+      item('text', article('<img src="javascript:bad()">'))
+    ), 3)
+    expect(posts.map(p => p.image)).toEqual(['https://substackcdn.com/thumb.png', 'https://substackcdn.com/lead.png', null])
+  })
+
+  test('filters announcements, audio and digests before limiting, keeping essays that cite the show', () => {
+    const posts = parseFeed(rss(
+      item('new', '<description>A new episode about distribution.</description>'),
+      item('listen', article('<a href="https://pnc.st/s/r-on-everything/123/title">Listen on your preferred podcast app</a>')),
+      item('audio', '<enclosure url="https://example.com/show.mp3" type="audio/mpeg"/>'),
+      item('roundup', article('Recent episodes' + episode(11) + episode(12))),
+      item('digest', '<description>January and February podcast digest</description>'),
+      item('writing', article('I learned this while producing ' + episode(8))),
+      item('another-essay'),
+      item('older')
+    ))
+    expect(posts.map(post => post.slug)).toEqual(['writing', 'another-essay'])
+  })
+
+  test('a malformed entry cannot hide the next essay', () => {
+    const posts = parseFeed(rss(item('bad').replace('https:', 'javascript:'), '<item><title>Missing date</title></item>', item('ok')))
+    expect(posts.map(post => post.slug)).toEqual(['ok'])
+  })
+})
