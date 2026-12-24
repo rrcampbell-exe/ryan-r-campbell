@@ -13,6 +13,9 @@
     gap: var(--space-12);
     align-items: start;
     min-height: 76vh;
+    margin-inline: calc(50% - 50vw);
+    padding-inline: calc(50vw - 50%);
+    background: linear-gradient(var(--portrait-navy) 68%, var(--bg-page));
   }
 
   .editorial-hero__copy { max-width: 52rem; }

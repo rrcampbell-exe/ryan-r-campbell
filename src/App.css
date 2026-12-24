@@ -4,6 +4,7 @@
 :root {
   /* --- Color primitives --- */
   --midnight:         #0A1B22;
+  --portrait-navy:    #0D1B2E;
   --signal:           #FF5421;
   --cream:            #FFF0CF;
   --paper:            #F2EDE3;
@@ -344,15 +345,21 @@ button {
 /* The legacy light theme preference uses the same site design. */
 .dark-theme,
 .light-theme {
+  --upper-glow: radial-gradient(ellipse at 18% 0%, rgba(35, 74, 86, 0.46), transparent 55%);
   padding: 0 var(--page-gutter);
   min-height: 100vh;
   transition: background-color var(--slow), color var(--slow);
   color: var(--text-primary);
   background:
-    radial-gradient(ellipse at 18% 0%, rgba(35, 74, 86, 0.46), transparent 55%),
+    var(--upper-glow),
     radial-gradient(ellipse at 82% 70%, color-mix(in srgb, var(--signal) 5%, transparent), transparent 45%),
     var(--bg-page);
   border-color: var(--steel);
+
+  &:has(> .General-landing) {
+    --header-surface: var(--portrait-navy);
+    --upper-glow: none;
+  }
 
   .Header a,
   .Contact a {
