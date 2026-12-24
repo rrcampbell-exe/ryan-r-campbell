@@ -1,6 +1,6 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import { GeneralLanding, AIEnablement, GeneralAbout, BooksLanding, PodcastLanding, PodcastEpisode, ResumePage, ContactPage, WorkPage } from './pages/index.js'
+import { GeneralLanding, NotFound, AIEnablement, GeneralAbout, BooksLanding, PodcastLanding, PodcastEpisode, ResumePage, ContactPage, WorkPage } from './pages/index.js'
 import { Navigate, BrowserRouter, Routes, Route } from 'react-router-dom'
 import { SubstackRedirect } from './components/index.js'
 import './App.css'
@@ -27,7 +27,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
           <Route path='/podcasts' element={<PodcastLanding />} />
           <Route path='/podcast/:slug/amp?' element={<PodcastEpisode />} />
           <Route path='/contact' element={<ContactPage />} />
-          <Route path='/*' element={<GeneralLanding pageNotFound />} />
+          <Route path='/*' element={<NotFound />} />
         </Routes>
       </BrowserRouter>
     </ThemeProvider>

@@ -547,43 +547,48 @@
   // ── CONTACT ───────────────────────────────────────────────────────
 }
 
-// ── MODAL ──────────────────────────────────────────────────────────────────
-.modal-content {
-  text-align: center;
-  padding: 1.5rem;
-  margin: -1rem;
-  background: var(--bg-card);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--glass-border);
-  height: 100%;
-  border-radius: var(--radius-lg);
-  color: var(--cream);
+// ── PAGE NOT FOUND ──────────────────────────────────────────────────────────
+.not-found-page {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
+  min-height: calc(100svh - var(--site-header-height));
+  padding: var(--space-8) 0;
 
-  h2, h3 {
-    margin-top: 1rem;
-    font-family: var(--font-display);
+  .not-found-card {
+    width: min(100%, 34rem);
+    margin: auto;
+    padding: clamp(1.5rem, 5vw, 3rem);
+    text-align: center;
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    color: var(--parchment);
   }
 
-  .image-container {
+  h1 { font-size: clamp(1.75rem, 3vw, 2.5rem); margin: var(--space-6) 0 var(--space-2); }
+  p { margin-bottom: var(--space-6); text-wrap: balance; }
+
+  .image-container, .not-found-actions {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     justify-content: center;
+    gap: var(--space-4);
   }
 
   img {
     width: 4rem;
     height: 4rem;
-    margin: 0 0.5rem;
-    border-radius: 50%;
+    object-fit: cover;
+
+    &:not(.site-mark) { border-radius: 50%; }
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--cream);
+    outline-offset: 4px;
   }
 
   @media (max-width: 600px) {
-    img {
-      width: 2rem;
-      height: 2rem;
-    }
+    img { width: 2rem; height: 2rem; }
   }
 }

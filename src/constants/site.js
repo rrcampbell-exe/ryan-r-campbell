@@ -1,4 +1,5 @@
 export const PROFESSIONAL_TITLE = 'Author & Technologist'
+export const SITE_MARK = '/favicon.svg'
 export const PUBLICATION = 'https://www.r-on-everything.com/'
 export const SUBSCRIBE = PUBLICATION + 'subscribe'
 const PLAYLIST_COLORS = 'color.primary=%230D1B2E&color.secondary=%23152642&color.accent=%23FF5421'

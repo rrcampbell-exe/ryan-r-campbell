@@ -1,16 +1,13 @@
 import { PODCAST_PLAYER, PROFESSIONAL_TITLE, PUBLICATION } from '../../constants/site'
 import ForthcomingBooks from '../../components/Books/ForthcomingBooks'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { useState } from 'react'
 import { Books, BlogTeaser, PageWrapper } from '../../components'
 import { useDocumentTitle, useMetaTags } from '../../hooks'
-import ReactModal from 'react-modal'
-import PropTypes from 'prop-types'
 
 const description = 'Ryan R. Campbell is an author and technologist exploring work, creativity, and the strange business of being human. He hosts R: On Everything.'
 
-const GeneralLanding = ({ pageNotFound }) => {
-  const navigate = useNavigate()
+const GeneralLanding = () => {
   const [latestEssayLink, setLatestEssayLink] = useState(null)
   useDocumentTitle('Ryan R. Campbell')
   useMetaTags([
@@ -117,32 +114,8 @@ const GeneralLanding = ({ pageNotFound }) => {
         </section>
 
       </main>
-
-      {/* 404 modal — kept intact */}
-      <ReactModal
-        isOpen={pageNotFound}
-        onRequestClose={() => navigate('/')}
-      >
-        <div className='modal-content'>
-          <h2>Welcome to the new site!</h2>
-          <div className='image-container'>
-            <img src='./2024-ryan-r-campbell-with-hat-on-outdoors.jpg' alt='' />
-            <img src='./round-favicon-2024-ryan-r-campbell.png' alt='' />
-            <img src='./ryan-r-campbell-bookshelf-background.jpg' alt='' />
-          </div>
-          <h3>But we couldn&apos;t find the page you were looking for...</h3>
-          <p>It might have been moved as part of a recent site migration.</p>
-          <p>
-            <Link to='/'>homepage</Link> | <Link to='/contact'>contact</Link>
-          </p>
-        </div>
-      </ReactModal>
     </PageWrapper>
   )
 }
 
 export default GeneralLanding
-
-GeneralLanding.propTypes = {
-  pageNotFound: PropTypes.bool,
-}
