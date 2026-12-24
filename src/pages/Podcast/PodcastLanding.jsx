@@ -1,4 +1,4 @@
-import { PODCAST_PLAYER, PUBLICATION } from '../../constants/site'
+import { PODCAST_PLAYER, PUBLICATION, WRITESCAST_PLAYER } from '../../constants/site'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useState } from 'react'
 import { PageWrapper, SubNav, Loading, PodcastTeaser } from '../../components'
@@ -69,7 +69,7 @@ const PodcastLanding = () => {
             </div>
             <div id='podcast-player' className='podcast-player'>
               {!isLoaded && <Loading height='400px'/>}
-              <iframe title='A playlist of the 100 most-recent Writescast Network episodes' onLoad={() => setIsLoaded(true)} src='https://pinecast.com/embed/player_playlist/the-writescast-network?color.primary=%23000000&amp;color.secondary=%23cbd3da&amp;color.accent=%23df633b' border='0' style={{ border: '0', borderRadius: '4px' }} height={isLoaded ? '400' : '0'}></iframe>
+              <iframe title='A playlist of the 100 most-recent Writescast Network episodes' onLoad={() => setIsLoaded(true)} src={WRITESCAST_PLAYER} border='0' style={{ border: '0', borderRadius: '4px' }} height={isLoaded ? '400' : '0'}></iframe>
             </div>
             <div id='all-episodes' className='ContentHub'>
               <PodcastTeaser episodesToDisplay={episodesToDisplay} episodesPage={episodesPage}/>

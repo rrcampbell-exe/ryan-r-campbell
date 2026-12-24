@@ -9,9 +9,7 @@
   margin: 0 calc(-1 * var(--page-gutter));
   padding-left: var(--page-gutter);
   padding-right: var(--page-gutter);
-  background: var(--header-surface);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+  background: var(--bg-page);
   border-bottom: 1px solid var(--glass-border);
   transition: background var(--medium), border-color var(--medium);
 
@@ -55,7 +53,6 @@
     text-transform: uppercase;
     white-space: nowrap;
     color: var(--slate);
-    opacity: 0.7;
 
     @media (max-width: 600px) {
       display: none;

@@ -1,19 +1,18 @@
 @import './imported-styles.css';
 
-/* Author site and R: On Everything share the same three brand colors. */
+/* Portrait navy for the author site, with the publication’s orange and cream. */
 :root {
   /* --- Color primitives --- */
-  --midnight:         #0A1B22;
-  --portrait-navy:    #0D1B2E;
+  --midnight:         #0D1B2E;
   --signal:           #FF5421;
   --cream:            #FFF0CF;
   --paper:            #F2EDE3;
-  --parchment:        #E8E2D7;
-  --navy:             #11272F;
-  --ink:              #19343D;
-  --steel:            #526E77;
-  --slate:            #9EB3BA;
-  --fog:              #B7C8CE;
+  --parchment:        var(--paper);
+  --navy:             #152642;
+  --ink:              #1E3552;
+  --steel:            #5D789C;
+  --slate:            #A7B9D0;
+  --fog:              #BBCBE0;
   --white:            #FFFFFF;
 
   /* Keep the existing component aliases tied to the shared accent. */
@@ -21,7 +20,6 @@
   --copper-light:     #FF825B;
   --copper-dim:       #BF481F;
   --copper-glow:      color-mix(in srgb, var(--signal) 14%, transparent);
-  --header-surface:   color-mix(in srgb, var(--midnight) 85%, transparent);
 
   /* Light-mode surface tones */
   --surface-light:    #F9F6F1;   /* warm off-white page bg */
@@ -33,6 +31,7 @@
   --bg-page:          var(--midnight);
   --bg-section:       var(--navy);
   --bg-card:          var(--ink);
+  --bg-card-hover:    color-mix(in srgb, var(--ink) 94%, var(--slate));
   --border-color:     var(--steel);
   --text-primary:     var(--paper);
   --text-secondary:   var(--parchment);
@@ -80,12 +79,9 @@
   --sticky-stack-height: calc(var(--site-header-height) + var(--site-subnav-height));
   --anchor-offset: calc(var(--sticky-stack-height) + var(--space-4));
 
-  /* --- Glass morphism --- */
-  --glass-bg:       rgba(255, 255, 255, 0.035);
-  --glass-bg-hover: rgba(255, 255, 255, 0.06);
-  --glass-border:   rgba(255, 255, 255, 0.08);
+  /* --- Dividers and interactive borders --- */
+  --glass-border:   color-mix(in srgb, var(--slate) 20%, transparent);
   --glass-border-active: color-mix(in srgb, var(--signal) 40%, transparent);
-  --glass-blur:     blur(20px);
 
   /* --- Legacy compat aliases (keep existing component code working) --- */
   --main-dark-color:      var(--midnight);
@@ -115,6 +111,10 @@
    ============================================================ */
 *, *::before, *::after {
   box-sizing: border-box;
+}
+
+@media screen {
+  html { background: var(--bg-page); }
 }
 
 body, html {
@@ -332,7 +332,7 @@ button {
 .section-band {
   margin: 0 calc(-1 * var(--page-gutter)) var(--space-8) calc(-1 * var(--page-gutter));
   padding: var(--space-4) var(--page-gutter);
-  background-color: rgba(0,0,0,0.25);
+  background-color: var(--bg-section);
 }
 
 /* Underline used by blog teaser */
@@ -345,21 +345,12 @@ button {
 /* The legacy light theme preference uses the same site design. */
 .dark-theme,
 .light-theme {
-  --upper-glow: radial-gradient(ellipse at 18% 0%, rgba(35, 74, 86, 0.46), transparent 55%);
   padding: 0 var(--page-gutter);
   min-height: 100vh;
   transition: background-color var(--slow), color var(--slow);
   color: var(--text-primary);
-  background:
-    var(--upper-glow),
-    radial-gradient(ellipse at 82% 70%, color-mix(in srgb, var(--signal) 5%, transparent), transparent 45%),
-    var(--bg-page);
+  background: var(--bg-page);
   border-color: var(--steel);
-
-  &:has(> .General-landing) {
-    --header-surface: var(--portrait-navy);
-    --upper-glow: none;
-  }
 
   .Header a,
   .Contact a {

@@ -42,7 +42,7 @@ describe('GeneralLanding', () => {
 
     expect(hero).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'R: On Everything' })).toContainElement(screen.getByAltText('R: On Everything'))
-    expect(screen.getByTitle('R: On Everything podcast player')).toHaveAttribute('src', expect.stringContaining('color.primary=%230A1B22'))
+    expect(screen.getByTitle('R: On Everything podcast player')).toHaveAttribute('src', expect.stringContaining('color.primary=%230D1B2E'))
   })
 
   test('should reserve the hero image with intrinsic dimensions', () => {
