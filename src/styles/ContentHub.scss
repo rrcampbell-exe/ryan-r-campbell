@@ -40,20 +40,6 @@
     overflow: hidden;
     pointer-events: none;
 
-    &::after {
-      position: absolute;
-      inset: 0;
-      content: '';
-      background: linear-gradient(
-        105deg,
-        transparent 20%,
-        rgba(242, 237, 227, 0.1) 50%,
-        transparent 80%
-      );
-      transform: translateX(-100%);
-      animation: content-teaser-shimmer 1.8s ease-in-out infinite;
-    }
-
     .content-post-skeleton__line {
       display: block;
       height: 0.7rem;
@@ -115,18 +101,6 @@
     width: 2.5rem;
     height: 1px;
     margin-top: 1rem;
-  }
-}
-
-@keyframes content-teaser-shimmer {
-  to {
-    transform: translateX(100%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ContentTeaser .content-post--skeleton::after {
-    display: none;
   }
 }
 
@@ -288,17 +262,6 @@
       display: none;
     }
   }
-}
-
-// light theme banner link color
-.light-theme .banner-link {
-  color: var(--main-dark-color);
-}
-
-// light theme bullhorn icon color
-.light-theme .bullhorn-svg {
-  fill: var(--main-dark-color);
-  stroke: var(--main-dark-color);
 }
 
 // Styles for content hub

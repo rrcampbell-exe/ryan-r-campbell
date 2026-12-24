@@ -38,6 +38,7 @@ const BlogTeaser = ({
           {Array.from({ length: postsQtyToDisplay || 3 }, (_, index) => (
             <div key={`loading-${index}`}>
               <div className='content-post content-post--skeleton' aria-hidden='true'>
+                {isGeneralLandingPage && <div className='essay-art' />}
                 <h3 className='content-post-skeleton__title'>
                   <span className='content-post-skeleton__line content-post-skeleton__line--title' />
                   <span className='content-post-skeleton__line content-post-skeleton__line--titleShort' />
@@ -57,7 +58,7 @@ const BlogTeaser = ({
           ))}
         </>
       )}
-      {hasError && (
+      {(hasError || (!isLoading && !teaserPosts.length)) && (
         <p role='alert'>
           Latest essays are unavailable right now.{' '}
           {showFallbackArchiveLink && <a href={PUBLICATION}>Browse the Substack archive.</a>}
@@ -66,6 +67,18 @@ const BlogTeaser = ({
       {teaserPosts.map((post) => (
         <div key={post.id}>
           <div className='content-post grow-on-hover'>
+            {isGeneralLandingPage && post.image && (
+              <img
+                className='essay-art'
+                src={post.image}
+                alt=''
+                width='1600'
+                height='840'
+                loading='lazy'
+                decoding='async'
+                onError={event => { event.currentTarget.hidden = true }}
+              />
+            )}
             <h3>{post.title.rendered}</h3>
             {!isGeneralLandingPage && <span>Posted on {formatDate(post.date)}</span>}
             <p>{post.excerpt.rendered}</p>

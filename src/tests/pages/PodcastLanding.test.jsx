@@ -15,6 +15,21 @@ describe('PodcastLanding', () => {
     expect(window.location.search).toBe('?ref=test')
   })
 
+  test('uses the site palette on both playlists without changing shows', () => {
+    render(<ContextAndRouterProvider><PodcastLanding /></ContextAndRouterProvider>)
+    const checkPlayer = (title, show) => {
+      const player = new URL(screen.getByTitle(title).src)
+      expect(player.pathname).toBe('/embed/player_playlist/' + show)
+      expect(player.searchParams.get('color.primary')).toBe('#0D1B2E')
+      expect(player.searchParams.get('color.secondary')).toBe('#152642')
+      expect(player.searchParams.get('color.accent')).toBe('#FF5421')
+    }
+
+    checkPlayer('R: On Everything podcast player', 'r-on-everything')
+    fireEvent.click(screen.getByRole('tab', { name: 'The Writescast Network' }))
+    checkPlayer('A playlist of the 100 most-recent Writescast Network episodes', 'the-writescast-network')
+  })
+
   test('default snapshot', () => {
     vi.setSystemTime(new Date('2026-06-01T12:00:00Z')) // Stable copyright year
     const podcastLanding = render(

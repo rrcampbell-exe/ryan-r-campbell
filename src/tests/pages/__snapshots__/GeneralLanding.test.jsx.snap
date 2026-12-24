@@ -288,6 +288,16 @@ exports[`GeneralLanding > default snapshot 1`] = `
             <div
               class="editorial-feature__grid"
             >
+              <h2
+                class="editorial-feature__wordmark"
+              >
+                <img
+                  alt="R: On Everything"
+                  height="256"
+                  src="/podcasts/r-on-everything-wordmark.png"
+                  width="1344"
+                />
+              </h2>
               <div
                 class="editorial-feature__copy"
               >
@@ -296,9 +306,6 @@ exports[`GeneralLanding > default snapshot 1`] = `
                 >
                   Podcast
                 </p>
-                <h2>
-                  R: On Everything
-                </h2>
                 <p>
                   Each episode follows a question wherever it leads, looking for the possibilities hiding between easy extremes.
                 </p>
@@ -312,7 +319,7 @@ exports[`GeneralLanding > default snapshot 1`] = `
               <iframe
                 frameborder="0"
                 height="320"
-                src="https://pinecast.com/embed/player_playlist/r-on-everything?color.primary=%230D1B2E&color.secondary=%23152642&color.accent=%231E3552"
+                src="https://pinecast.com/embed/player_playlist/r-on-everything?color.primary=%230D1B2E&color.secondary=%23152642&color.accent=%23FF5421"
                 title="R: On Everything podcast player"
                 width="100%"
               />
@@ -353,6 +360,9 @@ exports[`GeneralLanding > default snapshot 1`] = `
                     aria-hidden="true"
                     class="content-post content-post--skeleton"
                   >
+                    <div
+                      class="essay-art"
+                    />
                     <h3
                       class="content-post-skeleton__title"
                     >
@@ -386,6 +396,9 @@ exports[`GeneralLanding > default snapshot 1`] = `
                     aria-hidden="true"
                     class="content-post content-post--skeleton"
                   >
+                    <div
+                      class="essay-art"
+                    />
                     <h3
                       class="content-post-skeleton__title"
                     >
@@ -606,6 +619,11 @@ exports[`GeneralLanding > default snapshot 1`] = `
                 author & technologist
                 .
               </p>
+              <p
+                class="footer-signoff"
+              >
+                Keep curious.
+              </p>
             </div>
             <nav
               aria-label="Footer navigation"
@@ -726,9 +744,6 @@ exports[`GeneralLanding > default snapshot 1`] = `
         </footer>
       </div>
     </div>
-    <div
-      class="ReactModalPortal"
-    />
   </body>,
   "container": <div>
     <div
@@ -1014,6 +1029,16 @@ exports[`GeneralLanding > default snapshot 1`] = `
           <div
             class="editorial-feature__grid"
           >
+            <h2
+              class="editorial-feature__wordmark"
+            >
+              <img
+                alt="R: On Everything"
+                height="256"
+                src="/podcasts/r-on-everything-wordmark.png"
+                width="1344"
+              />
+            </h2>
             <div
               class="editorial-feature__copy"
             >
@@ -1022,9 +1047,6 @@ exports[`GeneralLanding > default snapshot 1`] = `
               >
                 Podcast
               </p>
-              <h2>
-                R: On Everything
-              </h2>
               <p>
                 Each episode follows a question wherever it leads, looking for the possibilities hiding between easy extremes.
               </p>
@@ -1038,7 +1060,7 @@ exports[`GeneralLanding > default snapshot 1`] = `
             <iframe
               frameborder="0"
               height="320"
-              src="https://pinecast.com/embed/player_playlist/r-on-everything?color.primary=%230D1B2E&color.secondary=%23152642&color.accent=%231E3552"
+              src="https://pinecast.com/embed/player_playlist/r-on-everything?color.primary=%230D1B2E&color.secondary=%23152642&color.accent=%23FF5421"
               title="R: On Everything podcast player"
               width="100%"
             />
@@ -1079,6 +1101,9 @@ exports[`GeneralLanding > default snapshot 1`] = `
                   aria-hidden="true"
                   class="content-post content-post--skeleton"
                 >
+                  <div
+                    class="essay-art"
+                  />
                   <h3
                     class="content-post-skeleton__title"
                   >
@@ -1112,6 +1137,9 @@ exports[`GeneralLanding > default snapshot 1`] = `
                   aria-hidden="true"
                   class="content-post content-post--skeleton"
                 >
+                  <div
+                    class="essay-art"
+                  />
                   <h3
                     class="content-post-skeleton__title"
                   >
@@ -1331,6 +1359,11 @@ exports[`GeneralLanding > default snapshot 1`] = `
             >
               author & technologist
               .
+            </p>
+            <p
+              class="footer-signoff"
+            >
+              Keep curious.
             </p>
           </div>
           <nav

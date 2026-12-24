@@ -1,4 +1,4 @@
-import { PUBLICATION } from '../../constants/site'
+import { PODCAST_PLAYER, PUBLICATION, WRITESCAST_PLAYER } from '../../constants/site'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useState } from 'react'
 import { PageWrapper, SubNav, Loading, PodcastTeaser } from '../../components'
@@ -52,7 +52,7 @@ const PodcastLanding = () => {
               </div>
             </div>
             <div className='Podcast__platform-container'>
-              <iframe title="R: On Everything podcast player" src="https://pinecast.com/embed/player_playlist/r-on-everything?color.primary=%230D1B2E&amp;color.secondary=%23152642&amp;color.accent=%231E3552" seamless height={400} style={{ border: '2px solid #9E5E2F', borderRadius: '4px', padding: '8px' }} className="pinecast-embed pinecast-player" frameBorder="0" width="100%"></iframe>
+              <iframe title="R: On Everything podcast player" src={PODCAST_PLAYER} seamless height={400} style={{ border: '1px solid var(--glass-border-active)', borderRadius: '4px', padding: '8px' }} className="pinecast-embed pinecast-player" frameBorder="0" width="100%"></iframe>
               <iframe title='Subscribe to R: On Everything' src='https://pnc.st/s/r-on-everything/embed' seamless scrolling='no' height={40} className='pinecast-embed' frameBorder='0' width='100%'></iframe>
             </div>
           </section>
@@ -69,7 +69,7 @@ const PodcastLanding = () => {
             </div>
             <div id='podcast-player' className='podcast-player'>
               {!isLoaded && <Loading height='400px'/>}
-              <iframe title='A playlist of the 100 most-recent Writescast Network episodes' onLoad={() => setIsLoaded(true)} src='https://pinecast.com/embed/player_playlist/the-writescast-network?color.primary=%23000000&amp;color.secondary=%23cbd3da&amp;color.accent=%23df633b' border='0' style={{ border: '0', borderRadius: '4px' }} height={isLoaded ? '400' : '0'}></iframe>
+              <iframe title='A playlist of the 100 most-recent Writescast Network episodes' onLoad={() => setIsLoaded(true)} src={WRITESCAST_PLAYER} border='0' style={{ border: '0', borderRadius: '4px' }} height={isLoaded ? '400' : '0'}></iframe>
             </div>
             <div id='all-episodes' className='ContentHub'>
               <PodcastTeaser episodesToDisplay={episodesToDisplay} episodesPage={episodesPage}/>

@@ -57,6 +57,8 @@ describe('WorkPage', () => {
     expect(screen.getByRole('link', { name: 'View source for Real Fake Birds on GitHub' })).toHaveAttribute('href', 'https://github.com/rrcampbell-exe/real-fake-birds')
     expect(screen.getByRole('link', { name: 'View source for This website on GitHub' })).toHaveAttribute('href', 'https://github.com/rrcampbell-exe/ryan-r-campbell')
     expect(screen.getByRole('link', { name: 'View source for This website on GitHub' })).toHaveTextContent('View source')
+    const siteCard = screen.getByRole('heading', { name: 'This website' }).closest('article')
+    expect(within(siteCard).getByRole('img', { name: 'Ryan R. Campbell monogram' })).toHaveAttribute('src', '/favicon.svg')
     expect(screen.queryByRole('link', { name: 'Visit the website' })).not.toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Visit The Druids Den' })).toHaveAttribute('href', 'https://www.druidsdenwi.com/')
     expect(screen.getByRole('link', { name: 'View source for The Druids Den on GitHub' })).toHaveAttribute('href', 'https://github.com/rrcampbell-exe/druids-den')

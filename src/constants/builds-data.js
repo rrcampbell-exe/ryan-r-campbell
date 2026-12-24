@@ -1,3 +1,5 @@
+import { SITE_MARK } from './site'
+
 export const publicProjects = [
   {
     logo: './builds/real-fake-birds-app-logo.png',
@@ -13,8 +15,8 @@ export const publicProjects = [
     gitHubAriaLabel: 'View source for Real Fake Birds on GitHub',
   },
   {
-    logo: './2026-blue-favicon-ryan-r-campbell.png',
-    alt: 'Blue favicon for Ryan R. Campbell',
+    logo: SITE_MARK,
+    alt: 'Ryan R. Campbell monogram',
     title: 'This website',
     teaser: 'The digital home for Ryan R. Campbell',
     description: 'This site brings together essays, books, a podcast, and public projects. I built it with React; its source is available to explore.',

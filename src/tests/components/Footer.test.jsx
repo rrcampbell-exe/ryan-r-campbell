@@ -42,5 +42,6 @@ describe('Footer', () => {
     )
 
     expect(getByText('author & technologist.')).toBeInTheDocument()
+    expect(getByText('Keep curious.')).toBeInTheDocument()
   })
 })

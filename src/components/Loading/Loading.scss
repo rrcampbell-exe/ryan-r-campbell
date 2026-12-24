@@ -3,13 +3,15 @@
   justify-content: center;
   flex-direction: column;
   align-items: center;
-  background-color: #efefef;
+  background-color: var(--bg-section);
   border-radius: 4px;
   margin: 2rem 0 1rem 0;
 
+  #microphone-svg path { stroke: var(--signal); }
+
   p {
     margin: 0.5rem 0;
-    color: var(--main-dark-color);
+    color: var(--text-primary);
   }
 
   .loader-content {

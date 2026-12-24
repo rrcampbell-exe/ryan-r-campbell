@@ -7,9 +7,7 @@
   gap: var(--space-8);
   margin: 0 calc(-1 * var(--page-gutter)) var(--space-8);
   padding: var(--space-3) var(--page-gutter);
-  background: rgba(7, 16, 29, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: var(--bg-page);
   border-bottom: 1px solid var(--glass-border);
   overflow: visible;
   scrollbar-width: none;

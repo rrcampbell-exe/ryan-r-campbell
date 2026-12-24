@@ -1,16 +1,13 @@
-import { PROFESSIONAL_TITLE, PUBLICATION } from '../../constants/site'
+import { PODCAST_PLAYER, PROFESSIONAL_TITLE, PUBLICATION } from '../../constants/site'
 import ForthcomingBooks from '../../components/Books/ForthcomingBooks'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { useState } from 'react'
 import { Books, BlogTeaser, PageWrapper } from '../../components'
 import { useDocumentTitle, useMetaTags } from '../../hooks'
-import ReactModal from 'react-modal'
-import PropTypes from 'prop-types'
 
 const description = 'Ryan R. Campbell is an author and technologist exploring work, creativity, and the strange business of being human. He hosts R: On Everything.'
 
-const GeneralLanding = ({ pageNotFound }) => {
-  const navigate = useNavigate()
+const GeneralLanding = () => {
   const [latestEssayLink, setLatestEssayLink] = useState(null)
   useDocumentTitle('Ryan R. Campbell')
   useMetaTags([
@@ -56,13 +53,15 @@ const GeneralLanding = ({ pageNotFound }) => {
 
         <section className='editorial-feature'>
           <div className='editorial-feature__grid'>
+            <h2 className='editorial-feature__wordmark'>
+              <img src='/podcasts/r-on-everything-wordmark.png' width='1344' height='256' alt='R: On Everything' />
+            </h2>
             <div className='editorial-feature__copy'>
               <p className='section-label'>Podcast</p>
-              <h2>R: On Everything</h2>
               <p>Each episode follows a question wherever it leads, looking for the possibilities hiding between easy extremes.</p>
               <Link to='/podcasts' className='text-link'>Explore the podcast →</Link>
             </div>
-            <iframe title='R: On Everything podcast player' src='https://pinecast.com/embed/player_playlist/r-on-everything?color.primary=%230D1B2E&amp;color.secondary=%23152642&amp;color.accent=%231E3552' height='320' frameBorder='0' width='100%' />
+            <iframe title='R: On Everything podcast player' src={PODCAST_PLAYER} height='320' frameBorder='0' width='100%' />
           </div>
         </section>
 
@@ -115,32 +114,8 @@ const GeneralLanding = ({ pageNotFound }) => {
         </section>
 
       </main>
-
-      {/* 404 modal — kept intact */}
-      <ReactModal
-        isOpen={pageNotFound}
-        onRequestClose={() => navigate('/')}
-      >
-        <div className='modal-content'>
-          <h2>Welcome to the new site!</h2>
-          <div className='image-container'>
-            <img src='./2024-ryan-r-campbell-with-hat-on-outdoors.jpg' alt='' />
-            <img src='./round-favicon-2024-ryan-r-campbell.png' alt='' />
-            <img src='./ryan-r-campbell-bookshelf-background.jpg' alt='' />
-          </div>
-          <h3>But we couldn&apos;t find the page you were looking for...</h3>
-          <p>It might have been moved as part of a recent site migration.</p>
-          <p>
-            <Link to='/'>homepage</Link> | <Link to='/contact'>contact</Link>
-          </p>
-        </div>
-      </ReactModal>
     </PageWrapper>
   )
 }
 
 export default GeneralLanding
-
-GeneralLanding.propTypes = {
-  pageNotFound: PropTypes.bool,
-}

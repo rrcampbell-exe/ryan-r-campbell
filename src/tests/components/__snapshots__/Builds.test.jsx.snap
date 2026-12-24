@@ -72,9 +72,9 @@ exports[`Builds > default snapshot 1`] = `
         class="build-tile__logo-wrap"
       >
         <img
-          alt="Blue favicon for Ryan R. Campbell"
+          alt="Ryan R. Campbell monogram"
           class="build-tile__logo"
-          src="./2026-blue-favicon-ryan-r-campbell.png"
+          src="/favicon.svg"
         />
       </div>
       <div

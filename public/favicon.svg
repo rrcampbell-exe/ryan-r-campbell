@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="96" height="96">
+  <title>Ryan R. Campbell</title>
+  <rect width="1000" height="1000" rx="180" fill="#0D1B2E"/>
+  <!-- Outlined Cormorant Garamond Semibold, with the heavier stroke of the small mark. -->
+  <path fill="#FFF0CF" stroke="#FFF0CF" stroke-width="33" stroke-linejoin="round"
+        transform="translate(120 812.5) scale(1.625 -1.625)"
+        d="M155 271 L148 283 Q186 328 212.5 352.5 Q239 377 257 386.5 Q275 396 291 396
+           Q312 396 333.5 381.5 Q355 367 355 345 Q355 327 344 315 Q333 303 313 303
+           Q295 303 285 313 Q275 323 266 332 Q257 341 241 341 Q233 341 224 336.5
+           Q215 332 199 317 Q183 302 155 271 Z
+           M41 0 Q38 0 38 6 Q38 12 41 12 Q75 12 86 26 Q97 40 97 81 L97 272
+           Q97 304 90 319 Q83 334 65 334 Q56 334 43 330 Q30 326 15 319 Q11 318 8.5 323.5
+           Q6 329 9 330 L140 394 Q145 396 147 396 Q157 396 167.5 373 Q178 350 178 306
+           L178 81 Q178 54 186 38.5 Q194 23 214 17.5 Q234 12 270 12 Q274 12 274 6
+           Q274 0 270 0 Q244 0 210.5 1 Q177 2 138 2 Q111 2 85.5 1 Q60 0 41 0 Z"/>
+  <circle cx="780" cy="720" r="105" fill="#FF5421"/>
+</svg>
