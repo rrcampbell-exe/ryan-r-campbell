@@ -14,6 +14,7 @@ const Footer = () => {
             ryan r<span className='footer-dot'>.</span> campbell
           </Link>
           <p className='footer-tagline'>{PROFESSIONAL_TITLE.toLowerCase()}.</p>
+          <p className='footer-signoff'>Keep curious.</p>
         </div>
 
         <nav className='footer-nav' aria-label='Footer navigation'>

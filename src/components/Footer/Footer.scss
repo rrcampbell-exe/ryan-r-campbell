@@ -4,7 +4,7 @@
   margin-right: calc(-1 * var(--page-gutter));
   padding: var(--space-12) var(--page-gutter) 0;
   border-top: 1px solid var(--glass-border);
-  background: rgba(4, 9, 20, 0.6);
+  background: rgba(4, 14, 19, 0.6);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 
@@ -58,6 +58,12 @@
     margin: 0;
     line-height: 1.65;
     max-width: 22rem;
+  }
+
+  .footer-signoff {
+    margin: var(--space-2) 0 0;
+    font: italic 500 1.5rem/1.2 var(--font-display);
+    color: var(--cream);
   }
 
   // Nav columns shared styles
@@ -115,7 +121,7 @@
 
     span {
       font-size: 0.72rem;
-      color: var(--steel);
+      color: var(--slate);
       font-weight: 300;
       letter-spacing: 0.06em;
     }

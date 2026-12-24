@@ -1,4 +1,4 @@
-import { PROFESSIONAL_TITLE, PUBLICATION } from '../../constants/site'
+import { PODCAST_PLAYER, PROFESSIONAL_TITLE, PUBLICATION } from '../../constants/site'
 import ForthcomingBooks from '../../components/Books/ForthcomingBooks'
 import { Link, useNavigate } from 'react-router-dom'
 import { useState } from 'react'
@@ -56,13 +56,15 @@ const GeneralLanding = ({ pageNotFound }) => {
 
         <section className='editorial-feature'>
           <div className='editorial-feature__grid'>
+            <h2 className='editorial-feature__wordmark'>
+              <img src='/podcasts/r-on-everything-wordmark.png' width='1344' height='256' alt='R: On Everything' />
+            </h2>
             <div className='editorial-feature__copy'>
               <p className='section-label'>Podcast</p>
-              <h2>R: On Everything</h2>
               <p>Each episode follows a question wherever it leads, looking for the possibilities hiding between easy extremes.</p>
               <Link to='/podcasts' className='text-link'>Explore the podcast →</Link>
             </div>
-            <iframe title='R: On Everything podcast player' src='https://pinecast.com/embed/player_playlist/r-on-everything?color.primary=%230D1B2E&amp;color.secondary=%23152642&amp;color.accent=%231E3552' height='320' frameBorder='0' width='100%' />
+            <iframe title='R: On Everything podcast player' src={PODCAST_PLAYER} height='320' frameBorder='0' width='100%' />
           </div>
         </section>
 

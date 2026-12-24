@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test, vi } from 'vitest'
-import { cleanup, render, screen, waitFor } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import ContextAndRouterProvider from '../test-utils'
 import { BlogTeaser } from '../../components'
 
@@ -95,5 +95,33 @@ describe('BlogTeaser', () => {
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Latest essays are unavailable right now.')
     expect(screen.getByRole('link', { name: 'Browse the Substack archive.' })).toHaveAttribute('href', 'https://www.r-on-everything.com/')
+  })
+})
+
+describe('Essay artwork', () => {
+  afterEach(() => vi.unstubAllGlobals())
+
+  test('uses the feed artwork and keeps both stories readable when art is absent or fails', async () => {
+    const image = 'https://substackcdn.com/latest.png'
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => [{ ...feedPosts[0], image }, feedPosts[1]]
+    }))
+    const { container } = renderTeaser()
+    await screen.findByRole('heading', { name: 'Latest essay' })
+    const pictures = container.querySelectorAll('img')
+    expect(pictures).toHaveLength(1)
+    expect(pictures[0]).toHaveAttribute('src', image)
+    expect(pictures[0]).toHaveAttribute('alt', '')
+    fireEvent.error(pictures[0])
+    expect(pictures[0]).not.toBeVisible()
+    expect(screen.getAllByRole('link', { name: 'Read the essay' }).map(a => a.href))
+      .toEqual(feedPosts.map(post => post.link))
+  })
+
+  test('keeps the archive available when no essays qualify', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => [] }))
+    renderTeaser()
+    expect(await screen.findByRole('link', { name: 'Browse the Substack archive.' })).toBeVisible()
   })
 })

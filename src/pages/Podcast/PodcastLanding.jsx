@@ -1,4 +1,4 @@
-import { PUBLICATION } from '../../constants/site'
+import { PODCAST_PLAYER, PUBLICATION } from '../../constants/site'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useState } from 'react'
 import { PageWrapper, SubNav, Loading, PodcastTeaser } from '../../components'
@@ -52,7 +52,7 @@ const PodcastLanding = () => {
               </div>
             </div>
             <div className='Podcast__platform-container'>
-              <iframe title="R: On Everything podcast player" src="https://pinecast.com/embed/player_playlist/r-on-everything?color.primary=%230D1B2E&amp;color.secondary=%23152642&amp;color.accent=%231E3552" seamless height={400} style={{ border: '2px solid #9E5E2F', borderRadius: '4px', padding: '8px' }} className="pinecast-embed pinecast-player" frameBorder="0" width="100%"></iframe>
+              <iframe title="R: On Everything podcast player" src={PODCAST_PLAYER} seamless height={400} style={{ border: '1px solid var(--glass-border-active)', borderRadius: '4px', padding: '8px' }} className="pinecast-embed pinecast-player" frameBorder="0" width="100%"></iframe>
               <iframe title='Subscribe to R: On Everything' src='https://pnc.st/s/r-on-everything/embed' seamless scrolling='no' height={40} className='pinecast-embed' frameBorder='0' width='100%'></iframe>
             </div>
           </section>

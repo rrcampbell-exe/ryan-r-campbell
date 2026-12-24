@@ -30,6 +30,11 @@ exports[`Footer > default snapshot 1`] = `
         >
           author & technologist.
         </p>
+        <p
+          class="footer-signoff"
+        >
+          Keep curious.
+        </p>
       </div>
       <nav
         aria-label="Footer navigation"

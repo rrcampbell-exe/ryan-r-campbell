@@ -1,27 +1,26 @@
 @import './imported-styles.css';
 
-/* ============================================================
-   DESIGN TOKENS
-   Palette inspired by the deep navy of the headshot backdrop,
-   warm copper as a confident accent, and cream as warm text.
-   ============================================================ */
+/* Author site and R: On Everything share the same three brand colors. */
 :root {
   /* --- Color primitives --- */
-  --midnight:         #0D1B2E;   /* deepest navy — hero bg */
-  --navy:             #152642;   /* rich navy — section bg */
-  --ink:              #1E3552;   /* medium navy — cards, wells */
-  --steel:            #3D5470;   /* border, divider */
-  --slate:            #7C93AA;   /* muted text, labels */
-  --fog:              #B0C0D0;   /* placeholder, disabled */
-  --cream:            #F2EDE3;   /* warm body text on dark */
-  --parchment:        #E8E2D7;   /* secondary text on dark */
+  --midnight:         #0A1B22;
+  --signal:           #FF5421;
+  --cream:            #FFF0CF;
+  --paper:            #F2EDE3;
+  --parchment:        #E8E2D7;
+  --navy:             #11272F;
+  --ink:              #19343D;
+  --steel:            #526E77;
+  --slate:            #9EB3BA;
+  --fog:              #B7C8CE;
   --white:            #FFFFFF;
 
-  /* Copper accent family */
-  --copper:           #C87941;
-  --copper-light:     #E09A5E;
-  --copper-dim:       #9E5E2F;
-  --copper-glow:      rgba(200, 121, 65, 0.14);
+  /* Keep the existing component aliases tied to the shared accent. */
+  --copper:           var(--signal);
+  --copper-light:     #FF825B;
+  --copper-dim:       #BF481F;
+  --copper-glow:      color-mix(in srgb, var(--signal) 14%, transparent);
+  --header-surface:   color-mix(in srgb, var(--midnight) 85%, transparent);
 
   /* Light-mode surface tones */
   --surface-light:    #F9F6F1;   /* warm off-white page bg */
@@ -34,7 +33,7 @@
   --bg-section:       var(--navy);
   --bg-card:          var(--ink);
   --border-color:     var(--steel);
-  --text-primary:     var(--cream);
+  --text-primary:     var(--paper);
   --text-secondary:   var(--parchment);
   --text-accent:      var(--copper);
 
@@ -84,7 +83,7 @@
   --glass-bg:       rgba(255, 255, 255, 0.035);
   --glass-bg-hover: rgba(255, 255, 255, 0.06);
   --glass-border:   rgba(255, 255, 255, 0.08);
-  --glass-border-active: rgba(200, 121, 65, 0.4);
+  --glass-border-active: color-mix(in srgb, var(--signal) 40%, transparent);
   --glass-blur:     blur(20px);
 
   /* --- Legacy compat aliases (keep existing component code working) --- */
@@ -93,7 +92,7 @@
   --main-accent-color:    var(--copper);
   --shadow:               rgba(0,0,0,0.33);
   --main-accent-shadow:   var(--copper-glow);
-  --main-accent-extended: rgba(200,121,65,0.8);
+  --main-accent-extended: color-mix(in srgb, var(--signal) 80%, transparent);
   --cool-dark-color:      #4A6FA5;
   --cool-light-color:     #8BAFD4;
   --standard-box-shadow:  var(--shadow-md);
@@ -158,6 +157,7 @@ main#main-content:focus {
 
 /* --- Headings: Cormorant Garamond for editorial weight --- */
 h1, h2, h3, h4, h5, h6 {
+  color: var(--cream);
   font-family: var(--font-display);
   font-weight: 600;
   line-height: 1.2;
@@ -341,64 +341,18 @@ button {
   margin: var(--space-4) 0;
 }
 
-/* ============================================================
-   THEME WRAPPER — dark only
-   ============================================================ */
+/* The legacy light theme preference uses the same site design. */
 .dark-theme,
 .light-theme {
-  padding: 0 var(--page-gutter) 0;
+  padding: 0 var(--page-gutter);
   min-height: 100vh;
   transition: background-color var(--slow), color var(--slow);
-
-  @media (max-width: 600px) {
-    padding-left: var(--space-6);
-    padding-right: var(--space-6);
-  }
-}
-
-.dark-theme {
-  color: var(--cream);
+  color: var(--text-primary);
   background:
-    radial-gradient(ellipse at 18% 0%, rgba(20, 50, 95, 0.7) 0%, transparent 55%),
-    radial-gradient(ellipse at 82% 70%, rgba(200, 121, 65, 0.07) 0%, transparent 45%),
-    #07101D;
+    radial-gradient(ellipse at 18% 0%, rgba(35, 74, 86, 0.46), transparent 55%),
+    radial-gradient(ellipse at 82% 70%, color-mix(in srgb, var(--signal) 5%, transparent), transparent 45%),
+    var(--bg-page);
   border-color: var(--steel);
-
-  --bg-page:        #07101D;
-  --bg-section:     var(--navy);
-  --bg-card:        var(--ink);
-  --border-color:   var(--steel);
-  --text-primary:   var(--cream);
-  --text-secondary: var(--parchment);
-
-  .content-post-underline {
-    background-color: var(--steel);
-  }
-
-  .Header a,
-  .Contact a {
-    color: var(--cream);
-  }
-
-  .external-link-svg { stroke: var(--cream); }
-  #robot-svg         { fill: var(--cream); }
-}
-
-/* light-theme retained as alias — same dark styling since toggle is removed */
-.light-theme {
-  color: var(--cream);
-  background:
-    radial-gradient(ellipse at 18% 0%, rgba(20, 50, 95, 0.7) 0%, transparent 55%),
-    radial-gradient(ellipse at 82% 70%, rgba(200, 121, 65, 0.07) 0%, transparent 45%),
-    #07101D;
-  border-color: var(--steel);
-
-  --bg-page:        #07101D;
-  --bg-section:     var(--navy);
-  --bg-card:        var(--ink);
-  --border-color:   var(--steel);
-  --text-primary:   var(--cream);
-  --text-secondary: var(--parchment);
 
   .Header a,
   .Contact a {

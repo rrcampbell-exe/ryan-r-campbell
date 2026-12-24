@@ -41,6 +41,8 @@ describe('GeneralLanding', () => {
     const hero = container.querySelector('.editorial-hero')
 
     expect(hero).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'R: On Everything' })).toContainElement(screen.getByAltText('R: On Everything'))
+    expect(screen.getByTitle('R: On Everything podcast player')).toHaveAttribute('src', expect.stringContaining('color.primary=%230A1B22'))
   })
 
   test('should reserve the hero image with intrinsic dimensions', () => {
