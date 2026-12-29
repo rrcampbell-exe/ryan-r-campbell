@@ -29,6 +29,7 @@ export const forthcomingBooks = [
   {
     title: 'Make AI Earn Its Place',
     href: '/books/make-ai-earn-its-place',
+    companion: { title: 'Friday by Noon', href: '/maieip' },
     goodreadsUrl: 'https://www.goodreads.com/book/show/271109378-make-ai-earn-its-place',
     status: 'Forthcoming in 2027',
     genre: 'Business & technology',
