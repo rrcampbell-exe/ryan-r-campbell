@@ -7,6 +7,8 @@ import { forthcomingBooks } from './constants/forthcoming-books.js'
 import './App.css'
 import { ThemeProvider } from './Theme.jsx'
 
+const FourthCompany = React.lazy(() => import('./pages/FourthCompany/FourthCompany'))
+
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <ThemeProvider>
@@ -20,6 +22,11 @@ ReactDOM.createRoot(document.getElementById('root')).render(
           ))}
           <Route path='/books/*' element={<Navigate to='/books' />} />
           <Route path='/books' element={<BooksLanding />} />
+          <Route path='/ccc' element={
+            <React.Suspense fallback={<p role='status'>Opening The Fourth Company…</p>}>
+              <FourthCompany />
+            </React.Suspense>
+          } />
           <Route path='/field-notes' element={<FieldNotes />} />
           <Route path='/ai' element={<AIEnablement />} />
           <Route path='/about' element={<GeneralAbout />} />

@@ -10,6 +10,7 @@ export const forthcomingBooks = [
   {
     title: 'The Cosmically Conscious Corporation',
     href: '/books/the-cosmically-conscious-corporation',
+    companion: { title: 'The Fourth Company', href: '/ccc' },
     goodreadsUrl: 'https://www.goodreads.com/book/show/271109265-the-cosmically-conscious-corporation',
     status: 'Forthcoming in 2027',
     genre: 'Business & leadership',

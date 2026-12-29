@@ -1,0 +1,126 @@
+[
+  {
+    "slug": "thursdays",
+    "title": "Who Gave You All My Thursdays?",
+    "subject": "Can we make Thursdays optional?",
+    "sender": "Dana, project coordinator",
+    "recipient": "You, the team lead",
+    "body": [
+      "Every Thursday at four, Sales meets with all eight installers to set delivery dates. Luis asked if he could skip it when he’s out on a job. Last week he pulled over in a parking lot for half an hour to hear us schedule everybody else."
+    ],
+    "request": "I’m renewing the invitation today. What should I send?",
+    "choices": [
+      {
+        "action": "Make attendance optional and send everyone the minutes.",
+        "when": "A week later",
+        "reply": "“I skipped the meeting. By the time I got the minutes, Sales had promised the customer I’d be there Friday. I’m already booked.”",
+        "author": "Luis, installer",
+        "question": "What could Luis still change by the time he got the minutes?",
+        "example": "“You can skip the meeting. Sales will hold the date until you confirm. If a customer needs an answer sooner, I’ll find an installer who’s available to take the call.”"
+      },
+      {
+        "action": "Keep everyone on the invite and move it to the morning.",
+        "when": "The next morning",
+        "reply": "“Luis can make it. The two installers on the late shift will have to come in three hours early. Do you want me to put that on their time sheets?”",
+        "author": "Dana, project coordinator",
+        "question": "Whose working hours did the new invitation assume?",
+        "example": "“Keep the morning slot for the early shift. I’ll cover the late shift’s part of the meeting and check with them before I confirm any dates. Sales may have to wait a few hours.”"
+      },
+      {
+        "action": "Cancel the meeting and ask for updates in writing.",
+        "when": "That Thursday",
+        "reply": "“I sent my update at noon. Sales used it to offer the same open slot to two different customers. We used to catch that in the meeting.”",
+        "author": "Luis, installer",
+        "question": "Who can see both promises while there’s still time to change one?",
+        "example": "“I’ll keep one schedule for both sales reps. Until we can see each other’s bookings, I’ll confirm each slot myself. Let’s see how much time that takes next week.”"
+      }
+    ],
+    "task": "What will the next invitation say about who can commit an installer to a date?",
+    "application": "Look at a meeting on your own calendar. What could someone commit you to in your absence? What would you want the invitation to say about that?",
+    "reference": "Principle 10 · Meaningful agency should be preserved."
+  },
+  {
+    "slug": "street-sweeper",
+    "title": "The Second Street Sweeper",
+    "subject": "Can we close the complaint?",
+    "sender": "Jo, site supervisor",
+    "recipient": "You, the project director",
+    "body": [
+      "A neighbor says mud from our trucks makes it hard to see the lane markings after dark. We hired a second street sweeper. Both drivers have been making their rounds for a week."
+    ],
+    "request": "The town wants an update this afternoon. What do we report?",
+    "choices": [
+      {
+        "action": "Close the complaint and send the cleaning logs.",
+        "when": "That evening",
+        "reply": "“I can see both sweepers from my kitchen. I still can’t see the centerline on the bend when I drive home.”",
+        "author": "A neighbor",
+        "question": "What did the logs establish? What did the town need to know?",
+        "example": "“Please reopen the complaint. We told the town how often we clean the road. We owe them an answer about whether a driver can see the centerline. I’ll check the bend tonight.”"
+      },
+      {
+        "action": "Keep it open until someone checks the road after dark.",
+        "when": "After the inspection",
+        "reply": "“I drove the route at eight and could see the lines. The last trucks leave at nine. Do you want me to check again?”",
+        "author": "Jo, site supervisor",
+        "question": "Which trip would tell you whether the neighbor can see the lines on her way home?",
+        "example": "“Yes. Put the extra hour on my budget. If the lines are obscured after the last truck, call me from the site. We’ll need to change the cleaning schedule.”"
+      },
+      {
+        "action": "Ask the neighbor to tell us if it happens again.",
+        "when": "Two weeks later",
+        "reply": "“I stopped calling. Now I take the long way home.”",
+        "author": "A neighbor",
+        "question": "What would the absence of complaints tell you about the road?",
+        "example": "“We’ve been counting on our neighbors to inspect the road for us. I’ll put a check on our closing shift and tell the town how we’ll report what we find.”"
+      }
+    ],
+    "task": "What can you tell the town today? Who will check what drivers can actually see?",
+    "application": "Think of a fix you’ve paid for. Who would know whether it worked? How could you find out without giving that person another job?",
+    "reference": "Chapter 10 · The Corporation and the Community",
+    "fieldNote": "did-the-fix-work",
+    "source": "Fictional scenario inspired by the essay on truck traffic."
+  },
+  {
+    "slug": "walkthrough",
+    "title": "Could You Walk Us Through That?",
+    "subject": "Could you walk us through that?",
+    "sender": "Dana, project coordinator",
+    "recipient": "You, Luis, one of the installers",
+    "body": [
+      "Luis, you were right about the job in Franklin. The machine would’ve fit through the door just fine. It never would’ve made the turn into the hall. How on earth did you catch that from a photo?",
+      "Remember your suggestion that we spare you and Rae some of those four-hour drives? The software team wants to build a check into our quoting tool so we can skip some of the site visits."
+    ],
+    "request": "Could they record you talking through ten jobs like Franklin? I can clear Thursday afternoon for you.",
+    "context": "You and Rae are paid by the hour. The recording is voluntary.",
+    "choices": [
+      {
+        "action": "Agree. You’ve been asking for this for a year.",
+        "when": "Before Thursday",
+        "reply": "“I’d be happy to spend less time in the van, too. Those visits are the only reason I get forty hours when installations slow down. Did they tell you what we’ll do instead?”",
+        "author": "Rae, another installer",
+        "question": "You came up with the idea. How much say do you have over what happens if it works?",
+        "example": "“I’d still like to help. Could we get Rae and the branch manager together before Thursday? I hadn’t thought about what we’d be doing between installations.”"
+      },
+      {
+        "action": "Ask what happens to your hours if it works.",
+        "when": "Later that day",
+        "reply": "“I can pay you for Thursday. The branch manager sets the staffing budget. She’s waiting to see how many trips we can cut before she decides how many hours to budget for next year.”",
+        "author": "Dana, project coordinator",
+        "question": "What would you want settled before the company learns how much of your work it can do without you?",
+        "example": "“I’m willing to test it. I’d like the branch manager to agree to keep our hours steady during the trial and sit down with both of us before next year’s schedule is set.”"
+      },
+      {
+        "action": "Pass on the recording for now.",
+        "when": "The following morning",
+        "reply": "“Dana asked me instead. I said yes. The thought of making it home in time to have dinner with my kids a couple nights a week sounded awfully good. Is there something I should know?”",
+        "author": "Rae, another installer",
+        "question": "What, if anything, do you want to tell Rae? Which parts of this conversation belong to management?",
+        "example": "“I’d love to get home earlier, too. I’m worried about losing hours between jobs. I don’t know what they’re planning. I’m fine with you doing the recording.”"
+      }
+    ],
+    "task": "What do you want to say as Luis? You’re free to leave it here.",
+    "application": "Now you’re the branch manager. You asked for help, and you’d like an honest answer. What are you prepared to put in writing before either installer agrees?",
+    "reference": "Chapter 9 · Technology, Automation, and the People on the Other Side"
+  }
+]
