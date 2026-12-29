@@ -37,7 +37,9 @@
   color: var(--fog);
 }
 
-.field-notes__source { margin: 0; font-size: 1rem; }
+.field-notes__download + .field-notes__download { margin-top: calc(-1 * var(--space-3)); }
+.field-notes__download a { text-align: center; }
+.field-notes__source { margin: var(--space-2) 0 0; font-size: 1rem; }
 .field-notes__source a { text-decoration: underline; text-underline-offset: 0.2em; }
 .field-notes a:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
 
