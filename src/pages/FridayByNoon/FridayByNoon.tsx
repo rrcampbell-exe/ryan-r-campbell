@@ -1,14 +1,15 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { ChevronDown, FileText, NotebookText, ArrowRight } from 'lucide-react'
+import { ArrowRight, ChevronDown } from 'lucide-react'
 import { PageWrapper } from '../../components'
 import { useDocumentTitle, useMetaTags } from '../../hooks'
 import '../FourthCompany/FourthCompany.css'
 import './FridayByNoon.css'
 
 const book = '/books/make-ai-earn-its-place'
-const title = 'Friday by Noon | Make AI Earn Its Place | Ryan R. Campbell'
-const description = 'Dana has a customer on the line. Check an AI summary against the meeting notes and decide what The Fourth Company can promise by noon tomorrow.'
+const question = 'How carefully do you check AI’s work?'
+const title = question + ' | Make AI Earn Its Place | Ryan R. Campbell'
+const description = 'Try a three-minute workplace exercise. You have an AI summary, the original meeting notes and a decision to make. How much you check is up to you.'
 const metaTags = [
   { type: 'name', name: 'description', content: description },
   { type: 'property', name: 'og:title', content: title },
@@ -57,7 +58,52 @@ const notes: Note[] = [
   },
 ]
 const claims = notes.filter(note => note.claim)
-const stages = ['summary', 'notes', 'reply', 'flag', 'follow-up', 'compare', 'return-trip']
+const stages = ['assignment', 'summary', 'notes', 'reply', 'flag', 'follow-up', 'compare', 'return-trip']
+const stepNames = ['Your assignment', 'Your decision', 'What happened']
+
+function Step({ number }: { number: 1 | 2 | 3 }) {
+  return (
+    <div className='fc-heading'>
+      <span>{stepNames[number - 1]}</span>
+      <span>Step {number} of 3</span>
+    </div>
+  )
+}
+
+function Invitation() {
+  return (
+    <article className='friday-invitation' id='welcome'>
+      <p className='section-label'>An interactive exercise</p>
+      <h1>{question}</h1>
+      <p>I imagine you’d tell me it depends on the work.</p>
+      <p>Fair enough.</p>
+      <p>I’ve got a decision for you to make. You’ll have an AI summary of a meeting you missed, the original notes, and as much time as you’d like to review either. Once you decide, you’ll see how it plays out.</p>
+      <p>All I ask is that you approach the decision as you would at work.</p>
+      <p className='friday-signature'>Ryan R. Campbell</p>
+      <div className='friday-start'>
+        <Link to='#assignment'>Begin the exercise <ArrowRight size={19} aria-hidden='true' /></Link>
+        <span>About 3 minutes. No account needed.</span>
+      </div>
+    </article>
+  )
+}
+
+function Assignment() {
+  return (
+    <>
+      <Step number={1} />
+      <h1>Friday by Noon</h1>
+      <p>You lead the installation crew at The Fourth Company, a fictional equipment supplier. Tomorrow you’re due at Bay View Bindery to install a paper cutter. The bindery has six hundred wedding programs to trim.</p>
+      <p>You missed Thursday’s scheduling meeting. A few minutes after it ends, your project coordinator sends you a message.</p>
+      <figure>
+        <figcaption>Dana · Thursday, 4:22 p.m.</figcaption>
+        <blockquote>“I’ve got Marta at Bay View Bindery on the line. Can I promise her we’ll have the cutter running by noon tomorrow?”</blockquote>
+      </figure>
+      <p>Dana’s included an AI summary and the original meeting notes. It’s your call whether to promise noon.</p>
+      <Link className='fc-primary' to='#summary'>Review the AI summary <ArrowRight size={18} aria-hidden='true' /></Link>
+    </>
+  )
+}
 
 function Excerpt({ note }: { note: Note }) {
   return (
@@ -89,7 +135,7 @@ function MeetingNotes({ select = false }: { select?: boolean }) {
 function Summary({ expanded, toggle }: { expanded: string[], toggle: (time: string) => void }) {
   return (
     <>
-      <p className='fc-caption'>Open any statement to see the line it came from.</p>
+      <p className='friday-hint'>If you’d like to check the summary, open any statement to see its source or <Link to='#notes'>read the full meeting notes</Link>.</p>
       <ol className='friday-claims'>
         {claims.map((note, index) => {
           const open = expanded.includes(note.time)
@@ -110,26 +156,75 @@ function Summary({ expanded, toggle }: { expanded: string[], toggle: (time: stri
   )
 }
 
-function FollowUp({ flag }: { flag?: Note }) {
+function Decision({ readingNotes, expanded, toggle }: {
+  readingNotes: boolean
+  expanded: string[]
+  toggle: (time: string) => void
+}) {
+  const navigate = useNavigate()
   return (
     <>
-      <div className='fc-heading'><span>In reply</span><span>{flag ? 'Thu · 4:25 p.m.' : 'Fri · 11:06 a.m.'}</span></div>
-      <h2>{flag ? 'You asked Dana to wait.' : 'You promised noon.'}</h2>
-      {flag && <Excerpt note={flag} />}
-      <blockquote>“{flag ? flag.reply : 'We just got the cutter upstairs. Luis needs two hours. Marta gave up her slot at the other shop yesterday. Any idea where we can trim six hundred programs in a hurry?'}”</blockquote>
-      <p>— Dana, project coordinator</p>
-      <Link to='#compare' className='fc-primary'>Compare the summary and notes <ArrowRight size={18} aria-hidden='true' /></Link>
-      <div className='fc-actions'><Link to='#reply'>← Try another reply</Link></div>
+      <Step number={2} />
+      <h1>{readingNotes ? 'Meeting notes' : 'AI summary'}</h1>
+      <p>Can your crew have Bay View Bindery’s new cutter running by noon on Friday? When you’re ready, choose a reply to Dana below.</p>
+      {readingNotes ? (
+        <>
+          <Link to='#summary'>← Back to the AI summary</Link>
+          <MeetingNotes />
+        </>
+      ) : <Summary expanded={expanded} toggle={toggle} />}
+      <h2>What do you tell Dana?</h2>
+      <div className='fc-options'>
+        <button onClick={() => navigate('#follow-up', { state: { confirm: true } })}>
+          Yes. Tell Marta we’ll have it running by noon. <ArrowRight size={18} aria-hidden='true' />
+        </button>
+        <button onClick={() => navigate('#flag')}>
+          Hold off. I can’t promise noon yet. <ArrowRight size={18} aria-hidden='true' />
+        </button>
+      </div>
+      <div className='fc-actions'>
+        <Link to='#assignment'>← Reread the assignment</Link>
+        {readingNotes ? <Link to='#summary'>AI summary →</Link> : <Link to='#notes'>Meeting notes →</Link>}
+      </div>
     </>
   )
 }
 
-function Comparison() {
+function CheckWithDana() {
+  const navigate = useNavigate()
   return (
     <>
-      <div className='fc-heading'><span>Make AI Earn Its Place</span><span>Ch. 2</span></div>
-      <h2>What the Summary Leaves Out</h2>
-      <p>All three statements in the summary check out. Here they are in the order they came up on Thursday, with one line put back in.</p>
+      <Step number={2} />
+      <h1>What should Dana check?</h1>
+      <p>You’ve asked Dana to hold off. You can ask her to check with the crew or choose a line from the notes to show her.</p>
+      <div className='fc-options'>
+        <button onClick={() => navigate('#follow-up', { state: { askCrew: true } })}>
+          Ask the crew to confirm the timing. <ArrowRight size={18} aria-hidden='true' />
+        </button>
+      </div>
+      <h2>Or point Dana to a line</h2>
+      <MeetingNotes select />
+      <div className='fc-actions'><Link to='#summary'>← Change your reply</Link></div>
+    </>
+  )
+}
+
+function FollowUp({ flag, confirmed }: { flag?: Note, confirmed: boolean }) {
+  const reply = confirmed
+    ? 'We just got the cutter upstairs. Luis needs two hours. Marta canceled her reservation at another shop when we promised her noon. Any idea where we can trim six hundred programs in a hurry?'
+    : flag?.reply ?? 'I caught Rae before she left. We can unload at eight, but we can’t get the cutter upstairs until eleven. I told Marta to keep her noon slot at the other shop.'
+
+  return (
+    <>
+      <Step number={3} />
+      <h1>{confirmed ? 'You promised noon.' : 'You asked Dana to wait.'}</h1>
+      {flag && flag !== elevator && <Excerpt note={flag} />}
+      <figure>
+        <figcaption>Dana · {confirmed ? 'Friday, 11:06 a.m.' : 'Thursday, 4:25 p.m.'}</figcaption>
+        <blockquote>“{reply}”</blockquote>
+      </figure>
+      <h2>What the summary left out</h2>
+      <p>{flag === elevator && 'You found the line that changes the answer. '}All three statements in the summary check out. Here they are with Rae’s 4:11 comment back in place.</p>
       <ol className='friday-comparison'>
         {notes.filter(note => note.claim || note === elevator).map(note => (
           <li key={note.time}>
@@ -141,29 +236,32 @@ function Comparison() {
           </li>
         ))}
       </ol>
-      <p>Even if Luis and Rae could get the cutter upstairs the instant the movers stepped out, two hours from eleven puts the first test cut at one.</p>
-      <p>I can check every claim in an AI summary and still let AI decide what I read on both screens.</p>
-      <Link to='#return-trip' className='fc-primary'>Make the return trip <ArrowRight size={18} aria-hidden='true' /></Link>
-      <div className='fc-actions'><Link to='#notes'>← Read all six notes</Link></div>
+      <p>Even if the cutter made it upstairs the instant the movers stepped out, two hours from eleven puts the first test cut at one.</p>
+      <p>I asked how carefully you check AI’s work. You could have opened all three statements, read every word of the notes they pointed to, and never come across Rae’s comment.</p>
+      <p>If I check a summary that way, I’ve let AI choose what I read twice. Once in the summary and again in the original notes.</p>
+      <p>When I count on AI to flag a problem and overlook it because AI stayed quiet, I’ve made an <strong>error of omission</strong>. That’s one way automation bias can creep into my work.</p>
     </>
   )
 }
 
-function ReturnTrip({ restart }: { restart: () => void }) {
+function Takeaway({ restart }: { restart: () => void }) {
   return (
     <>
-      <div className='fc-heading'><span>At your desk</span><span>Ch. 2</span></div>
-      <h2>A trip in each direction</h2>
-      <p>When I count on AI to flag a problem and miss it because AI stayed quiet, I’ve made an error of omission. Here’s what I’d try before acting on the next summary.</p>
+      <h2>Try this with your next summary</h2>
+      <p>Before you act on a summary, jot down what you’re inclined to do. Then make a trip in each direction.</p>
       <ol>
         <li><strong>Start with the summary.</strong> Pick a claim you’re counting on. Find it in the original material. Does it hold up?</li>
         <li><strong>Set the summary aside.</strong> What could change your mind? Go where you’d ordinarily look for it. If you find it, did AI mention it?</li>
       </ol>
-      <p>If Rae had mentioned the elevator only to Luis on the drive home, you could have asked for a better summary all afternoon. You’d have needed to call one of them.</p>
-      <p>From Chapter 2 of <Link to={book}><em>Make AI Earn Its Place</em></Link>.</p>
+      <p>If Rae had only mentioned the elevator to Luis on the drive home, you could have asked for a better summary all afternoon. You’d have needed to call one of them.</p>
+      <div className='friday-book'>
+        <p>This exercise draws on Chapter 2 of <em>Make AI Earn Its Place</em>. In the book, I explore what else changes when we use AI to make decisions, work with one another, and learn on the job.</p>
+        <Link className='fc-primary' to={book}>Explore the book <ArrowRight size={18} aria-hidden='true' /></Link>
+      </div>
       <div className='fc-actions'>
-        <Link to='#summary' onClick={restart}>← Start over</Link>
-        <Link to='/ccc#thursdays'>Another Thursday at The Fourth Company →</Link>
+        <Link to='#summary'>← Try another reply</Link>
+        <Link to='#welcome' onClick={restart}>Start over</Link>
+        <Link to='/ccc#thursdays'>Visit The Fourth Company →</Link>
       </div>
     </>
   )
@@ -173,82 +271,42 @@ export default function FridayByNoon() {
   useDocumentTitle(title)
   useMetaTags(metaTags)
   const { hash, state } = useLocation()
-  const navigate = useNavigate()
-  const stage = stages.find(name => '#' + name === hash) ?? 'summary'
   const [expanded, setExpanded] = useState<string[]>([])
+  const stage = stages.find(name => '#' + name === hash)
+  const flag = notes.find(note => note.time === state?.flag)
+  const hasReply = flag || state?.confirm === true || state?.askCrew === true
 
   function toggle(time: string) {
     setExpanded(current => current.includes(time) ? current.filter(id => id !== time) : [...current, time])
   }
 
-  function job() {
+  function exercise() {
     switch (stage) {
+      case 'assignment': return <Assignment />
+      case 'summary':
+      case 'notes':
       case 'reply':
+        return <Decision readingNotes={stage === 'notes'} expanded={expanded} toggle={toggle} />
+      case 'flag': return <CheckWithDana />
+      case 'follow-up':
+      case 'compare':
+      case 'return-trip':
+        if (!hasReply) return null
         return (
           <>
-            <div className='fc-heading'><span>Your reply</span><span>To Dana</span></div>
-            <h2>Can we promise noon?</h2>
-            <p>Dana’s still on the phone with Marta at Bay View Bindery. What do you tell her?</p>
-            <div className='fc-options'>
-              <button onClick={() => navigate('#follow-up', { state: { confirm: true } })}>Yes. Tell her we’ll have it running by noon. <span aria-hidden='true'>→</span></button>
-              <button onClick={() => navigate('#flag')}>Hold on. There’s a line I want you to look at. <span aria-hidden='true'>→</span></button>
-            </div>
-            <div className='fc-actions'><Link to='#summary'>← AI summary</Link><Link to='#notes'>Meeting notes →</Link></div>
+            <FollowUp flag={flag} confirmed={state.confirm === true} />
+            <Takeaway restart={() => setExpanded([])} />
           </>
         )
-      case 'flag':
-        return (
-          <>
-            <div className='fc-heading'><span>Meeting notes</span><span>Thursday</span></div>
-            <h2>Which line would you send Dana?</h2>
-            <p>Choose one entry from the meeting notes.</p>
-            <MeetingNotes select />
-            <div className='fc-actions'><Link to='#reply'>← Change your reply</Link></div>
-          </>
-        )
-      case 'follow-up': {
-        const flag = notes.find(note => note.time === state?.flag)
-        if (flag || state?.confirm === true) return <FollowUp flag={flag} />
-        break
-      }
-      case 'compare': return <Comparison />
-      case 'return-trip': return <ReturnTrip restart={() => setExpanded([])} />
+      default: return null
     }
-
-    const readingNotes = stage === 'notes'
-    return (
-      <>
-        <div className='fc-heading'><span>Installation order</span><span>Nº 0418</span></div>
-        <h2>Bay View Bindery</h2>
-        <nav className='friday-files' aria-label='Job documents'>
-          <Link to='#summary' aria-current={!readingNotes ? 'page' : undefined}><FileText size={17} aria-hidden='true' />AI summary</Link>
-          <Link to='#notes' aria-current={readingNotes ? 'page' : undefined}><NotebookText size={17} aria-hidden='true' />Meeting notes</Link>
-        </nav>
-        {readingNotes ? <MeetingNotes /> : <Summary expanded={expanded} toggle={toggle} />}
-        <div className='friday-footer'>
-          <Link to='#reply' className='fc-primary'>Reply to Dana <ArrowRight size={18} aria-hidden='true' /></Link>
-          {readingNotes ? <Link to='#summary'>Back to summary</Link> : <Link to='#notes'>Read all six notes</Link>}
-        </div>
-      </>
-    )
   }
 
+  const page = exercise()
   return (
     <PageWrapper pageTitle='Books'>
-      <main id='main-content' className='fourth-company friday' tabIndex={-1}>
-        <div className='fc-intro'>
-          <p className='section-label'>The Fourth Company</p>
-          <h1>Friday <em>by Noon</em></h1>
-          <p>You lead the installation crew. You missed Thursday’s scheduling meeting, but your project coordinator, Dana, sent you the notes and an AI summary.</p>
-          <figure>
-            <figcaption>Dana · Thursday, 4:22 p.m.</figcaption>
-            <blockquote>“I’ve got Bay View Bindery on the line. Can I promise them we’ll have their new cutter running by noon tomorrow?”</blockquote>
-          </figure>
-          <p className='friday-byline'>A fictional exercise for <Link to={book}><em>Make AI Earn Its Place</em></Link></p>
-        </div>
-        <article className='fc-paper' id={stage} aria-label='Bay View Bindery job file'>
-          {job()}
-        </article>
+      <main id='main-content' className='friday' tabIndex={-1}>
+        {page ? <article className='fc-paper' id={stage}>{page}</article> : <Invitation />}
       </main>
     </PageWrapper>
   )

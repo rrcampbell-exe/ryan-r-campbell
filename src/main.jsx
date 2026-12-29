@@ -29,7 +29,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
             </React.Suspense>
           } />
           <Route path='/maieip' element={
-            <React.Suspense fallback={<p role='status'>Opening Friday by Noon…</p>}>
+            <React.Suspense fallback={<p role='status'>Opening the exercise…</p>}>
               <FridayByNoon />
             </React.Suspense>
           } />
