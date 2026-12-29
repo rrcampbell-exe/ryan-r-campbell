@@ -1,8 +1,9 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import { GeneralLanding, NotFound, AIEnablement, GeneralAbout, BooksLanding, PodcastLanding, PodcastEpisode, ResumePage, ContactPage, WorkPage } from './pages/index.js'
+import { GeneralLanding, NotFound, AIEnablement, GeneralAbout, BooksLanding, ForthcomingBookLanding, PodcastLanding, PodcastEpisode, ResumePage, ContactPage, WorkPage } from './pages/index.js'
 import { Navigate, BrowserRouter, Routes, Route } from 'react-router-dom'
 import { SubstackRedirect } from './components/index.js'
+import { forthcomingBooks } from './constants/forthcoming-books.js'
 import './App.css'
 import { ThemeProvider } from './Theme.jsx'
 
@@ -14,6 +15,9 @@ ReactDOM.createRoot(document.getElementById('root')).render(
           <Route path='/' element={<GeneralLanding />} />
           <Route path='/author/*' element={<Navigate to='/books' />} />
           <Route path='/author' element={<BooksLanding />} />
+          {forthcomingBooks.filter(book => book.href && book.fullDescription).map(book => (
+            <Route key={book.href} path={book.href} element={<ForthcomingBookLanding book={book} />} />
+          ))}
           <Route path='/books/*' element={<Navigate to='/books' />} />
           <Route path='/books' element={<BooksLanding />} />
           <Route path='/ai' element={<AIEnablement />} />
