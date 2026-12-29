@@ -64,7 +64,8 @@
   gap: var(--space-4) var(--space-6);
 }
 
-.forthcoming-book__actions .btn-primary {
+.forthcoming-book__actions .btn-primary,
+.forthcoming-book__actions .btn-secondary {
   max-width: 100%;
   text-align: center;
   white-space: normal;
@@ -74,6 +75,11 @@
   color: var(--slate);
   font-size: 0.85rem;
   margin: var(--space-3) 0 0;
+}
+
+.forthcoming-book__note + .forthcoming-book__text-link {
+  display: inline-block;
+  margin-top: var(--space-4);
 }
 
 .forthcoming-book__details {

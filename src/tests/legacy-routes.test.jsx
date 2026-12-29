@@ -32,9 +32,9 @@ test('the legacy tech address redirects to the existing software section', async
 
 
 test.each([
-  ['the-cosmically-conscious-corporation', 'The Cosmically Conscious Corporation', 'Rather than present an argument against profit or appeal to corporate benevolence', 'Make AI Earn Its Place'],
-  ['make-ai-earn-its-place', 'Make AI Earn Its Place', 'Good AI doesn’t guarantee good work.', 'The Cosmically Conscious Corporation'],
-])('directly loads the forthcoming book route %s', async (slug, title, excerpt, companionTitle) => {
+  ['the-cosmically-conscious-corporation', 'The Cosmically Conscious Corporation', 'Rather than present an argument against profit or appeal to corporate benevolence', 'Make AI Earn Its Place', '271109265'],
+  ['make-ai-earn-its-place', 'Make AI Earn Its Place', 'Good AI doesn’t guarantee good work.', 'The Cosmically Conscious Corporation', '271109378'],
+])('directly loads the forthcoming book route %s', async (slug, title, excerpt, companionTitle, goodreadsId) => {
   window.history.replaceState(null, '', `/books/${slug}`)
   render(app)
   const main = screen.getByRole('main')
@@ -44,6 +44,8 @@ test.each([
   expect(main).toHaveTextContent('Forthcoming in 2027')
   expect(main).toHaveTextContent('Paperback and ebook')
   expect(within(main).getByRole('link', { name: 'Get publication updates' })).toHaveAttribute('href', 'https://www.r-on-everything.com/subscribe')
+  expect(within(main).getByRole('link', { name: 'Add to Goodreads' }))
+    .toHaveAttribute('href', `https://www.goodreads.com/book/show/${goodreadsId}-${slug}`)
   expect(within(main).getByRole('link', { name: '← All books' })).toHaveAttribute('href', '/books#forthcoming')
   expect(within(main).getByRole('link', { name: companionTitle })).toBeInTheDocument()
   expect(within(main).queryByRole('link', { name: /buy|preorder/i })).not.toBeInTheDocument()
