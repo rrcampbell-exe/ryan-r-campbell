@@ -71,6 +71,7 @@ const GeneralLanding = () => {
               <p className='section-label'>Writing</p>
               <h2>Latest essays and reflections.</h2>
             </div>
+            <Link className='text-link' to='/field-notes'>Browse Field Notes →</Link>
           </div>
           <div className='editorial-writing__grid'>
             <BlogTeaser

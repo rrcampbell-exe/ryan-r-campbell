@@ -1,6 +1,6 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import { GeneralLanding, NotFound, AIEnablement, GeneralAbout, BooksLanding, ForthcomingBookLanding, PodcastLanding, PodcastEpisode, ResumePage, ContactPage, WorkPage } from './pages/index.js'
+import { FieldNotes, GeneralLanding, NotFound, AIEnablement, GeneralAbout, BooksLanding, ForthcomingBookLanding, PodcastLanding, PodcastEpisode, ResumePage, ContactPage, WorkPage } from './pages/index.js'
 import { Navigate, BrowserRouter, Routes, Route } from 'react-router-dom'
 import { SubstackRedirect } from './components/index.js'
 import { forthcomingBooks } from './constants/forthcoming-books.js'
@@ -20,6 +20,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
           ))}
           <Route path='/books/*' element={<Navigate to='/books' />} />
           <Route path='/books' element={<BooksLanding />} />
+          <Route path='/field-notes' element={<FieldNotes />} />
           <Route path='/ai' element={<AIEnablement />} />
           <Route path='/about' element={<GeneralAbout />} />
           <Route path='/resume' element={<ResumePage />} />
