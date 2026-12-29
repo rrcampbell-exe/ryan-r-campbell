@@ -4,6 +4,7 @@ import { PageWrapper } from '../../components'
 import { useDocumentTitle, useMetaTags } from '../../hooks'
 import memos from '../../content/interoffice-memos.json'
 import worksheet from '../../content/field-notes/did-the-fix-work.json'
+import CosmicConsciousnessReview from './CosmicConsciousnessReview'
 import './FourthCompany.css'
 
 const title = 'The Fourth Company | Ryan R. Campbell'
@@ -18,10 +19,12 @@ const metaTags = [
 ]
 
 const number = (index: number) => String(index + 1).padStart(2, '0')
+const review = { slug: 'cosmic-consciousness-review', name: 'The Cosmic Consciousness Review', prefix: '' }
 const entries = [
   { slug: 'welcome', name: 'Welcome letter', prefix: '—' },
   ...memos.map((memo, index) => ({ slug: memo.slug, name: memo.title, prefix: number(index) })),
   { slug: 'your-decision', name: 'Bring your own decision', prefix: '' },
+  review,
 ]
 
 const exercises = [
@@ -112,6 +115,13 @@ function Correspondence({ slug, drafts }: { slug: string, drafts: Drafts }) {
   }
 
   if (slug === 'welcome') return <Welcome />
+  if (slug === review.slug) return <CosmicConsciousnessReview />
+
+  const reviewLink = !memo && exercise?.chapter === '16' && (
+    <Link className='fc-primary' to={'#' + review.slug}>
+      Open the Cosmic Consciousness Review <span aria-hidden='true'>→</span>
+    </Link>
+  )
 
   const next = memos[index + 1]
   const continueLink = memo && (
@@ -128,6 +138,7 @@ function Correspondence({ slug, drafts }: { slug: string, drafts: Drafts }) {
           <button onClick={() => show(memo ? 'example' : 'exercise')}>← {memo ? 'Back to the memo' : 'Your decision'}</button>
         </div>
         {continueLink}
+        {reviewLink}
       </>
     )
   }
@@ -148,6 +159,7 @@ function Correspondence({ slug, drafts }: { slug: string, drafts: Drafts }) {
               <button onClick={() => show()}>← Go back</button>
               {fieldNote}
             </div>
+            {reviewLink}
           </>
         ) : (
           <>

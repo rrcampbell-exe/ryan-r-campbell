@@ -2,6 +2,7 @@ import { afterEach, beforeAll, expect, test, vi } from 'vitest'
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import ReactDOM from 'react-dom/client'
 import memos from '../../content/interoffice-memos.json'
+import statements from '../../content/cosmic-consciousness-review.json'
 
 let app
 beforeAll(async () => {
@@ -12,7 +13,10 @@ beforeAll(async () => {
   root.mockRestore()
 })
 
-afterEach(() => window.history.replaceState(null, '', '/'))
+afterEach(() => {
+  window.history.replaceState(null, '', '/')
+  vi.unstubAllGlobals()
+})
 
 const click = (role, name) => fireEvent.click(screen.getByRole(role, { name }))
 const article = () => within(screen.getByRole('article'))
@@ -120,4 +124,42 @@ test.each([0, 1, 2])('continues from the street sweeper worksheet to Luis after 
   fireEvent.click(nextMemo())
   expect(window.location.hash).toBe('#walkthrough')
   expect(article().getByText('You, Luis, one of the installers')).toBeInTheDocument()
+})
+
+test('opens the review from the desk and copies the ten survey statements in order', async () => {
+  const writeText = vi.fn().mockResolvedValue(undefined)
+  vi.stubGlobal('navigator', { clipboard: { writeText } })
+  await openDesk()
+  click('link', 'The Cosmic Consciousness Review')
+  expect(window.location.hash).toBe('#cosmic-consciousness-review')
+  const heading = article().getByRole('heading', { name: 'The Cosmic Consciousness Review' })
+  await waitFor(() => expect(heading).toHaveFocus())
+  const download = article().getByRole('link', { name: 'Download worksheet' })
+  expect(download).toHaveAttribute('href', '/downloads/cosmic-consciousness-review.pdf')
+  expect(download).toHaveAttribute('download')
+  expect(article().getByRole('link', { name: /Preview the worksheet/ })).toHaveAttribute('href', download.getAttribute('href'))
+  click('button', 'Copy all 10 statements')
+  expect(statements).toHaveLength(10)
+  expect(writeText).toHaveBeenCalledWith(statements.join('\n'))
+  expect(await article().findByText(/Copied all ten/)).toHaveAttribute('role', 'status')
+})
+
+test('opens a shareable review and reveals the same text when clipboard access is blocked', async () => {
+  vi.stubGlobal('navigator', { clipboard: { writeText: vi.fn().mockRejectedValue(new Error('Blocked')) } })
+  await openDesk('#cosmic-consciousness-review')
+  expect(screen.getByRole('link', { name: 'The Cosmic Consciousness Review' })).toHaveAttribute('aria-current', 'page')
+  click('button', 'Copy all 10 statements')
+  expect(await article().findByText(/copy them manually/)).toBeVisible()
+  expect(article().getAllByRole('listitem').map(item => item.textContent)).toEqual(statements)
+  expect(article().getByText(statements[0])).toBeVisible()
+})
+
+test('continues to the review from Taking stock and its Field Note', async () => {
+  await openDesk('#your-decision')
+  click('button', /already made the decision/)
+  const review = () => article().getByRole('link', { name: 'Open the Cosmic Consciousness Review' })
+  expect(review()).toHaveAttribute('href', '/ccc#cosmic-consciousness-review')
+  click('button', /Did the fix work/)
+  fireEvent.click(review())
+  expect(article().getByRole('heading', { name: 'The Cosmic Consciousness Review' })).toBeVisible()
 })
