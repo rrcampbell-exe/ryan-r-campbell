@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { forthcomingBooks } from '../../constants/forthcoming-books'
 import { SUBSCRIBE } from '../../constants/site'
 import './ForthcomingBooks.scss'
@@ -14,7 +15,9 @@ const ForthcomingBooks = () => {
           <article key={title}>
             {cover && <img src={cover} alt='' loading='lazy' />}
             {!sharedStatus && <p className='section-label'>{status}</p>}
-            <h3><cite>{href ? <a href={href}>{title}</a> : title}</cite></h3>
+            <h3><cite>{href?.startsWith('/') && !href.startsWith('//')
+              ? <Link to={href}>{title}</Link>
+              : href ? <a href={href}>{title}</a> : title}</cite></h3>
             <p>{description}</p>
             {relatedReading && <a href={relatedReading}>Read the related essay →</a>}
           </article>
