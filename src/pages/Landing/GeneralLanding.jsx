@@ -71,7 +71,6 @@ const GeneralLanding = () => {
               <p className='section-label'>Writing</p>
               <h2>Latest essays and reflections.</h2>
             </div>
-            <Link className='text-link' to='/field-notes'>Browse Field Notes →</Link>
           </div>
           <div className='editorial-writing__grid'>
             <BlogTeaser
@@ -90,7 +89,10 @@ const GeneralLanding = () => {
               scrolling='no'
             />
           </div>
-          <a href={PUBLICATION} target='_blank' rel='noopener noreferrer' className='editorial-section-link text-link'>Browse all essays →</a>
+          <div className='editorial-writing__links'>
+            <a href={PUBLICATION} target='_blank' rel='noopener noreferrer' className='text-link'>Browse all essays →</a>
+            <Link className='text-link' to='/field-notes'>Browse Field Notes →</Link>
+          </div>
         </section>
 
         <section className='editorial-books'>

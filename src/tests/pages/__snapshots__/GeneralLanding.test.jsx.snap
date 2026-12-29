@@ -349,12 +349,6 @@ exports[`GeneralLanding > default snapshot 1`] = `
                   Latest essays and reflections.
                 </h2>
               </div>
-              <a
-                class="text-link"
-                href="/field-notes"
-              >
-                Browse Field Notes →
-              </a>
             </div>
             <div
               class="editorial-writing__grid"
@@ -452,14 +446,24 @@ exports[`GeneralLanding > default snapshot 1`] = `
                 width="480"
               />
             </div>
-            <a
-              class="editorial-section-link text-link"
-              href="https://www.r-on-everything.com/"
-              rel="noopener noreferrer"
-              target="_blank"
+            <div
+              class="editorial-writing__links"
             >
-              Browse all essays →
-            </a>
+              <a
+                class="text-link"
+                href="https://www.r-on-everything.com/"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                Browse all essays →
+              </a>
+              <a
+                class="text-link"
+                href="/field-notes"
+              >
+                Browse Field Notes →
+              </a>
+            </div>
           </section>
           <section
             class="editorial-books"
@@ -1104,12 +1108,6 @@ exports[`GeneralLanding > default snapshot 1`] = `
                 Latest essays and reflections.
               </h2>
             </div>
-            <a
-              class="text-link"
-              href="/field-notes"
-            >
-              Browse Field Notes →
-            </a>
           </div>
           <div
             class="editorial-writing__grid"
@@ -1207,14 +1205,24 @@ exports[`GeneralLanding > default snapshot 1`] = `
               width="480"
             />
           </div>
-          <a
-            class="editorial-section-link text-link"
-            href="https://www.r-on-everything.com/"
-            rel="noopener noreferrer"
-            target="_blank"
+          <div
+            class="editorial-writing__links"
           >
-            Browse all essays →
-          </a>
+            <a
+              class="text-link"
+              href="https://www.r-on-everything.com/"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              Browse all essays →
+            </a>
+            <a
+              class="text-link"
+              href="/field-notes"
+            >
+              Browse Field Notes →
+            </a>
+          </div>
         </section>
         <section
           class="editorial-books"

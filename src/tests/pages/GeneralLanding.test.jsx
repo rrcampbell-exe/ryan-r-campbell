@@ -122,6 +122,9 @@ describe('GeneralLanding', () => {
     expect(archiveLinks).toHaveLength(1)
     const archiveLink = archiveLinks[0]
     expect(archiveLink).toHaveTextContent('Browse all essays →')
+    const fieldNotes = screen.getByRole('link', { name: 'Browse Field Notes →' })
+    expect(fieldNotes).toHaveAttribute('href', '/field-notes')
+    expect(archiveLink.nextElementSibling).toBe(fieldNotes)
   })
 
   test('should render correct number of teasers', async () => {
