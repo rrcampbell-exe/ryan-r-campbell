@@ -1,0 +1,184 @@
+/* The invitation is a letter from Ryan. Only the job itself uses company stationery. */
+.friday {
+  max-width: 46rem;
+  margin-inline: auto;
+  padding-block: clamp(1.5rem, 5vw, 4rem) var(--space-16);
+  overflow-wrap: anywhere;
+}
+.friday :is(a, button, h1):focus-visible {
+  outline: 2px solid var(--copper-light);
+  outline-offset: 4px;
+}
+.friday .fc-paper :is(a, button, h1):focus-visible { outline-color: var(--navy); }
+.friday-invitation { padding-block: clamp(0.25rem, 2vh, 1.5rem); }
+.friday-invitation .section-label {
+  color: var(--copper-light);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.friday-invitation .section-label::before,
+.friday-invitation .friday-signature::before {
+  content: '';
+  width: 2rem;
+  height: 1px;
+  background: currentColor;
+}
+.friday-invitation h1 {
+  font-size: clamp(2.75rem, 7.6vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  margin-bottom: clamp(1.25rem, 3.5vw, 2rem);
+  text-wrap: balance;
+}
+.friday-invitation p:not(.section-label, .friday-signature) {
+  max-width: 58ch;
+  font: 400 clamp(1.05rem, 1.6vw, 1.25rem)/1.55 var(--font-body);
+  margin: 0 0 var(--space-3);
+  text-wrap: pretty;
+}
+.friday-signature {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--cream);
+  font: 600 1.45rem/1.2 var(--font-display);
+  margin: var(--space-6) 0 0;
+}
+.friday-start {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+  border-top: 1px solid var(--glass-border);
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  font-size: 0.95rem;
+  color: var(--fog);
+}
+.friday-start a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) 1.25rem;
+  background: var(--cream);
+  color: var(--midnight);
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  letter-spacing: normal;
+  transition: background-color var(--fast);
+}
+.friday-start a:hover { background: var(--white); }
+
+.friday .fc-paper h1 {
+  color: var(--midnight);
+  font-size: clamp(2.3rem, 5vw, 3.8rem);
+  font-style: normal;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  margin-bottom: var(--space-4);
+  text-wrap: balance;
+}
+.friday .fc-paper h2 {
+  font-size: clamp(1.75rem, 3vw, 2.2rem);
+  margin-block: var(--space-6) var(--space-3);
+}
+.friday .fc-paper figure { margin: var(--space-6) 0; }
+.friday .fc-paper figcaption {
+  font: 0.82rem/1.5 var(--font-mono);
+  color: var(--memo-muted);
+}
+.friday .fc-paper blockquote { margin: var(--space-2) 0 0; }
+.friday .fc-paper :is(a, button) { letter-spacing: normal; }
+.friday .fc-paper svg { flex: none; }
+.friday .fc-actions a { display: flex; align-items: center; min-height: 2.75rem; }
+.friday .fc-paper .friday-hint {
+  font-size: 0.975rem;
+  color: var(--memo-muted);
+  margin-bottom: 0;
+}
+.friday .friday-hint a { font-size: inherit; }
+.friday .friday-book {
+  margin-top: var(--space-6);
+  border-top: 1px solid var(--memo-rule);
+  padding-top: var(--space-6);
+}
+.friday .friday-book .fc-primary { margin-top: var(--space-4); }
+.friday .fc-paper ol:is(.friday-claims, .friday-notes) { list-style: none; margin: var(--space-2) 0 0; }
+.friday .friday-claims li, .friday .friday-notes li { padding: 0; }
+.friday :is(.friday-claims, .friday-notes) li:first-child { border: none; }
+.friday .friday-claims button,
+.friday .friday-notes button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) 0;
+  width: 100%;
+  text-decoration: none;
+  font: 400 1.025rem/1.42 var(--font-body);
+  color: var(--midnight);
+}
+.friday .friday-claims button span {
+  font: 0.8rem var(--font-mono);
+  color: var(--memo-link);
+}
+.friday .friday-claims svg, .friday .friday-notes svg { margin-left: auto; color: var(--memo-link); }
+.friday .friday-claims button[aria-expanded=true] svg { transform: rotate(180deg); }
+.friday :is(.friday-claims button, .friday-notes button):is(:hover, :focus-visible) { color: var(--memo-link); }
+.friday-excerpt {
+  display: block;
+  font: 1rem/1.5 var(--font-body);
+  padding: var(--space-3) var(--space-4);
+  background: #eeeae2;
+  border-left: 2px solid var(--steel);
+  margin-bottom: var(--space-4);
+}
+.friday-excerpt span {
+  display: block;
+  font: 0.8rem/1.5 var(--font-mono);
+  margin-bottom: var(--space-1);
+  color: var(--memo-muted);
+}
+.friday-notes .friday-excerpt {
+  margin: 0;
+  padding: var(--space-3) 0;
+  background: transparent;
+  border: none;
+}
+.friday-notes button .friday-excerpt { padding: 0; }
+.friday .friday-recommendation {
+  border-block: 1px solid var(--memo-rule);
+  padding: var(--space-4) 0;
+  margin: 0;
+}
+.friday .friday-comparison { list-style: none; line-height: 1.4; }
+.friday-comparison li > span {
+  font: 0.8rem var(--font-mono);
+  color: var(--memo-muted);
+  margin-right: var(--space-2);
+}
+.friday-missing {
+  border-left: 3px solid var(--memo-link);
+  background: #fae9d7;
+  padding: var(--space-3) var(--space-4);
+}
+.friday-missing .friday-excerpt { padding: 0; background: none; border: none; margin: var(--space-1) 0 0; }
+.friday-missing strong, .friday .friday-recommendation strong {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--memo-link);
+}
+
+@media (max-width: 30rem) {
+  .friday-start { margin-top: var(--space-6); padding-top: var(--space-4); }
+  .friday-start a { width: 100%; justify-content: center; }
+  .friday-start span { width: 100%; text-align: center; }
+  .friday .friday-claims button { font-size: 1rem; gap: var(--space-2); }
+  .friday .fc-paper .fc-primary { width: 100%; }
+  .friday .fc-paper .fc-options button { padding-inline: var(--space-3); }
+  .friday .fc-actions { flex-direction: column; align-items: flex-start; }
+}
