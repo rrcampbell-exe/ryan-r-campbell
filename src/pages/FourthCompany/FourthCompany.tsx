@@ -113,6 +113,13 @@ function Correspondence({ slug, drafts }: { slug: string, drafts: Drafts }) {
 
   if (slug === 'welcome') return <Welcome />
 
+  const next = memos[index + 1]
+  const continueLink = memo && (
+    <Link className='fc-primary' to={next ? '#' + next.slug : '#your-decision'}>
+      {next ? 'Open the next memo' : 'Bring your own decision'} <span aria-hidden='true'>→</span>
+    </Link>
+  )
+
   if (stage === 'worksheet' && (memo?.fieldNote || exercise)) {
     return (
       <>
@@ -120,6 +127,7 @@ function Correspondence({ slug, drafts }: { slug: string, drafts: Drafts }) {
         <div className='fc-actions'>
           <button onClick={() => show(memo ? 'example' : 'exercise')}>← {memo ? 'Back to the memo' : 'Your decision'}</button>
         </div>
+        {continueLink}
       </>
     )
   }
@@ -158,7 +166,6 @@ function Correspondence({ slug, drafts }: { slug: string, drafts: Drafts }) {
     )
   }
 
-  const next = memos[index + 1]
   const heading = (
     <div className='fc-heading'>
       <span>{stage === 'reply' ? 'In reply' : stage === 'draft' ? 'Your reply' : 'Interoffice memo'}</span>
@@ -210,9 +217,7 @@ function Correspondence({ slug, drafts }: { slug: string, drafts: Drafts }) {
           <button onClick={() => show('draft')}>← Your draft</button>
           {memo.fieldNote && fieldNote}
         </div>
-        <Link className='fc-primary' to={next ? '#' + next.slug : '#your-decision'}>
-          {next ? 'Open the next memo' : 'Bring your own decision'} <span aria-hidden='true'>→</span>
-        </Link>
+        {continueLink}
       </>
     )
   }
