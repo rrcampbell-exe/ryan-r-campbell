@@ -120,7 +120,9 @@
   font: 400 1.025rem/1.42 var(--font-body);
   color: var(--midnight);
 }
-.friday .friday-claims button span {
+.friday .friday-claims button > span {
+  flex: none;
+  white-space: nowrap;
   font: 0.8rem var(--font-mono);
   color: var(--memo-link);
 }
