@@ -10,6 +10,7 @@ export const forthcomingBooks = [
   {
     title: 'The Cosmically Conscious Corporation',
     href: '/books/the-cosmically-conscious-corporation',
+    goodreadsUrl: 'https://www.goodreads.com/book/show/271109265-the-cosmically-conscious-corporation',
     status: 'Forthcoming in 2027',
     genre: 'Business & leadership',
     formats: 'Paperback and ebook',
@@ -27,6 +28,7 @@ export const forthcomingBooks = [
   {
     title: 'Make AI Earn Its Place',
     href: '/books/make-ai-earn-its-place',
+    goodreadsUrl: 'https://www.goodreads.com/book/show/271109378-make-ai-earn-its-place',
     status: 'Forthcoming in 2027',
     genre: 'Business & technology',
     formats: 'Paperback and ebook',

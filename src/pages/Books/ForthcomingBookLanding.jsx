@@ -38,9 +38,10 @@ const ForthcomingBookLanding = ({ book }) => {
             <p className='forthcoming-book__hook'>{hook}</p>
             <div className='forthcoming-book__actions'>
               <a className='btn-primary' href={SUBSCRIBE}>Get publication updates</a>
-              {book.relatedReading && <a className='forthcoming-book__text-link' href={book.relatedReading}>Read the related essay →</a>}
+              {book.goodreadsUrl && <a className='btn-secondary' href={book.goodreadsUrl}>Add to Goodreads</a>}
             </div>
             <p className='forthcoming-book__note'>Updates through R: On Everything.</p>
+            {book.relatedReading && <a className='forthcoming-book__text-link' href={book.relatedReading}>Read the related essay →</a>}
           </div>
           <aside className='forthcoming-book__details' aria-labelledby='publication-details'>
             {book.cover && <img src={book.cover} alt={`Cover of ${book.title}`} className='forthcoming-book__cover' />}
@@ -94,6 +95,7 @@ ForthcomingBookLanding.propTypes = {
     description: PropTypes.string.isRequired,
     fullDescription: PropTypes.arrayOf(PropTypes.string).isRequired,
     cover: PropTypes.string,
+    goodreadsUrl: PropTypes.string,
     relatedReading: PropTypes.string,
   }).isRequired,
 }

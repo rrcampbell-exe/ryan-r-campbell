@@ -17,7 +17,7 @@ const BooksLanding = () => {
         <header className='books-page-heading'>
           <h1>Books</h1>
         </header>
-        <ForthcomingBooks />
+        <ForthcomingBooks showGoodreads />
         <h2 id='published-fiction'>Published fiction</h2>
         {books.map((book) => (
           <div key={book.id}>
