@@ -14,7 +14,7 @@ const metaTags = [
   { type: 'name', name: 'description', content: description },
   { type: 'property', name: 'og:title', content: title },
   { type: 'property', name: 'og:description', content: description },
-  { type: 'property', name: 'og:url', content: 'https://www.ryanrcampbell.com/maieip' },
+  { type: 'property', name: 'og:url', content: 'https://www.ryanrcampbell.com/earnit' },
   { type: 'property', name: 'twitter:title', content: title },
   { type: 'property', name: 'twitter:description', content: description },
 ]

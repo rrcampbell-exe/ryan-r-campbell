@@ -1,6 +1,7 @@
 import { afterEach, beforeAll, expect, test, vi } from 'vitest'
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import ReactDOM from 'react-dom/client'
+import vercel from '../../../vercel.json'
 
 let app
 beforeAll(async () => {
@@ -19,7 +20,7 @@ const click = (role, name) => fireEvent.click(file().getByRole(role, { name }))
 const heading = name => file().getByRole('heading', { level: 1, name })
 
 async function openJob(hash = '') {
-  window.history.replaceState(null, '', '/maieip' + hash)
+  window.history.replaceState(null, '', '/earnit' + hash)
   render(app)
   await screen.findByRole('article')
 }
@@ -32,15 +33,35 @@ function begin() {
 test('the book opens a self-contained invitation with one action and no advance spoilers', async () => {
   window.history.replaceState(null, '', book)
   render(app)
-  fireEvent.click(screen.getByRole('link', { name: question + ' →' }))
-  expect(window.location.pathname).toBe('/maieip')
+  const exercise = screen.getByRole('link', { name: question + ' →' })
+  expect(exercise).toHaveAttribute('href', '/earnit')
+  fireEvent.click(exercise)
+  expect(window.location.pathname).toBe('/earnit')
   await screen.findByRole('heading', { name: question })
   expect(document.title).toBe(question + ' | Make AI Earn Its Place | Ryan R. Campbell')
-  expect(document.querySelector('meta[property="og:url"]')).toHaveAttribute('content', 'https://www.ryanrcampbell.com/maieip')
+  expect(document.querySelector('meta[property="og:url"]')).toHaveAttribute('content', 'https://www.ryanrcampbell.com/earnit')
   expect(file().getByText(/About 3 minutes/)).toBeInTheDocument()
   expect(file().getByRole('link')).toHaveAccessibleName('Begin the exercise')
   expect(file().queryByRole('button')).toBeNull()
   expect(screen.getByRole('article')).not.toHaveTextContent(/Fourth Company|Friday by Noon|Dana|elevator|automation bias/i)
+})
+
+test('permanently redirects the original exercise address on Vercel', () => {
+  expect(vercel.redirects).toContainEqual({ source: '/maieip', destination: '/earnit', permanent: true })
+})
+
+test.each([
+  ['/maieip', '/earnit', question],
+  ['/maieip?utm_source=podcast#assignment', '/earnit?utm_source=podcast#assignment', 'Friday by Noon'],
+  ['/maieip/#notes', '/earnit#notes', 'Meeting notes'],
+])('replaces %s in browser history and preserves the requested step', async (oldPath, newPath, name) => {
+  window.history.replaceState(null, '', oldPath)
+  const length = window.history.length
+  render(app)
+  await screen.findByRole('heading', { level: 1, name })
+  expect(window.location.pathname + window.location.search + window.location.hash).toBe(newPath)
+  expect(window.history.length).toBe(length)
+  expect(document.querySelector('meta[property="og:url"]')).toHaveAttribute('content', 'https://www.ryanrcampbell.com/earnit')
 })
 
 test('introduces the role and deadline before opening the summary, moving focus at each step', async () => {

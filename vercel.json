@@ -1,4 +1,7 @@
 {
+  "redirects": [
+    { "source": "/maieip", "destination": "/earnit", "permanent": true }
+  ],
   "rewrites": [
     {"source": "/((?!api/|@|.*\\.).*)", "destination": "/"}
   ]
