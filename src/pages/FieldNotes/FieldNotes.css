@@ -49,4 +49,9 @@
     gap: var(--space-8);
     padding-block: var(--space-8);
   }
+
+  .field-notes article > img {
+    order: -1;
+    width: min(52vw, 12rem);
+  }
 }
