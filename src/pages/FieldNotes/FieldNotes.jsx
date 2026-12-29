@@ -7,6 +7,20 @@ const title = 'Field Notes | Ryan R. Campbell'
 const description = 'Free, fillable worksheets to go with the essays and podcast episodes of R: On Everything.'
 const notes = [
   {
+    slug: 'attention-inventory',
+    title: 'A personal attention inventory',
+    topic: 'Attention',
+    summary: 'You step away while an AI assistant works. When you come back, can you explain the change you’re about to approve?',
+    exercise: 'Try this with one interruption. Decide which choice you want to stay for, or write down the first thing you’ll check when you return.',
+    format: '1 page · Fillable PDF',
+    mobileFormat: '6 pages · Mobile PDF',
+    sourceTitle: 'Who Owns Your Attention? How Technology Competes for Your Mind',
+    sourceUrl: 'https://pnc.st/s/r-on-everything/a8df2bc8/who-owns-your-attention-',
+    release: '2027-01-07T02:10:00-06:00',
+    relatedTitle: 'When Humans Enter the Process Later',
+    relatedUrl: PUBLICATION + 'p/when-humans-enter-the-process-later',
+  },
+  {
     slug: 'did-the-fix-work',
     title: 'Did the fix work?',
     topic: 'Community impact',
@@ -15,6 +29,8 @@ const notes = [
     format: '1 page · Fillable PDF',
     sourceTitle: 'How Do You Unsubscribe From Truck Traffic?',
     sourceUrl: PUBLICATION + 'p/openai-saline-data-center',
+    relatedTitle: 'Before You Call Someone Resistant to Change',
+    relatedUrl: PUBLICATION + 'p/the-abcs-of-leading-people-through',
   },
 ]
 
@@ -47,7 +63,20 @@ const FieldNotes = () => {
                 </a>
                 <span>{note.format}</span>
               </div>
-              <p className='field-notes__source'>From <a href={note.sourceUrl}>{note.sourceTitle}</a></p>
+              {note.mobileFormat && (
+                <div className='field-notes__download'>
+                  <a className='btn-secondary' href={`/downloads/${note.slug}-mobile.pdf`} download aria-label={`Download mobile edition — ${note.title}`}>
+                    Download mobile edition
+                  </a>
+                  <span>{note.mobileFormat}</span>
+                </div>
+              )}
+              <p className='field-notes__source'>
+                {note.release && Date.now() < Date.parse(note.release)
+                  ? <>Podcast · <time dateTime={note.release}>January 7, 2027</time> · <em>{note.sourceTitle}</em></>
+                  : <>From <a href={note.sourceUrl}>{note.sourceTitle}</a></>}
+              </p>
+              <p className='field-notes__source'>Related essay · <a href={note.relatedUrl}>{note.relatedTitle}</a></p>
             </div>
             <img src={`/downloads/${note.slug}.png`} alt='' width='612' height='792' loading='lazy' />
           </article>
