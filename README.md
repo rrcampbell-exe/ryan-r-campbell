@@ -85,6 +85,14 @@ src/
 
 The `/api/latest-posts` endpoint fetches the *R: On Everything* RSS feed and returns the latest two posts. Vercel caches successful responses for one hour, with stale responses available during revalidation.
 
+## Field Notes
+
+Each approved worksheet has one public entry in `src/content/field-notes/<slug>.json`. The filename supplies the permanent anchor at `/field-notes#<slug>`. Use a unique lowercase, hyphenated slug. Add `<slug>.pdf` and its first-page preview `<slug>.png` to `public/downloads/`. Include `<slug>-mobile.pdf` only when the entry has a `mobileFormat`.
+
+Use the two existing entries as examples. The source date is a Chicago calendar date in YYYY-MM-DD form. For upcoming sources, set `release` to the confirmed ISO timestamp with its UTC offset. The page displays the date until the source link becomes active. The worksheet itself is public on deployment. Omit `related` when there is no relevant published essay.
+
+Keep private drafts, review records and editorial instructions out of this public repository. Run `npm run check` to validate the catalog and test the site. Verify the new anchor, downloads and source links on the deployed page.
+
 ## Deployment
 
 The site is configured for Vercel. The `vercel.json` rewrite sends page URLs to the Vite app entry point so client-side routes work when opened directly; API requests and asset paths are excluded.

@@ -1,38 +1,17 @@
 import { PageWrapper } from '../../components'
-import { PROFESSIONAL_TITLE, PUBLICATION } from '../../constants/site'
+import { PROFESSIONAL_TITLE } from '../../constants/site'
 import { useDocumentTitle, useMetaTags } from '../../hooks'
 import './FieldNotes.css'
 
 const title = 'Field Notes | Ryan R. Campbell'
 const description = 'Free, fillable worksheets to go with the essays and podcast episodes of R: On Everything.'
-const notes = [
-  {
-    slug: 'attention-inventory',
-    title: 'A personal attention inventory',
-    topic: 'Attention',
-    summary: 'You step away while an AI assistant works. When you come back, can you explain the change you’re about to approve?',
-    exercise: 'Try this with one interruption. Decide which choice you want to stay for, or write down the first thing you’ll check when you return.',
-    format: '1 page · Fillable PDF',
-    mobileFormat: '6 pages · Mobile PDF',
-    sourceTitle: 'Who Owns Your Attention? How Technology Competes for Your Mind',
-    sourceUrl: 'https://pnc.st/s/r-on-everything/a8df2bc8/who-owns-your-attention-',
-    release: '2027-01-07T02:10:00-06:00',
-    relatedTitle: 'When Humans Enter the Process Later',
-    relatedUrl: PUBLICATION + 'p/when-humans-enter-the-process-later',
-  },
-  {
-    slug: 'did-the-fix-work',
-    title: 'Did the fix work?',
-    topic: 'Community impact',
-    summary: 'A resident said mud from construction trucks made it hard to see the lane markings at night. The developer reported adding a second street sweeper. Could she see the lines afterward?',
-    exercise: 'Pick one decision you made. Write down what the people affected asked you to change, who will check back with them, and when.',
-    format: '1 page · Fillable PDF',
-    sourceTitle: 'How Do You Unsubscribe From Truck Traffic?',
-    sourceUrl: PUBLICATION + 'p/openai-saline-data-center',
-    relatedTitle: 'Before You Call Someone Resistant to Change',
-    relatedUrl: PUBLICATION + 'p/the-abcs-of-leading-people-through',
-  },
-]
+const entries = import.meta.glob('../../content/field-notes/*.json', { eager: true, import: 'default' })
+const notes = Object.entries(entries).map(([path, entry]) => ({
+  ...entry,
+  slug: path.split('/').pop().slice(0, -5),
+})).sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
+
+const centralDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'America/Chicago' })
 
 const FieldNotes = () => {
   useDocumentTitle(title)
@@ -73,10 +52,12 @@ const FieldNotes = () => {
               )}
               <p className='field-notes__source'>
                 {note.release && Date.now() < Date.parse(note.release)
-                  ? <>Podcast · <time dateTime={note.release}>January 7, 2027</time> · <em>{note.sourceTitle}</em></>
+                  ? <>{note.sourceType} · <time dateTime={note.release}>{centralDate.format(Date.parse(note.release))}</time> · <em>{note.sourceTitle}</em></>
                   : <>From <a href={note.sourceUrl}>{note.sourceTitle}</a></>}
               </p>
-              <p className='field-notes__source'>Related essay · <a href={note.relatedUrl}>{note.relatedTitle}</a></p>
+              {note.related?.map(essay => (
+                <p key={essay.url} className='field-notes__source'>Related essay · <a href={essay.url}>{essay.title}</a></p>
+              ))}
             </div>
             <img src={`/downloads/${note.slug}.png`} alt='' width='612' height='792' loading='lazy' />
           </article>
