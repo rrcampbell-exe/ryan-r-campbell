@@ -62,7 +62,7 @@
   color: var(--slate);
 }
 .fc-intro nav a span:last-child { margin-left: auto; opacity: 0; }
-.fc-intro nav a:last-child { text-decoration: underline; text-underline-offset: 4px; }
+.fc-intro nav a:nth-last-child(-n+2) { text-decoration: underline; text-underline-offset: 4px; }
 .fc-intro nav a:is([aria-current], :hover, :focus-visible),
 .fc-intro nav a[aria-current] span { color: var(--copper-light); }
 .fc-intro nav a:is([aria-current], :hover, :focus-visible) span:last-child { opacity: 1; }
@@ -199,6 +199,39 @@
   gap: var(--space-1) var(--space-4);
   flex-wrap: wrap;
 }
+.fc-review {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+  gap: var(--space-6);
+  align-items: center;
+  margin-block: var(--space-6);
+}
+.fc-review img {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 4px 4px var(--signal), var(--shadow-md);
+}
+.fc-review .fc-primary { margin-top: var(--space-4); }
+.fc-review .fc-caption { margin-top: var(--space-2); }
+.fc-review-survey {
+  border-top: 1px solid var(--memo-rule);
+  padding-top: var(--space-2);
+}
+.fc-review-survey summary {
+  cursor: pointer;
+  font: 500 0.95rem/1.4 var(--font-body);
+  color: var(--memo-link);
+  padding-block: var(--space-3);
+}
+.fc-review-survey summary:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.fc-review-survey .fc-caption[role='status'] { margin: 0; }
+.fc-review-survey li { line-height: 1.5; }
+@media (max-width: 64rem) and (min-width: 48.01rem), (max-width: 36rem) {
+  .fc-review { grid-template-columns: 1fr; }
+  .fc-review > a { width: min(48vw, 10rem); justify-self: center; }
+}
+
 .fourth-company .fc-return {
   margin-top: var(--space-4);
   min-height: 2.75rem;
