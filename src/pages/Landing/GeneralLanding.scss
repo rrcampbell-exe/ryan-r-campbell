@@ -55,6 +55,18 @@
   .editorial-writing__grid > * { min-width: 0; }
   .editorial-writing__grid .ContentTeaser { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
   .editorial-writing__embed { width: 100%; max-width: 30rem; height: 20rem; border: 0; background: transparent; }
+  .editorial-writing__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    margin-top: var(--space-6);
+  }
+  .editorial-writing__links .text-link { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+  @media (max-width: 27rem) {
+    .editorial-writing__links { column-gap: var(--space-2); font-size: 0.875rem; }
+  }
+
   .editorial-writing .ContentTeaser > div { min-width: 0; }
   .editorial-writing .content-post {
     position: relative;
