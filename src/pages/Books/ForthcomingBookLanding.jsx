@@ -50,6 +50,12 @@ const ForthcomingBookLanding = ({ book }) => {
               <div><dt>Status</dt><dd>{book.status}</dd></div>
               <div><dt>Genre</dt><dd>{book.genre}</dd></div>
               <div><dt>Planned formats</dt><dd>{book.formats}</dd></div>
+              {book.companion && (
+                <div>
+                  <dt>Interactive companion</dt>
+                  <dd><Link className='forthcoming-book__text-link' to={book.companion.href}>{book.companion.title} →</Link></dd>
+                </div>
+              )}
             </dl>
           </aside>
         </header>
@@ -96,6 +102,10 @@ ForthcomingBookLanding.propTypes = {
     fullDescription: PropTypes.arrayOf(PropTypes.string).isRequired,
     cover: PropTypes.string,
     goodreadsUrl: PropTypes.string,
+    companion: PropTypes.shape({
+      title: PropTypes.string.isRequired,
+      href: PropTypes.string.isRequired,
+    }),
     relatedReading: PropTypes.string,
   }).isRequired,
 }

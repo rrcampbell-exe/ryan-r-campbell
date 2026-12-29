@@ -1,0 +1,219 @@
+.fourth-company {
+  max-width: 71rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 4.5rem) 0 var(--space-16);
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  align-items: start;
+  gap: clamp(2rem, 6vw, 5rem);
+  overflow-wrap: anywhere;
+}
+
+.fourth-company :is(a, button, textarea, h2):focus-visible {
+  outline: 2px solid var(--copper-light);
+  outline-offset: 4px;
+}
+
+.fc-intro { padding-top: var(--space-2); }
+.fc-intro .section-label { color: var(--copper-light); margin-bottom: var(--space-3); }
+.fc-intro h1 {
+  font-size: clamp(3.25rem, 6.6vw, 5.4rem);
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  text-wrap: balance;
+  margin-bottom: var(--space-6);
+}
+.fc-intro > p:not(.section-label) {
+  max-width: 39ch;
+  font-weight: 400;
+  font-size: clamp(1rem, 1.45vw, 1.125rem);
+  line-height: 1.55;
+  margin-bottom: var(--space-2);
+}
+.fc-intro > p a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--steel);
+  text-underline-offset: 0.2em;
+  letter-spacing: normal;
+}
+.fc-intro > p a:hover { color: var(--copper-light); }
+.fc-intro > .fc-tagline:not(.section-label) {
+  font: italic 600 clamp(1.6rem, 2.65vw, 2.2rem)/1.15 var(--font-display);
+  color: var(--cream);
+}
+
+.fc-intro nav { margin-top: var(--space-8); }
+.fc-intro nav a {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  min-height: 3rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--glass-border);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: normal;
+  color: var(--paper);
+}
+.fc-intro nav a span:first-child {
+  font: 0.8rem var(--font-mono);
+  min-width: 2ch;
+  color: var(--slate);
+}
+.fc-intro nav a span:last-child { margin-left: auto; opacity: 0; }
+.fc-intro nav a:last-child { text-decoration: underline; text-underline-offset: 4px; }
+.fc-intro nav a:is([aria-current], :hover, :focus-visible),
+.fc-intro nav a[aria-current] span { color: var(--copper-light); }
+.fc-intro nav a:is([aria-current], :hover, :focus-visible) span:last-child { opacity: 1; }
+
+/* A paper memo sits on the same navy background as the book catalog. */
+.fc-paper {
+  --memo-link: #9e3919;
+  --memo-rule: #c8c6bb;
+  --memo-muted: #4b5b70;
+  color: var(--midnight);
+  background: var(--surface-light);
+  border-top: 3px solid var(--signal);
+  padding: clamp(1.5rem, 3.2vw, 2.75rem);
+  box-shadow: 6px 6px var(--ink), var(--shadow-lg);
+}
+.fourth-company .fc-paper :is(a, button, textarea, h2):focus-visible {
+  outline-color: var(--navy);
+}
+.fc-paper h2 {
+  font: 600 clamp(2rem, 3.7vw, 2.9rem)/1.05 var(--font-display);
+  color: inherit;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  margin-bottom: var(--space-4);
+}
+.fc-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font: 600 0.72rem/1.4 var(--font-body);
+  text-transform: uppercase;
+  color: var(--memo-link);
+  letter-spacing: 0.15em;
+  margin-bottom: var(--space-4);
+}
+.fc-heading span:last-child {
+  font: 400 0.78rem var(--font-mono);
+  color: var(--memo-muted);
+  letter-spacing: 0.05em;
+}
+
+.fc-paper p { font: 400 1.05rem/1.5 var(--font-body); margin-bottom: var(--space-4); }
+.fc-paper p:last-child { margin-bottom: 0; }
+.fc-letter p { font: 400 clamp(1.05rem, 1.55vw, 1.2rem)/1.52 Georgia, serif; }
+.fc-letter p:last-child { font-size: 1rem; }
+.fc-paper .fc-question { font-weight: 600; }
+.fc-paper .fc-caption {
+  font-size: 0.9rem;
+  color: var(--memo-muted);
+  margin: var(--space-4) 0 0;
+}
+.fc-paper dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px var(--space-4);
+  border-block: 1px solid var(--memo-rule);
+  padding-block: var(--space-3);
+  font-size: 0.95rem;
+}
+.fc-paper dt { color: var(--memo-muted); }
+.fc-paper dd { margin: 0; }
+.fc-paper ol { padding: 0; list-style: decimal inside; }
+.fc-paper li { border-top: 1px solid var(--memo-rule); padding-block: var(--space-3); }
+.fc-paper li::marker { color: var(--memo-link); }
+.fc-paper blockquote {
+  font: 600 clamp(1.55rem, 2.25vw, 1.9rem)/1.18 var(--font-display);
+  border-left: 2px solid var(--signal);
+  margin: var(--space-6) 0;
+  padding-left: var(--space-4);
+}
+.fc-paper textarea {
+  display: block;
+  width: 100%;
+  font: 400 1rem/1.5 var(--font-body);
+  color: var(--midnight);
+  background: var(--white);
+  border: 1px solid var(--steel);
+  border-radius: var(--radius-sm);
+  margin-top: var(--space-2);
+  padding: var(--space-3);
+  resize: vertical;
+}
+.fc-paper .fc-draft .fc-caption { margin-top: var(--space-2); }
+
+.fc-paper :is(button, a), .fourth-company .fc-return {
+  color: var(--memo-link);
+  font: 500 0.95rem/1.4 var(--font-body);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  text-align: left;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  box-shadow: none;
+}
+.fc-paper button { min-height: 2.75rem; }
+.fc-paper :is(button, a):hover { color: var(--midnight); }
+.fc-options { display: grid; gap: var(--space-2); }
+.fc-options button, .fc-paper .fc-primary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: var(--midnight);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid #8994a0;
+  font-size: 1rem;
+}
+.fc-options button span { color: var(--memo-link); }
+.fc-options button:is(:hover, :focus-visible) {
+  border-color: var(--navy);
+  background-color: #e9e6de;
+}
+.fc-paper .fc-primary {
+  width: fit-content;
+  max-width: 100%;
+  background: var(--midnight);
+  color: var(--cream);
+  border-color: var(--midnight);
+  margin-top: var(--space-6);
+}
+.fc-paper .fc-primary:hover { color: var(--white); background: var(--ink); }
+.fc-actions {
+  margin-top: var(--space-4);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--memo-rule);
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+  flex-wrap: wrap;
+}
+.fourth-company .fc-return {
+  margin-top: var(--space-4);
+  min-height: 2.75rem;
+  color: var(--cream);
+  display: none;
+}
+@media (max-width: 48rem) {
+  .fourth-company { grid-template-columns: 1fr; gap: var(--space-6); padding-block: var(--space-6); }
+  .fc-intro { padding: 0; }
+  .fc-intro h1 { font-size: clamp(2.65rem, 9.5vw, 3.6rem); margin-bottom: var(--space-4); }
+  .fc-intro > p:not(.section-label) { max-width: none; }
+  .fc-intro nav { margin-top: var(--space-6); }
+  .fc-intro nav a { padding-block: var(--space-2); min-height: 2.75rem; gap: var(--space-3); }
+  .fc-paper { padding: clamp(1.05rem, 5vw, 2rem); }
+  .fc-paper p, .fc-options button { font-size: 1rem; }
+  .fc-paper .fc-caption { font-size: 0.875rem; }
+  .fourth-company .fc-return { display: block; }
+}
