@@ -58,7 +58,7 @@ function Reveal({ instruction }: { instruction: string }) {
       <p>Here’s what I’d have wanted on the work order.</p>
       <blockquote>Collect the loaner once the customer confirms the new cutter is working.</blockquote>
       <h2>What could you use again?</h2>
-      <p>What interests me about the assistant’s first recommendation is how much of it we could have used again.</p>
+      <p>Quite a bit of what the AI assistant told us the first time around.</p>
       <p>The time it suggested? Probably not.</p>
       <p>The reason it gave us for suggesting it? Absolutely.</p>
       <p>In both cases, we could pick up the loaner as soon as the customer was through with it. For the second customer, that took until 3:17.</p>
