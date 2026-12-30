@@ -1,9 +1,9 @@
-import { Link, useLocation } from 'react-router-dom'
+import { Link, matchPath, useLocation } from 'react-router-dom'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
-import { collectionPath } from '../../constants/earnit'
+import { collectionPath, exercises } from '../../constants/earnit'
 
-export default function ExerciseLinks({ other }: { other: { path: string, name: string } }) {
-  const { search } = useLocation()
+export default function ExerciseLinks() {
+  const { pathname, search } = useLocation()
   const params = new URLSearchParams(search)
   // The timing override is specific to the current run of Park Once.
   params.delete('first')
@@ -13,9 +13,11 @@ export default function ExerciseLinks({ other }: { other: { path: string, name: 
       <Link to={{ pathname: collectionPath, search: referral, hash: '#exercises' }}>
         <ArrowLeft size={18} aria-hidden='true' /> All exercises
       </Link>
-      <Link to={{ pathname: other.path, search: referral }}>
-        Try {other.name} <ArrowRight size={18} aria-hidden='true' />
-      </Link>
+      {exercises.filter(item => !matchPath(item.path, pathname)).map(item => (
+        <Link key={item.path} to={{ pathname: item.path, search: referral }}>
+          Try {item.name} <ArrowRight size={18} aria-hidden='true' />
+        </Link>
+      ))}
     </nav>
   )
 }

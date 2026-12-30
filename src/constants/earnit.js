@@ -19,4 +19,13 @@ export const fridayByNoon = {
   stages: ['assignment', 'summary', 'notes', 'reply', 'flag', 'follow-up', 'compare', 'return-trip'],
 }
 
-export const exercises = [parkOnce, fridayByNoon]
+export const sameAsLastTime = {
+  path: collectionPath + '/same-as-last-time',
+  name: 'Same as Last Time',
+  chapter: 'Three',
+  question: 'Could you take the next one?',
+  summary: 'Two customers are expecting new paper cutters. An AI assistant has helped you arrange the first pickup. The second is yours.',
+  duration: '2 minutes',
+}
+
+export const exercises = [parkOnce, fridayByNoon, sameAsLastTime]

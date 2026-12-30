@@ -15,6 +15,7 @@ const book = '/books/make-ai-earn-its-place'
 const welcome = 'Put your judgment to work.'
 const friday = '/earnit/friday-by-noon'
 const park = '/earnit/park-once'
+const same = '/earnit/same-as-last-time'
 const heading = name => screen.findByRole('heading', { level: 1, name }, { timeout: 4000 })
 const click = name => fireEvent.click(screen.getByRole('link', { name }))
 const url = () => window.location.pathname + window.location.search + window.location.hash
@@ -23,7 +24,7 @@ const open = path => {
   render(app)
 }
 
-test('links the book to both exercises in chapter order without spoiling the reveals', async () => {
+test('links the book to the exercises in chapter order without spoiling the reveals', async () => {
   open(book)
   click(/Try the interactive exercises/)
   await heading(welcome)
@@ -32,10 +33,11 @@ test('links the book to both exercises in chapter order without spoiling the rev
   expect(document.querySelector('meta[property="og:url"]')).toHaveAttribute('content', 'https://www.ryanrcampbell.com/earnit')
   const collection = within(screen.getByRole('list', { name: 'Interactive exercises' }))
   const entries = collection.getAllByRole('listitem')
-  expect(entries).toHaveLength(2)
+  expect(entries).toHaveLength(3)
   expect(entries[0]).toHaveTextContent(/Chapter One.*3–4 minutes.*How many ideas can you come up with.*Park Once/)
   expect(entries[1]).toHaveTextContent(/Chapter Two.*3 minutes.*How carefully do you check AI’s work.*Friday by Noon/)
-  expect(screen.getByRole('main')).not.toHaveTextContent(/fixation|sandwich board|elevator|automation bias/i)
+  expect(entries[2]).toHaveTextContent(/Chapter Three.*2 minutes.*Could you take the next one.*Same as Last Time/)
+  expect(screen.getByRole('main')).not.toHaveTextContent(/fixation|sandwich board|elevator|automation bias|test cut|transfer of learning/i)
   expect(screen.getByRole('link', { name: 'Make AI Earn Its Place' })).toHaveAttribute('href', book)
 })
 
@@ -55,6 +57,7 @@ test('jumps to the exercise list without dropping the workshop link settings', a
 test.each([
   ['Park Once', park],
   ['Friday by Noon', friday],
+  ['Same as Last Time', same],
 ])('opens the %s assignment directly and focuses the heading', async (name, path) => {
   open('/earnit?utm_source=workshop')
   await heading(welcome)
@@ -73,6 +76,7 @@ test('keeps referrals on step changes, cross-links and returns to the exercise l
   fireEvent.click(screen.getByRole('button', { name: /^Yes/ }))
   expect(url()).toBe(friday + '?utm_source=book#follow-up')
   expect(screen.getByRole('link', { name: 'Try Park Once' })).toHaveAttribute('href', park + '?utm_source=book')
+  expect(screen.getByRole('link', { name: 'Try Same as Last Time' })).toHaveAttribute('href', same + '?utm_source=book')
   click('All exercises')
   await heading(welcome)
   expect(url()).toBe('/earnit?utm_source=book#exercises')
