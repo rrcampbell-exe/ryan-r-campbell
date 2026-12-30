@@ -10,6 +10,8 @@ export const forthcomingAuthor = {
 export const forthcomingBooks = [
   {
     title: 'The Cosmically Conscious Corporation',
+    advanceReaderKey: 'ccc',
+    readerDescription: 'What would change if corporations stopped treating themselves as the center of the universe? I propose ten principles for rethinking what businesses owe the people whose lives they shape.',
     href: '/books/the-cosmically-conscious-corporation',
     companion: { title: 'The Fourth Company', href: '/ccc' },
     goodreadsUrl: 'https://www.goodreads.com/book/show/271109265-the-cosmically-conscious-corporation',
@@ -29,6 +31,8 @@ export const forthcomingBooks = [
   },
   {
     title: 'Make AI Earn Its Place',
+    advanceReaderKey: 'maieip',
+    readerDescription: 'AI can make us faster without making our work better. I explore how AI shapes the way we think, learn, and work together, with practical advice for deciding when to use it.',
     href: '/books/make-ai-earn-its-place',
     companion: { title: 'Try the interactive exercises', href: collectionPath },
     goodreadsUrl: 'https://www.goodreads.com/book/show/271109378-make-ai-earn-its-place',

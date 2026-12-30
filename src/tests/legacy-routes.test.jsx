@@ -57,6 +57,11 @@ test.each([
   expect(within(main).queryByAltText(/^Cover of/)).not.toBeInTheDocument()
   await waitFor(() => expect(document.title).toBe(`${title} | Ryan R. Campbell`))
   expect(document.querySelector('meta[property="og:url"]')).toHaveAttribute('content', `https://www.ryanrcampbell.com/books/${slug}`)
+
+  fireEvent.click(within(main).getByRole('link', { name: 'Read an advance copy' }))
+  expect(window.location.pathname).toBe('/advance-readers')
+  expect(await screen.findByRole('checkbox', { name: title })).toBeChecked()
+  expect(screen.getByRole('checkbox', { name: companionTitle })).not.toBeChecked()
 })
 
 test('navigates from the book catalog to each forthcoming page and back', async () => {

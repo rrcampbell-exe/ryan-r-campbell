@@ -392,12 +392,22 @@ exports[`BooksLanding > default snapshot 1`] = `
                 </a>
               </article>
             </div>
-            <a
-              class="btn-secondary"
-              href="https://www.r-on-everything.com/subscribe"
+            <div
+              class="forthcoming__actions"
             >
-              Get publication updates through R: On Everything
-            </a>
+              <a
+                class="btn-primary"
+                href="/advance-readers"
+              >
+                Become an advance reader
+              </a>
+              <a
+                class="btn-secondary"
+                href="https://www.r-on-everything.com/subscribe"
+              >
+                Get publication updates through R: On Everything
+              </a>
+            </div>
           </section>
           <h2
             id="published-fiction"
@@ -2292,12 +2302,22 @@ exports[`BooksLanding > default snapshot 1`] = `
               </a>
             </article>
           </div>
-          <a
-            class="btn-secondary"
-            href="https://www.r-on-everything.com/subscribe"
+          <div
+            class="forthcoming__actions"
           >
-            Get publication updates through R: On Everything
-          </a>
+            <a
+              class="btn-primary"
+              href="/advance-readers"
+            >
+              Become an advance reader
+            </a>
+            <a
+              class="btn-secondary"
+              href="https://www.r-on-everything.com/subscribe"
+            >
+              Get publication updates through R: On Everything
+            </a>
+          </div>
         </section>
         <h2
           id="published-fiction"
