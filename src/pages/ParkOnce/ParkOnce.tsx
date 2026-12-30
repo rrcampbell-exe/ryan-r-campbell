@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
+import ExerciseLinks from '../EarnIt/ExerciseLinks'
+import { parkOnce, fridayByNoon } from '../../constants/earnit'
 import { PageWrapper } from '../../components'
 import { useDocumentTitle, useMetaTags } from '../../hooks'
 import { Alternatives, prompts, Reply, Takeaway } from './Alternatives'
@@ -8,14 +10,14 @@ import '../FourthCompany/FourthCompany.css'
 import '../FridayByNoon/FridayByNoon.css'
 import './ParkOnce.css'
 
-const question = 'How many ideas can you come up with?'
+const { question } = parkOnce
 const title = question + ' | Make AI Earn Its Place | Ryan R. Campbell'
 const description = 'A colleague could use two suggestions. Try a short workplace exercise with a scripted AI assistant.'
 const metaTags = [
   { type: 'name', name: 'description', content: description },
   { type: 'property', name: 'og:title', content: title },
   { type: 'property', name: 'og:description', content: description },
-  { type: 'property', name: 'og:url', content: 'https://www.ryanrcampbell.com/earnit/park-once' },
+  { type: 'property', name: 'og:url', content: 'https://www.ryanrcampbell.com' + parkOnce.path },
   { type: 'name', name: 'twitter:title', content: title },
   { type: 'name', name: 'twitter:description', content: description },
 ]
@@ -298,8 +300,8 @@ function Exercise({ order }: { order: Order }) {
         <div className='fc-actions'>
           <button onClick={() => restart(true)}>Try the other version</button>
           <button onClick={() => restart(false)}>Start over</button>
-          <Link to='/earnit'>Try Friday by Noon {arrow}</Link>
         </div>
+        <ExerciseLinks other={fridayByNoon} />
       </>
     )
     return null

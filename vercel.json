@@ -1,5 +1,6 @@
 {
   "redirects": [
+    { "source": "/earn-it", "destination": "/earnit", "permanent": true },
     { "source": "/maieip", "destination": "/earnit", "permanent": true }
   ],
   "rewrites": [

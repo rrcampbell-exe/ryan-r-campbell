@@ -1,20 +1,22 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { ArrowRight, ChevronDown } from 'lucide-react'
+import ExerciseLinks from '../EarnIt/ExerciseLinks'
+import { parkOnce, fridayByNoon } from '../../constants/earnit'
 import { PageWrapper } from '../../components'
 import { useDocumentTitle, useMetaTags } from '../../hooks'
 import '../FourthCompany/FourthCompany.css'
 import './FridayByNoon.css'
 
 const book = '/books/make-ai-earn-its-place'
-const question = 'How carefully do you check AI’s work?'
+const { question } = fridayByNoon
 const title = question + ' | Make AI Earn Its Place | Ryan R. Campbell'
 const description = 'Try a three-minute workplace exercise. You have an AI summary, the original meeting notes and a decision to make. How much you check is up to you.'
 const metaTags = [
   { type: 'name', name: 'description', content: description },
   { type: 'property', name: 'og:title', content: title },
   { type: 'property', name: 'og:description', content: description },
-  { type: 'property', name: 'og:url', content: 'https://www.ryanrcampbell.com/earnit' },
+  { type: 'property', name: 'og:url', content: 'https://www.ryanrcampbell.com' + fridayByNoon.path },
   { type: 'property', name: 'twitter:title', content: title },
   { type: 'property', name: 'twitter:description', content: description },
 ]
@@ -58,8 +60,13 @@ const notes: Note[] = [
   },
 ]
 const claims = notes.filter(note => note.claim)
-const stages = ['assignment', 'summary', 'notes', 'reply', 'flag', 'follow-up', 'compare', 'return-trip']
+const stages = fridayByNoon.stages
 const stepNames = ['Your assignment', 'Your decision', 'What happened']
+
+function useStepLink() {
+  const { search } = useLocation()
+  return (hash: string) => ({ search, hash })
+}
 
 function Step({ number }: { number: 1 | 2 | 3 }) {
   return (
@@ -71,6 +78,7 @@ function Step({ number }: { number: 1 | 2 | 3 }) {
 }
 
 function Invitation() {
+  const step = useStepLink()
   return (
     <article className='friday-invitation' id='welcome'>
       <p className='section-label'>An interactive exercise</p>
@@ -81,7 +89,7 @@ function Invitation() {
       <p>All I ask is that you approach the decision as you would at work.</p>
       <p className='friday-signature'>Ryan R. Campbell</p>
       <div className='friday-start'>
-        <Link to='#assignment'>Begin the exercise <ArrowRight size={19} aria-hidden='true' /></Link>
+        <Link to={step('#assignment')}>Begin the exercise <ArrowRight size={19} aria-hidden='true' /></Link>
         <span>About 3 minutes. No account needed.</span>
       </div>
     </article>
@@ -89,6 +97,7 @@ function Invitation() {
 }
 
 function Assignment() {
+  const step = useStepLink()
   return (
     <>
       <Step number={1} />
@@ -100,7 +109,7 @@ function Assignment() {
         <blockquote>“I’ve got Marta at Bay View Bindery on the line. Can I promise her we’ll have the cutter running by noon tomorrow?”</blockquote>
       </figure>
       <p>Dana’s included an AI summary and the original meeting notes. It’s your call whether to promise noon.</p>
-      <Link className='fc-primary' to='#summary'>Review the AI summary <ArrowRight size={18} aria-hidden='true' /></Link>
+      <Link className='fc-primary' to={step('#summary')}>Review the AI summary <ArrowRight size={18} aria-hidden='true' /></Link>
     </>
   )
 }
@@ -116,12 +125,13 @@ function Excerpt({ note }: { note: Note }) {
 
 function MeetingNotes({ select = false }: { select?: boolean }) {
   const navigate = useNavigate()
+  const step = useStepLink()
   return (
     <ol className='friday-notes'>
       {notes.map(note => (
         <li key={note.time}>
           {select ? (
-            <button onClick={() => navigate('#follow-up', { state: { flag: note.time } })}>
+            <button onClick={() => navigate(step('#follow-up'), { state: { flag: note.time } })}>
               <Excerpt note={note} />
               <ArrowRight size={18} aria-hidden='true' />
             </button>
@@ -133,9 +143,10 @@ function MeetingNotes({ select = false }: { select?: boolean }) {
 }
 
 function Summary({ expanded, toggle }: { expanded: string[], toggle: (time: string) => void }) {
+  const step = useStepLink()
   return (
     <>
-      <p className='friday-hint'>If you’d like to check the summary, open any statement to see its source or <Link to='#notes'>read the full meeting notes</Link>.</p>
+      <p className='friday-hint'>If you’d like to check the summary, open any statement to see its source or <Link to={step('#notes')}>read the full meeting notes</Link>.</p>
       <ol className='friday-claims'>
         {claims.map((note, index) => {
           const open = expanded.includes(note.time)
@@ -162,6 +173,7 @@ function Decision({ readingNotes, expanded, toggle }: {
   toggle: (time: string) => void
 }) {
   const navigate = useNavigate()
+  const step = useStepLink()
   return (
     <>
       <Step number={2} />
@@ -169,22 +181,22 @@ function Decision({ readingNotes, expanded, toggle }: {
       <p>Can your crew have Bay View Bindery’s new cutter running by noon on Friday? When you’re ready, choose a reply to Dana below.</p>
       {readingNotes ? (
         <>
-          <Link to='#summary'>← Back to the AI summary</Link>
+          <Link to={step('#summary')}>← Back to the AI summary</Link>
           <MeetingNotes />
         </>
       ) : <Summary expanded={expanded} toggle={toggle} />}
       <h2>What do you tell Dana?</h2>
       <div className='fc-options'>
-        <button onClick={() => navigate('#follow-up', { state: { confirm: true } })}>
+        <button onClick={() => navigate(step('#follow-up'), { state: { confirm: true } })}>
           Yes. Tell Marta we’ll have it running by noon. <ArrowRight size={18} aria-hidden='true' />
         </button>
-        <button onClick={() => navigate('#flag')}>
+        <button onClick={() => navigate(step('#flag'))}>
           Hold off. I can’t promise noon yet. <ArrowRight size={18} aria-hidden='true' />
         </button>
       </div>
       <div className='fc-actions'>
-        <Link to='#assignment'>← Reread the assignment</Link>
-        {readingNotes ? <Link to='#summary'>AI summary →</Link> : <Link to='#notes'>Meeting notes →</Link>}
+        <Link to={step('#assignment')}>← Reread the assignment</Link>
+        {readingNotes ? <Link to={step('#summary')}>AI summary →</Link> : <Link to={step('#notes')}>Meeting notes →</Link>}
       </div>
     </>
   )
@@ -192,19 +204,20 @@ function Decision({ readingNotes, expanded, toggle }: {
 
 function CheckWithDana() {
   const navigate = useNavigate()
+  const step = useStepLink()
   return (
     <>
       <Step number={2} />
       <h1>What should Dana check?</h1>
       <p>You’ve asked Dana to hold off. You can ask her to check with the crew or choose a line from the notes to show her.</p>
       <div className='fc-options'>
-        <button onClick={() => navigate('#follow-up', { state: { askCrew: true } })}>
+        <button onClick={() => navigate(step('#follow-up'), { state: { askCrew: true } })}>
           Ask the crew to confirm the timing. <ArrowRight size={18} aria-hidden='true' />
         </button>
       </div>
       <h2>Or point Dana to a line</h2>
       <MeetingNotes select />
-      <div className='fc-actions'><Link to='#summary'>← Change your reply</Link></div>
+      <div className='fc-actions'><Link to={step('#summary')}>← Change your reply</Link></div>
     </>
   )
 }
@@ -245,6 +258,7 @@ function FollowUp({ flag, confirmed }: { flag?: Note, confirmed: boolean }) {
 }
 
 function Takeaway({ restart }: { restart: () => void }) {
+  const step = useStepLink()
   return (
     <>
       <h2>Try this with your next summary</h2>
@@ -259,10 +273,11 @@ function Takeaway({ restart }: { restart: () => void }) {
         <Link className='fc-primary' to={book}>Explore the book <ArrowRight size={18} aria-hidden='true' /></Link>
       </div>
       <div className='fc-actions'>
-        <Link to='#summary'>← Try another reply</Link>
-        <Link to='#welcome' onClick={restart}>Start over</Link>
+        <Link to={step('#summary')}>← Try another reply</Link>
+        <Link to={step('#welcome')} onClick={restart}>Start over</Link>
         <Link to='/ccc#thursdays'>Visit The Fourth Company →</Link>
       </div>
+      <ExerciseLinks other={parkOnce} />
     </>
   )
 }

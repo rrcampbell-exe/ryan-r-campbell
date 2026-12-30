@@ -93,7 +93,7 @@
 .friday .fc-paper blockquote { margin: var(--space-2) 0 0; }
 .friday .fc-paper :is(a, button) { letter-spacing: normal; }
 .friday .fc-paper svg { flex: none; }
-.friday .fc-actions a { display: flex; align-items: center; min-height: 2.75rem; }
+.friday .fc-actions a { display: flex; align-items: center; gap: var(--space-2); min-height: 2.75rem; }
 .friday .fc-paper .friday-hint {
   font-size: 0.975rem;
   color: var(--memo-muted);

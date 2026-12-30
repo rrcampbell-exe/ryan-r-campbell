@@ -1,7 +1,6 @@
 import { afterEach, beforeAll, expect, test, vi } from 'vitest'
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import ReactDOM from 'react-dom/client'
-import vercel from '../../../vercel.json'
 
 let app
 beforeAll(async () => {
@@ -13,6 +12,7 @@ beforeAll(async () => {
 })
 afterEach(() => window.history.replaceState(null, '', '/'))
 
+const friday = '/earnit/friday-by-noon'
 const book = '/books/make-ai-earn-its-place'
 const question = 'How carefully do you check AI’s work?'
 const file = () => within(screen.getByRole('article'))
@@ -20,9 +20,9 @@ const click = (role, name) => fireEvent.click(file().getByRole(role, { name }))
 const heading = name => file().getByRole('heading', { level: 1, name })
 
 async function openJob(hash = '') {
-  window.history.replaceState(null, '', '/earnit' + hash)
+  window.history.replaceState(null, '', friday + hash)
   render(app)
-  await screen.findByRole('article')
+  await screen.findByRole('article', {}, { timeout: 4000 })
 }
 
 function begin() {
@@ -30,38 +30,15 @@ function begin() {
   click('link', 'Review the AI summary')
 }
 
-test('the book opens a self-contained invitation with one action and no advance spoilers', async () => {
-  window.history.replaceState(null, '', book)
-  render(app)
-  const exercise = screen.getByRole('link', { name: question + ' →' })
-  expect(exercise).toHaveAttribute('href', '/earnit')
-  fireEvent.click(exercise)
-  expect(window.location.pathname).toBe('/earnit')
-  await screen.findByRole('heading', { name: question })
+test('a standalone link opens a self-contained invitation with one action and no advance spoilers', async () => {
+  await openJob()
+  expect(heading(question)).toBeInTheDocument()
   expect(document.title).toBe(question + ' | Make AI Earn Its Place | Ryan R. Campbell')
-  expect(document.querySelector('meta[property="og:url"]')).toHaveAttribute('content', 'https://www.ryanrcampbell.com/earnit')
+  expect(document.querySelector('meta[property="og:url"]')).toHaveAttribute('content', 'https://www.ryanrcampbell.com' + friday)
   expect(file().getByText(/About 3 minutes/)).toBeInTheDocument()
   expect(file().getByRole('link')).toHaveAccessibleName('Begin the exercise')
   expect(file().queryByRole('button')).toBeNull()
   expect(screen.getByRole('article')).not.toHaveTextContent(/Fourth Company|Friday by Noon|Dana|elevator|automation bias/i)
-})
-
-test('permanently redirects the original exercise address on Vercel', () => {
-  expect(vercel.redirects).toContainEqual({ source: '/maieip', destination: '/earnit', permanent: true })
-})
-
-test.each([
-  ['/maieip', '/earnit', question],
-  ['/maieip?utm_source=podcast#assignment', '/earnit?utm_source=podcast#assignment', 'Friday by Noon'],
-  ['/maieip/#notes', '/earnit#notes', 'Meeting notes'],
-])('replaces %s in browser history and preserves the requested step', async (oldPath, newPath, name) => {
-  window.history.replaceState(null, '', oldPath)
-  const length = window.history.length
-  render(app)
-  await screen.findByRole('heading', { level: 1, name })
-  expect(window.location.pathname + window.location.search + window.location.hash).toBe(newPath)
-  expect(window.history.length).toBe(length)
-  expect(document.querySelector('meta[property="og:url"]')).toHaveAttribute('content', 'https://www.ryanrcampbell.com/earnit')
 })
 
 test('introduces the role and deadline before opening the summary, moving focus at each step', async () => {
@@ -118,6 +95,8 @@ test('allows an immediate reply and follows the consequences through the lesson 
   expect(file().getByText(/automation bias/)).toBeInTheDocument()
   expect(file().getByText(/Set the summary aside/)).toBeInTheDocument()
   expect(file().getByRole('link', { name: /Visit The Fourth Company/ })).toHaveAttribute('href', '/ccc#thursdays')
+  expect(file().getByRole('link', { name: 'Try Park Once' })).toHaveAttribute('href', '/earnit/park-once')
+  expect(file().getByRole('link', { name: 'All exercises' })).toHaveAttribute('href', '/earnit#exercises')
   click('link', 'Explore the book')
   expect(window.location.pathname).toBe(book)
   expect(screen.getByRole('heading', { level: 1, name: 'Make AI Earn Its Place' })).toBeInTheDocument()

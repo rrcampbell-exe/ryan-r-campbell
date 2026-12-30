@@ -1,3 +1,4 @@
+import { collectionPath } from './earnit'
 import { PUBLICATION } from './site'
 
 // Copy follows the Book Launch metadata documents approved on December 29, 2026.
@@ -29,7 +30,7 @@ export const forthcomingBooks = [
   {
     title: 'Make AI Earn Its Place',
     href: '/books/make-ai-earn-its-place',
-    companion: { title: 'How carefully do you check AI’s work?', href: '/earnit' },
+    companion: { title: 'Try the interactive exercises', href: collectionPath },
     goodreadsUrl: 'https://www.goodreads.com/book/show/271109378-make-ai-earn-its-place',
     status: 'Forthcoming in 2027',
     genre: 'Business & technology',

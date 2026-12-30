@@ -5,10 +5,12 @@ import { Navigate, BrowserRouter, Routes, Route } from 'react-router-dom'
 import LegacyExerciseRedirect from './pages/FridayByNoon/LegacyExerciseRedirect'
 import { SubstackRedirect } from './components/index.js'
 import { forthcomingBooks } from './constants/forthcoming-books.js'
+import { collectionPath, parkOnce, fridayByNoon } from './constants/earnit.js'
 import './App.css'
 import { ThemeProvider } from './Theme.jsx'
 
 const FourthCompany = React.lazy(() => import('./pages/FourthCompany/FourthCompany'))
+const EarnIt = React.lazy(() => import('./pages/EarnIt/EarnIt'))
 const FridayByNoon = React.lazy(() => import('./pages/FridayByNoon/FridayByNoon'))
 const ParkOnce = React.lazy(() => import('./pages/ParkOnce/ParkOnce'))
 
@@ -31,12 +33,18 @@ ReactDOM.createRoot(document.getElementById('root')).render(
             </React.Suspense>
           } />
           <Route path='/maieip' element={<LegacyExerciseRedirect />} />
-          <Route path='/earnit' element={
+          <Route path='/earn-it' element={<LegacyExerciseRedirect />} />
+          <Route path={collectionPath} element={
+            <React.Suspense fallback={<p role='status'>Opening the exercises…</p>}>
+              <EarnIt />
+            </React.Suspense>
+          } />
+          <Route path={fridayByNoon.path} element={
             <React.Suspense fallback={<p role='status'>Opening the exercise…</p>}>
               <FridayByNoon />
             </React.Suspense>
           } />
-          <Route path='/earnit/park-once' element={
+          <Route path={parkOnce.path} element={
             <React.Suspense fallback={<p role='status'>Opening the exercise…</p>}>
               <ParkOnce />
             </React.Suspense>

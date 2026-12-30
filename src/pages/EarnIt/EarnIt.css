@@ -1,0 +1,80 @@
+/* Keep the chapter list one tap away, even on a small screen. */
+.earnit-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+.earnit-links .section-label { margin: 0; min-height: 2.75rem; }
+.earnit-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--cream);
+  font-size: 0.95rem;
+  min-height: 2.75rem;
+}
+.earnit-links a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+@media (max-width: 23rem) {
+  .earnit-links .section-label { letter-spacing: 0.1em; }
+  .earnit-links .section-label::before { display: none; }
+}
+.earnit .friday-invitation h1 { font-size: clamp(2.75rem, 7vw, 4.15rem); }
+.earnit-exercises {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-6) 0 0;
+  border-bottom: 1px solid var(--glass-border);
+}
+.earnit-exercises li {
+  border-top: 1px solid var(--glass-border);
+  padding: var(--space-8) 0 var(--space-6);
+}
+.earnit-chapter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  font: 0.85rem/1.5 var(--font-mono);
+  color: var(--fog);
+}
+.earnit-chapter .section-label {
+  margin: 0;
+  color: var(--copper-light);
+}
+.earnit-exercises h2 {
+  font-size: clamp(2rem, 4.8vw, 2.65rem);
+  line-height: 1.07;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  margin-bottom: var(--space-2);
+}
+.earnit-exercises h2:focus-visible {
+  outline: 2px solid var(--copper-light);
+  outline-offset: 4px;
+}
+.earnit-exercises p {
+  font: 400 clamp(1.025rem, 1.4vw, 1.125rem)/1.55 var(--font-body);
+  max-width: 60ch;
+  margin-bottom: var(--space-2);
+  text-wrap: pretty;
+}
+.earnit-exercises .earnit-name {
+  font: italic 600 1.5rem/1.2 var(--font-display);
+  color: var(--cream);
+  margin-bottom: var(--space-3);
+}
+.earnit-begin {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  gap: var(--space-3);
+  letter-spacing: normal;
+  font-weight: 600;
+  color: var(--copper-light);
+}
+.earnit-begin:hover { color: var(--cream); }
