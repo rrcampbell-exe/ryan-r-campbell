@@ -10,6 +10,7 @@ import { ThemeProvider } from './Theme.jsx'
 
 const FourthCompany = React.lazy(() => import('./pages/FourthCompany/FourthCompany'))
 const FridayByNoon = React.lazy(() => import('./pages/FridayByNoon/FridayByNoon'))
+const ParkOnce = React.lazy(() => import('./pages/ParkOnce/ParkOnce'))
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
@@ -33,6 +34,11 @@ ReactDOM.createRoot(document.getElementById('root')).render(
           <Route path='/earnit' element={
             <React.Suspense fallback={<p role='status'>Opening the exercise…</p>}>
               <FridayByNoon />
+            </React.Suspense>
+          } />
+          <Route path='/earnit/park-once' element={
+            <React.Suspense fallback={<p role='status'>Opening the exercise…</p>}>
+              <ParkOnce />
             </React.Suspense>
           } />
           <Route path='/field-notes' element={<FieldNotes />} />

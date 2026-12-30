@@ -1,0 +1,38 @@
+.park-once :is(textarea, summary):focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 4px;
+}
+.park-once .fc-primary:disabled {
+  background: var(--memo-muted);
+  border-color: var(--memo-muted);
+  color: var(--white);
+  cursor: not-allowed;
+}
+.park-once .park-idea, .park-once .park-prompt { white-space: pre-wrap; }
+.park-once .park-assistant, .park-once .park-prompt {
+  background: #fae9d7;
+  border-left: 3px solid var(--memo-link);
+  padding: var(--space-4);
+}
+.park-once .park-assistant figcaption {
+  color: var(--memo-link);
+  margin-bottom: var(--space-2);
+}
+.park-once .park-assistant li:last-child { padding-bottom: 0; }
+.park-once details { border-top: 1px solid var(--memo-rule); }
+.park-once details:last-of-type {
+  border-bottom: 1px solid var(--memo-rule);
+  margin-bottom: var(--space-6);
+}
+.park-once summary {
+  cursor: pointer;
+  color: var(--memo-link);
+  font: 500 1rem/1.45 var(--font-body);
+  padding-block: var(--space-4);
+}
+.park-once .fc-paper details figure { margin-block: 0 var(--space-4); }
+.park-once [role='status']:not(:empty) {
+  display: block;
+  color: var(--memo-muted);
+  margin-top: var(--space-2);
+}
