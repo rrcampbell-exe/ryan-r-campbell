@@ -1,6 +1,7 @@
 import { LongStory, ShortStory } from './About/AboutContents.jsx'
 import AIEnablement from './AI/AIEnablement.jsx'
 import GeneralAbout from './About/GeneralAbout.jsx'
+import AdvanceReaders from './Books/AdvanceReaders.jsx'
 import BooksLanding from './Books/BooksLanding.jsx'
 import ForthcomingBookLanding from './Books/ForthcomingBookLanding.jsx'
 import FieldNotes from './FieldNotes/FieldNotes.jsx'
@@ -12,4 +13,4 @@ import ResumePage from './Resume/ResumePage.jsx'
 import ContactPage from './Contact/ContactPage.jsx'
 import WorkPage from './Work/WorkPage.jsx'
 
-export { LongStory, ShortStory, AIEnablement, GeneralAbout, BooksLanding, ForthcomingBookLanding, FieldNotes, GeneralLanding, NotFound, PodcastEpisode, PodcastLanding, ResumePage, ContactPage, WorkPage }
+export { LongStory, ShortStory, AIEnablement, GeneralAbout, AdvanceReaders, BooksLanding, ForthcomingBookLanding, FieldNotes, GeneralLanding, NotFound, PodcastEpisode, PodcastLanding, ResumePage, ContactPage, WorkPage }

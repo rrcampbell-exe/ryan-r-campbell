@@ -38,10 +38,12 @@ const ForthcomingBookLanding = ({ book }) => {
             <p className='forthcoming-book__byline'>By {forthcomingAuthor.name}</p>
             <p className='forthcoming-book__hook'><BookText>{hook}</BookText></p>
             <div className='forthcoming-book__actions'>
-              <a className='btn-primary' href={SUBSCRIBE}>Get publication updates</a>
+              <Link className='btn-primary' to={`/advance-readers?book=${book.advanceReaderKey}`}>Read an advance copy</Link>
               {book.goodreadsUrl && <a className='btn-secondary' href={book.goodreadsUrl}>Add to Goodreads</a>}
             </div>
-            <p className='forthcoming-book__note'>Updates through R: On Everything.</p>
+            <p className='forthcoming-book__note'>
+              <a className='forthcoming-book__text-link' href={SUBSCRIBE}>Get publication updates</a> through R: On Everything.
+            </p>
             {book.relatedReading && <a className='forthcoming-book__text-link' href={book.relatedReading}>Read the related essay →</a>}
           </div>
           <aside className='forthcoming-book__details' aria-labelledby='publication-details'>
@@ -96,6 +98,7 @@ ForthcomingBookLanding.propTypes = {
   book: PropTypes.shape({
     title: PropTypes.string.isRequired,
     href: PropTypes.string.isRequired,
+    advanceReaderKey: PropTypes.string.isRequired,
     status: PropTypes.string.isRequired,
     genre: PropTypes.string.isRequired,
     formats: PropTypes.string.isRequired,

@@ -17,6 +17,7 @@ test.each([GeneralLanding, BooksLanding])('shows forthcoming titles on %s', (Pag
   expect(secondLink).toHaveAttribute('href', '/books/make-ai-earn-its-place')
   expect(firstLink.closest('article')).toHaveTextContent('Through ten principles')
   expect(secondLink.closest('article')).toHaveTextContent('AI can make us faster without making our work better.')
+  expect(within(section).getByRole('link', { name: 'Become an advance reader' })).toHaveAttribute('href', '/advance-readers')
   expect(section.querySelector('img, button')).toBeNull()
   expect(within(section).getByText(/Get publication updates/)).toHaveAttribute('href', 'https://www.r-on-everything.com/subscribe')
   if (Page === BooksLanding) {

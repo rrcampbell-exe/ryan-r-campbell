@@ -28,7 +28,10 @@ const ForthcomingBooks = ({ showGoodreads = false }) => {
           </article>
         ))}
       </div>
-      <a className='btn-secondary' href={SUBSCRIBE}>Get publication updates through R: On Everything</a>
+      <div className='forthcoming__actions'>
+        <Link className='btn-primary' to='/advance-readers'>Become an advance reader</Link>
+        <a className='btn-secondary' href={SUBSCRIBE}>Get publication updates through R: On Everything</a>
+      </div>
     </section>
   )
 }

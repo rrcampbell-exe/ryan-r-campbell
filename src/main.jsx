@@ -1,6 +1,6 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import { FieldNotes, GeneralLanding, NotFound, AIEnablement, GeneralAbout, BooksLanding, ForthcomingBookLanding, PodcastLanding, PodcastEpisode, ResumePage, ContactPage, WorkPage } from './pages/index.js'
+import { FieldNotes, GeneralLanding, NotFound, AIEnablement, GeneralAbout, AdvanceReaders, BooksLanding, ForthcomingBookLanding, PodcastLanding, PodcastEpisode, ResumePage, ContactPage, WorkPage } from './pages/index.js'
 import { Navigate, BrowserRouter, Routes, Route } from 'react-router-dom'
 import LegacyExerciseRedirect from './pages/FridayByNoon/LegacyExerciseRedirect'
 import { SubstackRedirect } from './components/index.js'
@@ -27,6 +27,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
             <Route key={book.href} path={book.href} element={<ForthcomingBookLanding book={book} />} />
           ))}
           <Route path='/books/*' element={<Navigate to='/books' />} />
+          <Route path='/advance-readers' element={<AdvanceReaders />} />
           <Route path='/books' element={<BooksLanding />} />
           <Route path='/ccc' element={
             <React.Suspense fallback={<p role='status'>Opening The Fourth Company…</p>}>

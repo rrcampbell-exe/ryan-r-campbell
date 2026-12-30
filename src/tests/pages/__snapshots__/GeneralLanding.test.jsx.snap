@@ -299,12 +299,22 @@ exports[`GeneralLanding > default snapshot 1`] = `
                 </p>
               </article>
             </div>
-            <a
-              class="btn-secondary"
-              href="https://www.r-on-everything.com/subscribe"
+            <div
+              class="forthcoming__actions"
             >
-              Get publication updates through R: On Everything
-            </a>
+              <a
+                class="btn-primary"
+                href="/advance-readers"
+              >
+                Become an advance reader
+              </a>
+              <a
+                class="btn-secondary"
+                href="https://www.r-on-everything.com/subscribe"
+              >
+                Get publication updates through R: On Everything
+              </a>
+            </div>
           </section>
           <section
             class="editorial-feature"
@@ -1074,12 +1084,22 @@ exports[`GeneralLanding > default snapshot 1`] = `
               </p>
             </article>
           </div>
-          <a
-            class="btn-secondary"
-            href="https://www.r-on-everything.com/subscribe"
+          <div
+            class="forthcoming__actions"
           >
-            Get publication updates through R: On Everything
-          </a>
+            <a
+              class="btn-primary"
+              href="/advance-readers"
+            >
+              Become an advance reader
+            </a>
+            <a
+              class="btn-secondary"
+              href="https://www.r-on-everything.com/subscribe"
+            >
+              Get publication updates through R: On Everything
+            </a>
+          </div>
         </section>
         <section
           class="editorial-feature"

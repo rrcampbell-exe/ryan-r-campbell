@@ -43,6 +43,16 @@
     }
   }
 
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+
+    a:focus-visible { outline: 2px solid var(--copper-light); outline-offset: 4px; }
+  }
+
+  .btn-primary,
   .btn-secondary {
     max-width: 100%;
     text-align: center;
