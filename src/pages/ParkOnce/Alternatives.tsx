@@ -1,3 +1,4 @@
+import { BookTitle } from '../../components/Books/BookTitle'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Copy } from 'lucide-react'
@@ -93,7 +94,7 @@ export function Takeaway() {
       <button className='fc-primary' onClick={copy}>Copy prompt <Copy size={17} aria-hidden='true' /></button>
       <span role='status'>{status}</span>
       <div className='friday-book'>
-        <p>This exercise draws on Chapter 1, “The First Answer,” of <em>Make AI Earn Its Place</em>. In the book, I explore how easily the answers we get from AI can influence the questions we think to ask next.</p>
+        <p>This exercise draws on Chapter 1, “The First Answer,” of <BookTitle>Make AI Earn Its Place</BookTitle>. In the book, I explore how easily the answers we get from AI can influence the questions we think to ask next.</p>
         <Link className='fc-primary' to='/books/make-ai-earn-its-place'>Explore the book <ArrowRight size={18} aria-hidden='true' /></Link>
       </div>
     </>

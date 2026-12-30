@@ -1,3 +1,4 @@
+import { BookText } from '../Books/BookTitle'
 import { PUBLICATION } from '../../constants/site'
 import { useEffect, useState } from 'react'
 import PropTypes from 'prop-types'
@@ -79,9 +80,9 @@ const BlogTeaser = ({
                 onError={event => { event.currentTarget.hidden = true }}
               />
             )}
-            <h3>{post.title.rendered}</h3>
+            <h3><BookText>{post.title.rendered}</BookText></h3>
             {!isGeneralLandingPage && <span>Posted on {formatDate(post.date)}</span>}
-            <p>{post.excerpt.rendered}</p>
+            <p><BookText>{post.excerpt.rendered}</BookText></p>
             <a href={post.link}>{isGeneralLandingPage ? 'Read the essay' : 'Read the full post'}</a>
             {!isGeneralLandingPage && <div className='content-post-underline' />}
           </div>

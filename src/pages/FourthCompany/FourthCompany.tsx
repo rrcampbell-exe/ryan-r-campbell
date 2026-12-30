@@ -1,3 +1,4 @@
+import { BookTitle } from '../../components/Books/BookTitle'
 import { useRef } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { PageWrapper } from '../../components'
@@ -271,7 +272,7 @@ export default function FourthCompany() {
         <div className='fc-intro'>
           <p className='section-label'>An interactive companion</p>
           <h1>The Fourth Company</h1>
-          <p>In <Link to='/books/the-cosmically-conscious-corporation'><em>The Cosmically Conscious Corporation</em></Link>, we follow three fictional businesses through five years of decisions and their consequences.</p>
+          <p>In <Link to='/books/the-cosmically-conscious-corporation'><BookTitle>The Cosmically Conscious Corporation</BookTitle></Link>, we follow three fictional businesses through five years of decisions and their consequences.</p>
           <p className='fc-tagline'>The fourth company is yours.</p>
           <nav aria-labelledby='fc-desk'>
             <h2 className='section-label' id='fc-desk' ref={desk} tabIndex={-1}>On your desk</h2>

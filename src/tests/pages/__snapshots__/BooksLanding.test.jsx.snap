@@ -330,7 +330,9 @@ exports[`BooksLanding > default snapshot 1`] = `
             >
               <article>
                 <h3>
-                  <cite>
+                  <cite
+                    class="book-citation"
+                  >
                     <a
                       href="/books/the-cosmically-conscious-corporation"
                     >
@@ -339,7 +341,13 @@ exports[`BooksLanding > default snapshot 1`] = `
                   </cite>
                 </h3>
                 <p>
-                  What would change if corporations stopped treating themselves as the center of the universe? Through ten principles and a thought experiment following three fictional businesses, The Cosmically Conscious Corporation explores a philosophy of leadership that takes human dignity, interdependence, and the consequences of corporate decisions seriously.
+                  What would change if corporations stopped treating themselves as the center of the universe? Through ten principles and a thought experiment following three fictional businesses, 
+                  <cite
+                    class="book-citation"
+                  >
+                    The Cosmically Conscious Corporation
+                  </cite>
+                   explores a philosophy of leadership that takes human dignity, interdependence, and the consequences of corporate decisions seriously.
                 </p>
                 <a
                   href="https://www.r-on-everything.com/p/what-happens-after-we-look-up"
@@ -356,7 +364,9 @@ exports[`BooksLanding > default snapshot 1`] = `
               </article>
               <article>
                 <h3>
-                  <cite>
+                  <cite
+                    class="book-citation"
+                  >
                     <a
                       href="/books/make-ai-earn-its-place"
                     >
@@ -365,7 +375,13 @@ exports[`BooksLanding > default snapshot 1`] = `
                   </cite>
                 </h3>
                 <p>
-                  AI can make us faster without making our work better. Drawing on occupational psychology, research, and firsthand experience, Make AI Earn Its Place explores how AI influences judgment, creativity, communication, and learning—and how to decide when its use actually improves the work.
+                  AI can make us faster without making our work better. Drawing on occupational psychology, research, and firsthand experience, 
+                  <cite
+                    class="book-citation"
+                  >
+                    Make AI Earn Its Place
+                  </cite>
+                   explores how AI influences judgment, creativity, communication, and learning—and how to decide when its use actually improves the work.
                 </p>
                 <a
                   aria-label="Add to Goodreads — Make AI Earn Its Place"
@@ -2214,7 +2230,9 @@ exports[`BooksLanding > default snapshot 1`] = `
           >
             <article>
               <h3>
-                <cite>
+                <cite
+                  class="book-citation"
+                >
                   <a
                     href="/books/the-cosmically-conscious-corporation"
                   >
@@ -2223,7 +2241,13 @@ exports[`BooksLanding > default snapshot 1`] = `
                 </cite>
               </h3>
               <p>
-                What would change if corporations stopped treating themselves as the center of the universe? Through ten principles and a thought experiment following three fictional businesses, The Cosmically Conscious Corporation explores a philosophy of leadership that takes human dignity, interdependence, and the consequences of corporate decisions seriously.
+                What would change if corporations stopped treating themselves as the center of the universe? Through ten principles and a thought experiment following three fictional businesses, 
+                <cite
+                  class="book-citation"
+                >
+                  The Cosmically Conscious Corporation
+                </cite>
+                 explores a philosophy of leadership that takes human dignity, interdependence, and the consequences of corporate decisions seriously.
               </p>
               <a
                 href="https://www.r-on-everything.com/p/what-happens-after-we-look-up"
@@ -2240,7 +2264,9 @@ exports[`BooksLanding > default snapshot 1`] = `
             </article>
             <article>
               <h3>
-                <cite>
+                <cite
+                  class="book-citation"
+                >
                   <a
                     href="/books/make-ai-earn-its-place"
                   >
@@ -2249,7 +2275,13 @@ exports[`BooksLanding > default snapshot 1`] = `
                 </cite>
               </h3>
               <p>
-                AI can make us faster without making our work better. Drawing on occupational psychology, research, and firsthand experience, Make AI Earn Its Place explores how AI influences judgment, creativity, communication, and learning—and how to decide when its use actually improves the work.
+                AI can make us faster without making our work better. Drawing on occupational psychology, research, and firsthand experience, 
+                <cite
+                  class="book-citation"
+                >
+                  Make AI Earn Its Place
+                </cite>
+                 explores how AI influences judgment, creativity, communication, and learning—and how to decide when its use actually improves the work.
               </p>
               <a
                 aria-label="Add to Goodreads — Make AI Earn Its Place"

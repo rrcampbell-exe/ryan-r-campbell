@@ -1,3 +1,4 @@
+import { BookText, BookTitle } from './BookTitle'
 import PropTypes from 'prop-types'
 import { Link } from 'react-router-dom'
 import { forthcomingBooks } from '../../constants/forthcoming-books'
@@ -16,10 +17,10 @@ const ForthcomingBooks = ({ showGoodreads = false }) => {
           <article key={title}>
             {cover && <img src={cover} alt='' loading='lazy' />}
             {!sharedStatus && <p className='section-label'>{status}</p>}
-            <h3><cite>{href?.startsWith('/') && !href.startsWith('//')
+            <h3><BookTitle>{href?.startsWith('/') && !href.startsWith('//')
               ? <Link to={href}>{title}</Link>
-              : href ? <a href={href}>{title}</a> : title}</cite></h3>
-            <p>{description}</p>
+              : href ? <a href={href}>{title}</a> : title}</BookTitle></h3>
+            <p><BookText>{description}</BookText></p>
             {relatedReading && <a href={relatedReading}>Read the related essay →</a>}
             {showGoodreads && goodreadsUrl && (
               <a className='btn-secondary' href={goodreadsUrl} aria-label={`Add to Goodreads — ${title}`}>Add to Goodreads</a>

@@ -145,11 +145,12 @@ describe('GeneralLanding', () => {
     await waitFor(() => {
       const teasers = container.querySelectorAll('.content-post > a')
       expect(teasers.length).toBe(2)
+      // The parent link updates after the feed has rendered.
+      expect(screen.getByRole('link', { name: 'Read my latest essay' })).toHaveAttribute(
+        'href',
+        'https://www.r-on-everything.com/p/latest'
+      )
     })
-    expect(screen.getByRole('link', { name: 'Read my latest essay' })).toHaveAttribute(
-      'href',
-      'https://www.r-on-everything.com/p/latest'
-    )
   })
 
   test('should render a link to GitHub', () => {

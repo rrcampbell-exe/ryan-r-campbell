@@ -1,3 +1,4 @@
+import { BookTitle } from '../../components/Books/BookTitle'
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { ArrowRight, ChevronDown } from 'lucide-react'
@@ -269,7 +270,7 @@ function Takeaway({ restart }: { restart: () => void }) {
       </ol>
       <p>If Rae had only mentioned the elevator to Luis on the drive home, you could have asked for a better summary all afternoon. You’d have needed to call one of them.</p>
       <div className='friday-book'>
-        <p>This exercise draws on Chapter 2 of <em>Make AI Earn Its Place</em>. In the book, I explore what else changes when we use AI to make decisions, work with one another, and learn on the job.</p>
+        <p>This exercise draws on Chapter 2 of <BookTitle>Make AI Earn Its Place</BookTitle>. In the book, I explore what else changes when we use AI to make decisions, work with one another, and learn on the job.</p>
         <Link className='fc-primary' to={book}>Explore the book <ArrowRight size={18} aria-hidden='true' /></Link>
       </div>
       <div className='fc-actions'>

@@ -1,3 +1,4 @@
+import { BookTitle } from '../../components/Books/BookTitle'
 import { Link, Navigate, useLocation } from 'react-router-dom'
 import { ArrowDown, ArrowRight } from 'lucide-react'
 import { PageWrapper } from '../../components'
@@ -25,7 +26,7 @@ function Collection({ search }: { search: string }) {
       <main id='main-content' className='friday earnit' tabIndex={-1}>
         <header className='friday-invitation'>
           <div className='earnit-links'>
-            <Link className='section-label' to='/books/make-ai-earn-its-place'>Make AI Earn Its Place</Link>
+            <Link className='section-label' to='/books/make-ai-earn-its-place'><BookTitle>Make AI Earn Its Place</BookTitle></Link>
             <Link className='earnit-jump' to={{ search, hash: '#exercises' }}>
               Exercises <ArrowDown size={16} aria-hidden='true' />
             </Link>

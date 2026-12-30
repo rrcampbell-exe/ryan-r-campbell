@@ -63,6 +63,22 @@ describe('BlogTeaser', () => {
     expect(fetch).toHaveBeenCalledWith('/api/latest-posts')
   })
 
+  test('marks both book titles in plain feed text and leaves ordinary phrases alone', async () => {
+    const title = 'Introducing Make AI Earn Its Place'
+    const excerpt = 'After The Cosmically Conscious Corporation, I wrote Make AI Earn Its Place. How can we make AI earn its place?'
+    vi.stubGlobal('fetch', async () => ({
+      ok: true,
+      json: async () => [{ ...feedPosts[0], title: { rendered: title }, excerpt: { rendered: excerpt } }]
+    }))
+    const { container } = renderTeaser()
+    const heading = await screen.findByRole('heading', { name: title })
+    expect(heading.querySelector('cite')).toHaveTextContent('Make AI Earn Its Place')
+    expect(container.querySelector('.content-post p')).toHaveTextContent(excerpt)
+    expect([...container.querySelectorAll('p cite')].map(el => el.textContent)).toEqual([
+      'The Cosmically Conscious Corporation', 'Make AI Earn Its Place'
+    ])
+  })
+
   test('reports the latest feed permalink to its parent', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
       ok: true,

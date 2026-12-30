@@ -1,3 +1,4 @@
+import { BookText, BookTitle } from '../../components/Books/BookTitle'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import PropTypes from 'prop-types'
@@ -33,9 +34,9 @@ const ForthcomingBookLanding = ({ book }) => {
         <header className='forthcoming-book__hero'>
           <div className='forthcoming-book__hero-copy'>
             <p className='section-label'>Forthcoming nonfiction</p>
-            <h1>{book.title}</h1>
+            <h1><BookTitle>{book.title}</BookTitle></h1>
             <p className='forthcoming-book__byline'>By {forthcomingAuthor.name}</p>
-            <p className='forthcoming-book__hook'>{hook}</p>
+            <p className='forthcoming-book__hook'><BookText>{hook}</BookText></p>
             <div className='forthcoming-book__actions'>
               <a className='btn-primary' href={SUBSCRIBE}>Get publication updates</a>
               {book.goodreadsUrl && <a className='btn-secondary' href={book.goodreadsUrl}>Add to Goodreads</a>}
@@ -62,7 +63,7 @@ const ForthcomingBookLanding = ({ book }) => {
         <section className='forthcoming-book__section' aria-labelledby='about-book'>
           <h2 id='about-book'>About the book</h2>
           <div className='forthcoming-book__prose'>
-            {paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+            {paragraphs.map(paragraph => <p key={paragraph}><BookText>{paragraph}</BookText></p>)}
           </div>
         </section>
         <section className='forthcoming-book__section forthcoming-book__author' aria-labelledby='about-author'>
@@ -80,8 +81,8 @@ const ForthcomingBookLanding = ({ book }) => {
             <h2 id='also-forthcoming'>Also forthcoming</h2>
             {companionBooks.map(other => (
               <article key={other.href}>
-                <h3><Link to={other.href}>{other.title}</Link></h3>
-                <p>{other.description}</p>
+                <h3><Link to={other.href}><BookTitle>{other.title}</BookTitle></Link></h3>
+                <p><BookText>{other.description}</BookText></p>
               </article>
             ))}
           </section>
