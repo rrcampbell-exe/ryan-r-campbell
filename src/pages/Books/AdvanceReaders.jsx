@@ -52,7 +52,7 @@ const AdvanceReaders = () => {
           <input type='hidden' name='usp' value='pp_url' />
           <fieldset>
             <legend>Choose one or both books</legend>
-            {forthcomingBooks.map(({ title, advanceReaderKey, readerQuestion }) => (
+            {forthcomingBooks.map(({ title, advanceReaderKey, readerDescription }) => (
               <label key={advanceReaderKey} className='advance-readers__choice'>
                 <input
                   type='checkbox'
@@ -60,11 +60,11 @@ const AdvanceReaders = () => {
                   value={title}
                   defaultChecked={params.get('book') === advanceReaderKey}
                   aria-labelledby={advanceReaderKey}
-                  aria-describedby={`${advanceReaderKey}-question`}
+                  aria-describedby={`${advanceReaderKey}-description`}
                 />
                 <span>
                   <span id={advanceReaderKey}><BookTitle>{title}</BookTitle></span>
-                  <span id={`${advanceReaderKey}-question`}>{readerQuestion}</span>
+                  <span id={`${advanceReaderKey}-description`}>{readerDescription}</span>
                 </span>
               </label>
             ))}
