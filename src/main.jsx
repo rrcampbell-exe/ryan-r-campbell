@@ -5,7 +5,7 @@ import { Navigate, BrowserRouter, Routes, Route } from 'react-router-dom'
 import LegacyExerciseRedirect from './pages/FridayByNoon/LegacyExerciseRedirect'
 import { SubstackRedirect } from './components/index.js'
 import { forthcomingBooks } from './constants/forthcoming-books.js'
-import { collectionPath, parkOnce, fridayByNoon } from './constants/earnit.js'
+import { collectionPath, parkOnce, fridayByNoon, sameAsLastTime } from './constants/earnit.js'
 import './App.css'
 import { ThemeProvider } from './Theme.jsx'
 
@@ -13,6 +13,7 @@ const FourthCompany = React.lazy(() => import('./pages/FourthCompany/FourthCompa
 const EarnIt = React.lazy(() => import('./pages/EarnIt/EarnIt'))
 const FridayByNoon = React.lazy(() => import('./pages/FridayByNoon/FridayByNoon'))
 const ParkOnce = React.lazy(() => import('./pages/ParkOnce/ParkOnce'))
+const SameAsLastTime = React.lazy(() => import('./pages/SameAsLastTime/SameAsLastTime'))
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
@@ -47,6 +48,11 @@ ReactDOM.createRoot(document.getElementById('root')).render(
           <Route path={parkOnce.path} element={
             <React.Suspense fallback={<p role='status'>Opening the exercise…</p>}>
               <ParkOnce />
+            </React.Suspense>
+          } />
+          <Route path={sameAsLastTime.path} element={
+            <React.Suspense fallback={<p role='status'>Opening the exercise…</p>}>
+              <SameAsLastTime />
             </React.Suspense>
           } />
           <Route path='/field-notes' element={<FieldNotes />} />

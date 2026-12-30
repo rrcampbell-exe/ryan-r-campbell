@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import ExerciseLinks from '../EarnIt/ExerciseLinks'
-import { parkOnce, fridayByNoon } from '../../constants/earnit'
+import { parkOnce } from '../../constants/earnit'
 import { PageWrapper } from '../../components'
 import { useDocumentTitle, useMetaTags } from '../../hooks'
 import { Alternatives, prompts, Reply, Takeaway } from './Alternatives'
@@ -301,7 +301,7 @@ function Exercise({ order }: { order: Order }) {
           <button onClick={() => restart(true)}>Try the other version</button>
           <button onClick={() => restart(false)}>Start over</button>
         </div>
-        <ExerciseLinks other={fridayByNoon} />
+        <ExerciseLinks />
       </>
     )
     return null
