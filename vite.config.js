@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { resolve } from 'node:path'
+import advanceReaders from './api/advance-readers.js'
 import latestPosts from './api/latest-posts.js'
 
 // https://vitejs.dev/config/
@@ -8,9 +9,10 @@ export default defineConfig({
   plugins: [
     react(),
     {
-      name: 'local-latest-posts',
+      name: 'local-api',
       configureServer(server) {
         server.middlewares.use('/api/latest-posts', latestPosts)
+        server.middlewares.use('/api/advance-readers', advanceReaders)
       },
     },
   ],
