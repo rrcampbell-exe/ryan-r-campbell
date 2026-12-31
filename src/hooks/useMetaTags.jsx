@@ -40,6 +40,10 @@ const useMetaTags = (tags) => {
 
     return () => {
       tags.forEach(({ type, name }) => {
+        if (previousTags[name] === null) {
+          document.querySelector(`meta[${type}="${name}"]`)?.remove()
+          return
+        }
         if (type === 'name') {
           setMetaTag(name, previousTags[name])
         } else if (type === 'property') {
