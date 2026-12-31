@@ -250,141 +250,48 @@ exports[`GeneralLanding > default snapshot 1`] = `
               class="forthcoming__titles"
             >
               <article>
-                <div
-                  class="forthcoming__summary"
-                >
-                  <h3>
-                    <cite
-                      class="book-citation"
-                    >
-                      <a
-                        href="/books/the-cosmically-conscious-corporation"
-                      >
-                        The Cosmically Conscious Corporation
-                      </a>
-                    </cite>
-                  </h3>
-                  <p>
-                    What would change if corporations stopped treating themselves as the center of the universe? Through ten principles and a thought experiment following three fictional businesses, 
-                    <cite
-                      class="book-citation"
+                <h3>
+                  <cite
+                    class="book-citation"
+                  >
+                    <a
+                      href="/books/the-cosmically-conscious-corporation"
                     >
                       The Cosmically Conscious Corporation
-                    </cite>
-                     explores a philosophy of leadership that takes human dignity, interdependence, and the consequences of corporate decisions seriously.
-                  </p>
-                  <a
-                    href="https://www.r-on-everything.com/p/what-happens-after-we-look-up"
+                    </a>
+                  </cite>
+                </h3>
+                <p>
+                  What would change if corporations stopped treating themselves as the center of the universe? Through ten principles and a thought experiment following three fictional businesses, 
+                  <cite
+                    class="book-citation"
                   >
-                    Read the related essay →
-                  </a>
-                </div>
-                <a
-                  class="illustrated-link"
-                  href="/ccc"
-                >
-                  <img
-                    alt=""
-                    decoding="async"
-                    height="587"
-                    loading="lazy"
-                    src="/art/fourth-company.webp"
-                    width="1120"
-                  />
-                  <span
-                    class="illustrated-link__copy"
-                  >
-                    <span
-                      class="section-label"
-                    >
-                      Interactive companion
-                    </span>
-                    <span
-                      class="illustrated-link__title"
-                    >
-                      Welcome to your new job.
-                    </span>
-                    <span>
-                      Your colleagues, customers, and neighbors have already been in touch. How will you respond?
-                    </span>
-                    <span
-                      class="illustrated-link__action"
-                    >
-                      Enter The Fourth Company
-                      <span
-                        aria-hidden="true"
-                      >
-                         →
-                      </span>
-                    </span>
-                  </span>
-                </a>
+                    The Cosmically Conscious Corporation
+                  </cite>
+                   explores a philosophy of leadership that takes human dignity, interdependence, and the consequences of corporate decisions seriously.
+                </p>
               </article>
               <article>
-                <div
-                  class="forthcoming__summary"
-                >
-                  <h3>
-                    <cite
-                      class="book-citation"
-                    >
-                      <a
-                        href="/books/make-ai-earn-its-place"
-                      >
-                        Make AI Earn Its Place
-                      </a>
-                    </cite>
-                  </h3>
-                  <p>
-                    AI can make us faster without making our work better. Drawing on occupational psychology, research, and firsthand experience, 
-                    <cite
-                      class="book-citation"
+                <h3>
+                  <cite
+                    class="book-citation"
+                  >
+                    <a
+                      href="/books/make-ai-earn-its-place"
                     >
                       Make AI Earn Its Place
-                    </cite>
-                     explores how AI influences judgment, creativity, communication, and learning—and how to decide when its use actually improves the work.
-                  </p>
-                </div>
-                <a
-                  class="illustrated-link"
-                  href="/earnit"
-                >
-                  <img
-                    alt=""
-                    decoding="async"
-                    height="600"
-                    loading="lazy"
-                    src="/art/earn-it.webp"
-                    width="1120"
-                  />
-                  <span
-                    class="illustrated-link__copy"
+                    </a>
+                  </cite>
+                </h3>
+                <p>
+                  AI can make us faster without making our work better. Drawing on occupational psychology, research, and firsthand experience, 
+                  <cite
+                    class="book-citation"
                   >
-                    <span
-                      class="section-label"
-                    >
-                      Interactive companion
-                    </span>
-                    <span
-                      class="illustrated-link__title"
-                    >
-                      Put your judgment to work.
-                    </span>
-                    <span>
-                      A customer needs an answer. You have an AI summary, the original meeting notes, and a decision to make.
-                    </span>
-                    <span
-                      class="illustrated-link__action"
-                    >
-                      Try the interactive exercises
-                      <span
-                        aria-hidden="true"
-                      >
-                         →
-                      </span>
-                    </span>
-                  </span>
-                </a>
+                    Make AI Earn Its Place
+                  </cite>
+                   explores how AI influences judgment, creativity, communication, and learning—and how to decide when its use actually improves the work.
+                </p>
               </article>
             </div>
             <div
@@ -1123,141 +1030,48 @@ exports[`GeneralLanding > default snapshot 1`] = `
             class="forthcoming__titles"
           >
             <article>
-              <div
-                class="forthcoming__summary"
-              >
-                <h3>
-                  <cite
-                    class="book-citation"
-                  >
-                    <a
-                      href="/books/the-cosmically-conscious-corporation"
-                    >
-                      The Cosmically Conscious Corporation
-                    </a>
-                  </cite>
-                </h3>
-                <p>
-                  What would change if corporations stopped treating themselves as the center of the universe? Through ten principles and a thought experiment following three fictional businesses, 
-                  <cite
-                    class="book-citation"
+              <h3>
+                <cite
+                  class="book-citation"
+                >
+                  <a
+                    href="/books/the-cosmically-conscious-corporation"
                   >
                     The Cosmically Conscious Corporation
-                  </cite>
-                   explores a philosophy of leadership that takes human dignity, interdependence, and the consequences of corporate decisions seriously.
-                </p>
-                <a
-                  href="https://www.r-on-everything.com/p/what-happens-after-we-look-up"
+                  </a>
+                </cite>
+              </h3>
+              <p>
+                What would change if corporations stopped treating themselves as the center of the universe? Through ten principles and a thought experiment following three fictional businesses, 
+                <cite
+                  class="book-citation"
                 >
-                  Read the related essay →
-                </a>
-              </div>
-              <a
-                class="illustrated-link"
-                href="/ccc"
-              >
-                <img
-                  alt=""
-                  decoding="async"
-                  height="587"
-                  loading="lazy"
-                  src="/art/fourth-company.webp"
-                  width="1120"
-                />
-                <span
-                  class="illustrated-link__copy"
-                >
-                  <span
-                    class="section-label"
-                  >
-                    Interactive companion
-                  </span>
-                  <span
-                    class="illustrated-link__title"
-                  >
-                    Welcome to your new job.
-                  </span>
-                  <span>
-                    Your colleagues, customers, and neighbors have already been in touch. How will you respond?
-                  </span>
-                  <span
-                    class="illustrated-link__action"
-                  >
-                    Enter The Fourth Company
-                    <span
-                      aria-hidden="true"
-                    >
-                       →
-                    </span>
-                  </span>
-                </span>
-              </a>
+                  The Cosmically Conscious Corporation
+                </cite>
+                 explores a philosophy of leadership that takes human dignity, interdependence, and the consequences of corporate decisions seriously.
+              </p>
             </article>
             <article>
-              <div
-                class="forthcoming__summary"
-              >
-                <h3>
-                  <cite
-                    class="book-citation"
-                  >
-                    <a
-                      href="/books/make-ai-earn-its-place"
-                    >
-                      Make AI Earn Its Place
-                    </a>
-                  </cite>
-                </h3>
-                <p>
-                  AI can make us faster without making our work better. Drawing on occupational psychology, research, and firsthand experience, 
-                  <cite
-                    class="book-citation"
+              <h3>
+                <cite
+                  class="book-citation"
+                >
+                  <a
+                    href="/books/make-ai-earn-its-place"
                   >
                     Make AI Earn Its Place
-                  </cite>
-                   explores how AI influences judgment, creativity, communication, and learning—and how to decide when its use actually improves the work.
-                </p>
-              </div>
-              <a
-                class="illustrated-link"
-                href="/earnit"
-              >
-                <img
-                  alt=""
-                  decoding="async"
-                  height="600"
-                  loading="lazy"
-                  src="/art/earn-it.webp"
-                  width="1120"
-                />
-                <span
-                  class="illustrated-link__copy"
+                  </a>
+                </cite>
+              </h3>
+              <p>
+                AI can make us faster without making our work better. Drawing on occupational psychology, research, and firsthand experience, 
+                <cite
+                  class="book-citation"
                 >
-                  <span
-                    class="section-label"
-                  >
-                    Interactive companion
-                  </span>
-                  <span
-                    class="illustrated-link__title"
-                  >
-                    Put your judgment to work.
-                  </span>
-                  <span>
-                    A customer needs an answer. You have an AI summary, the original meeting notes, and a decision to make.
-                  </span>
-                  <span
-                    class="illustrated-link__action"
-                  >
-                    Try the interactive exercises
-                    <span
-                      aria-hidden="true"
-                    >
-                       →
-                    </span>
-                  </span>
-                </span>
-              </a>
+                  Make AI Earn Its Place
+                </cite>
+                 explores how AI influences judgment, creativity, communication, and learning—and how to decide when its use actually improves the work.
+              </p>
             </article>
           </div>
           <div

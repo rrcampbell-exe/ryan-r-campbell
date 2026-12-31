@@ -57,13 +57,13 @@ const ForthcomingBookLanding = ({ book }) => {
             </dl>
           </aside>
         </header>
-        {book.companion && <IllustratedLink label='Interactive companion' {...book.companion} />}
         <section className='forthcoming-book__section' aria-labelledby='about-book'>
           <h2 id='about-book'>About the book</h2>
           <div className='forthcoming-book__prose'>
             {paragraphs.map(paragraph => <p key={paragraph}><BookText>{paragraph}</BookText></p>)}
           </div>
         </section>
+        {book.companion && <IllustratedLink label='Interactive companion' {...book.companion} />}
         <section className='forthcoming-book__section forthcoming-book__author' aria-labelledby='about-author'>
           <h2 id='about-author'>About the author</h2>
           <div className='forthcoming-book__author-content'>
