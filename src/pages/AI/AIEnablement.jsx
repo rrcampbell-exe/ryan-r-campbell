@@ -1,3 +1,5 @@
+import IllustratedLink from '../../components/IllustratedLink/IllustratedLink'
+import { reviewEssay } from '../../constants/editorial'
 import { Link } from 'react-router-dom'
 import { PageWrapper, SubNav } from '../../components'
 import { useDocumentTitle } from '../../hooks'
@@ -71,6 +73,7 @@ const AIEnablement = () => {
           </div>
 
           <aside className='ai-hero__panel'>
+            <img className='ai-hero__compass' src='/art/compass.webp' alt='' width='1120' height='591' />
             <p className='ai-panel__eyebrow'>What I optimize for</p>
             <ul className='ai-panel__list'>
               <li>Definable problems over vague ambition</li>
@@ -141,6 +144,7 @@ const AIEnablement = () => {
               ))}
             </ol>
           </div>
+          <IllustratedLink {...reviewEssay} />
         </section>
 
         <section id='where-i-come-from' className='ai-section ai-section--quote'>

@@ -1,8 +1,38 @@
+import { essayArtwork } from '../../constants/editorial'
 import { BookText } from '../Books/BookTitle'
 import { PUBLICATION } from '../../constants/site'
 import { useEffect, useState } from 'react'
 import PropTypes from 'prop-types'
 import { formatDate } from '../../utils'
+
+const EssayArt = ({ slug, image }) => {
+  const art = essayArtwork.get(slug)
+  const [failed, setFailed] = useState(false)
+  const selected = !failed && art
+  const src = selected ? selected.image : image
+  if (!src) return null
+
+  return (
+    <img
+      className={selected?.square ? 'essay-art essay-art--square' : 'essay-art'}
+      src={src}
+      alt=''
+      width='1600'
+      height={selected?.square ? '1600' : '840'}
+      loading='lazy'
+      decoding='async'
+      onError={event => {
+        if (selected && image && image !== src) setFailed(true)
+        else event.currentTarget.hidden = true
+      }}
+    />
+  )
+}
+
+EssayArt.propTypes = {
+  slug: PropTypes.string,
+  image: PropTypes.string,
+}
 
 const BlogTeaser = ({
   postsQtyToDisplay,
@@ -68,18 +98,7 @@ const BlogTeaser = ({
       {teaserPosts.map((post) => (
         <div key={post.id}>
           <div className='content-post grow-on-hover'>
-            {isGeneralLandingPage && post.image && (
-              <img
-                className='essay-art'
-                src={post.image}
-                alt=''
-                width='1600'
-                height='840'
-                loading='lazy'
-                decoding='async'
-                onError={event => { event.currentTarget.hidden = true }}
-              />
-            )}
+            {isGeneralLandingPage && <EssayArt slug={post.slug} image={post.image} />}
             <h3><BookText>{post.title.rendered}</BookText></h3>
             {!isGeneralLandingPage && <span>Posted on {formatDate(post.date)}</span>}
             <p><BookText>{post.excerpt.rendered}</BookText></p>

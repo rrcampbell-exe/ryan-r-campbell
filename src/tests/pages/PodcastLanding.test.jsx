@@ -68,6 +68,23 @@ describe('PodcastLanding', () => {
     expect(screen.getByRole('link', { name: 'Visit R: On Everything' })).toHaveAttribute('href', 'https://www.r-on-everything.com/')
     expect(screen.queryByTitle('A playlist of the 100 most-recent Writescast Network episodes')).not.toBeInTheDocument()
   })
+  test('keeps illustrated listening picks on the flagship tab and usable without their images', () => {
+    render(<ContextAndRouterProvider><PodcastLanding /></ContextAndRouterProvider>)
+    const picks = screen.getByRole('region', { name: 'Start with an episode' })
+    const links = picks.querySelectorAll('a')
+    expect(links).toHaveLength(3)
+    for (const link of links) {
+      expect(link.href).toMatch(/^https:\/\/pnc\.st\/s\/r-on-everything\/[a-f0-9]{8}\//)
+      const art = link.querySelector('img')
+      expect(art.src).toMatch(/Episode-Art\.jpg$/)
+      fireEvent.error(art)
+      expect(art).not.toBeVisible()
+      expect(link).toHaveAccessibleName()
+    }
+    fireEvent.click(screen.getByRole('tab', { name: 'The Writescast Network' }))
+    expect(picks).not.toBeInTheDocument()
+  })
+
   test('should show the Writescast Network archive when selected', () => {
     render(
       <ContextAndRouterProvider>

@@ -22,6 +22,21 @@
   .earnit-links .section-label::before { display: none; }
 }
 .earnit .friday-invitation h1 { font-size: clamp(2.75rem, 7vw, 4.15rem); }
+.earnit-illustration {
+  float: right;
+  width: 43%;
+  height: auto;
+  margin: var(--space-2) 0 var(--space-4) var(--space-6);
+  border-radius: var(--radius-sm);
+}
+@media (max-width: 36rem) {
+  .earnit-illustration {
+    float: none;
+    display: block;
+    width: 100%;
+    margin: 0 0 var(--space-6);
+  }
+}
 .earnit-exercises {
   list-style: none;
   padding: 0;

@@ -135,6 +135,27 @@ describe('Essay artwork', () => {
       .toEqual(feedPosts.map(post => post.link))
   })
 
+  test('pairs an illustration with its essay and falls back to the original feed image', async () => {
+    const image = 'https://substackcdn.com/essay.jpg'
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => [
+        { ...feedPosts[0], slug: 'how-do-you-turn-someone-you-know', image },
+        { ...feedPosts[1], slug: 'when-humans-enter-the-process-later' },
+      ],
+    }))
+    const { container } = renderTeaser()
+    await screen.findByRole('heading', { name: 'Latest essay' })
+    const [first, second] = container.querySelectorAll('img')
+    expect(first.src).toContain('Friendship_Episode-Art.jpg')
+    expect(second).toHaveAttribute('src', '/art/human-review.webp')
+    fireEvent.error(first)
+    expect(first).toHaveAttribute('src', image)
+    expect(first).toBeVisible()
+    fireEvent.error(first)
+    expect(first).not.toBeVisible()
+  })
+
   test('keeps the archive available when no essays qualify', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => [] }))
     renderTeaser()

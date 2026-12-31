@@ -1,3 +1,4 @@
+import { featuredEpisodes } from '../../constants/editorial'
 import { PODCAST_PLAYER, PUBLICATION, WRITESCAST_PLAYER } from '../../constants/site'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useState } from 'react'
@@ -51,6 +52,20 @@ const PodcastLanding = () => {
                 <a className='btn-secondary' href={PUBLICATION} target='_blank' rel='noopener noreferrer'>Visit R: On Everything</a>
               </div>
             </div>
+            <section className='Podcast__picks' aria-labelledby='podcast-picks'>
+              <h2 id='podcast-picks'>Start with an episode</h2>
+              <ul>
+                {featuredEpisodes.map(({ title, image, href }) => (
+                  <li key={href}>
+                    <a href={href}>
+                      <img src={image} width='1400' height='1400' alt='' loading='lazy' decoding='async'
+                        onError={event => { event.currentTarget.hidden = true }} />
+                      <span>{title}<span aria-hidden='true'>&nbsp;→</span></span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
             <div className='Podcast__platform-container'>
               <iframe title="R: On Everything podcast player" src={PODCAST_PLAYER} seamless height={400} style={{ border: '1px solid var(--glass-border-active)', borderRadius: '4px', padding: '8px' }} className="pinecast-embed pinecast-player" frameBorder="0" width="100%"></iframe>
               <iframe title='Subscribe to R: On Everything' src='https://pnc.st/s/r-on-everything/embed' seamless scrolling='no' height={40} className='pinecast-embed' frameBorder='0' width='100%'></iframe>

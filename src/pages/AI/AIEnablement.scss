@@ -59,6 +59,13 @@
     }
   }
 
+  .ai-hero__compass {
+    display: block;
+    width: calc(100% + 2 * var(--space-8));
+    height: auto;
+    margin: calc(-1 * var(--space-8)) calc(-1 * var(--space-8)) var(--space-6);
+  }
+
   .ai-panel__eyebrow {
     position: relative;
     z-index: 1;

@@ -75,3 +75,44 @@
     }
   }
 }
+.Podcast__picks {
+  width: 100%;
+  margin: var(--space-8) 0 var(--space-12);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--glass-border);
+
+  h2 { margin-bottom: var(--space-6); }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    letter-spacing: normal;
+    color: var(--cream);
+    margin-top: 0;
+  }
+
+  img:not([hidden]) {
+    width: clamp(5rem, 9vw, 8rem);
+    height: auto;
+    border-radius: var(--radius-sm);
+  }
+
+  a > span { font: 600 clamp(1.2rem, 1.65vw, 1.45rem)/1.15 var(--font-display); }
+  span[aria-hidden] { color: var(--copper-light); font: 500 1.1rem var(--font-body); }
+  a:hover { color: var(--copper-light); }
+  a:focus-visible { outline: 2px solid var(--copper-light); outline-offset: 5px; }
+
+  @media (max-width: 58rem) {
+    ul { grid-template-columns: 1fr; gap: var(--space-4); }
+    img:not([hidden]) { width: 5rem; }
+  }
+}

@@ -32,6 +32,7 @@ function Collection({ search }: { search: string }) {
             </Link>
           </div>
           <h1>Put your judgment to work.</h1>
+          <img className='earnit-illustration' src='/art/earn-it.webp' width='1120' height='600' alt='' />
           <p>I could spend plenty of time telling you how using AI might influence the decisions you make at work.</p>
           <p>In fact, I wrote a book about it.</p>
           <p>Here, though, I’d like to give you a chance to make a few of those decisions yourself.</p>

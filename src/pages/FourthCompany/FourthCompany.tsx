@@ -58,6 +58,7 @@ const Welcome = () => (
     <div className='fc-heading'><span>New employee orientation</span><span>Day one</span></div>
     <div className='fc-letter'>
       <h2>Welcome to The Fourth Company.</h2>
+      <img className='fc-orientation-art' src='/art/fourth-company.webp' width='1120' height='587' alt='' />
       <p>I took the liberty of making most of the decisions for the three companies in my book.</p>
       <p>Here, you’re on your own.</p>
       <p>Well, not entirely. You’ll have colleagues, customers, suppliers, and neighbors, all of whom have lives of their own and opinions about what you ought to do with yours.</p>

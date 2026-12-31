@@ -12,6 +12,10 @@ describe('AIEnablement', () => {
     )
 
     expect(screen.getByRole('heading', { name: /thoughtful ai enablement begins by looking inward/i })).toBeInTheDocument()
+    expect(document.querySelector('.ai-hero img')).toHaveAttribute('src', '/art/compass.webp')
+    const essay = screen.getByRole('link', { name: /When Humans Enter the Process Later/ })
+    expect(essay).toHaveAttribute('href', 'https://www.r-on-everything.com/p/when-humans-enter-the-process-later')
+    expect(essay.querySelector('img')).toHaveAttribute('src', '/art/human-review.webp')
     expect(screen.getByRole('heading', { name: /how organizations position themselves to benefit from ai/i })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: /what good enablement looks like day to day/i })).toBeInTheDocument()
   })

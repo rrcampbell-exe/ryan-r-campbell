@@ -275,6 +275,46 @@ exports[`GeneralLanding > default snapshot 1`] = `
                 >
                   Read the related essay →
                 </a>
+                <a
+                  class="illustrated-link"
+                  href="/ccc"
+                >
+                  <img
+                    alt=""
+                    decoding="async"
+                    height="587"
+                    loading="lazy"
+                    src="/art/fourth-company.webp"
+                    width="1120"
+                  />
+                  <span
+                    class="illustrated-link__copy"
+                  >
+                    <span
+                      class="section-label"
+                    >
+                      Interactive companion
+                    </span>
+                    <span
+                      class="illustrated-link__title"
+                    >
+                      Welcome to your new job.
+                    </span>
+                    <span>
+                      Your colleagues, customers, and neighbors have already been in touch. How will you respond?
+                    </span>
+                    <span
+                      class="illustrated-link__action"
+                    >
+                      Enter The Fourth Company
+                      <span
+                        aria-hidden="true"
+                      >
+                         →
+                      </span>
+                    </span>
+                  </span>
+                </a>
               </article>
               <article>
                 <h3>
@@ -297,6 +337,46 @@ exports[`GeneralLanding > default snapshot 1`] = `
                   </cite>
                    explores how AI influences judgment, creativity, communication, and learning—and how to decide when its use actually improves the work.
                 </p>
+                <a
+                  class="illustrated-link"
+                  href="/earnit"
+                >
+                  <img
+                    alt=""
+                    decoding="async"
+                    height="600"
+                    loading="lazy"
+                    src="/art/earn-it.webp"
+                    width="1120"
+                  />
+                  <span
+                    class="illustrated-link__copy"
+                  >
+                    <span
+                      class="section-label"
+                    >
+                      Interactive companion
+                    </span>
+                    <span
+                      class="illustrated-link__title"
+                    >
+                      Put your judgment to work.
+                    </span>
+                    <span>
+                      A customer needs an answer. You have an AI summary, the original meeting notes, and a decision to make.
+                    </span>
+                    <span
+                      class="illustrated-link__action"
+                    >
+                      Try the interactive exercises
+                      <span
+                        aria-hidden="true"
+                      >
+                         →
+                      </span>
+                    </span>
+                  </span>
+                </a>
               </article>
             </div>
             <div
@@ -1060,6 +1140,46 @@ exports[`GeneralLanding > default snapshot 1`] = `
               >
                 Read the related essay →
               </a>
+              <a
+                class="illustrated-link"
+                href="/ccc"
+              >
+                <img
+                  alt=""
+                  decoding="async"
+                  height="587"
+                  loading="lazy"
+                  src="/art/fourth-company.webp"
+                  width="1120"
+                />
+                <span
+                  class="illustrated-link__copy"
+                >
+                  <span
+                    class="section-label"
+                  >
+                    Interactive companion
+                  </span>
+                  <span
+                    class="illustrated-link__title"
+                  >
+                    Welcome to your new job.
+                  </span>
+                  <span>
+                    Your colleagues, customers, and neighbors have already been in touch. How will you respond?
+                  </span>
+                  <span
+                    class="illustrated-link__action"
+                  >
+                    Enter The Fourth Company
+                    <span
+                      aria-hidden="true"
+                    >
+                       →
+                    </span>
+                  </span>
+                </span>
+              </a>
             </article>
             <article>
               <h3>
@@ -1082,6 +1202,46 @@ exports[`GeneralLanding > default snapshot 1`] = `
                 </cite>
                  explores how AI influences judgment, creativity, communication, and learning—and how to decide when its use actually improves the work.
               </p>
+              <a
+                class="illustrated-link"
+                href="/earnit"
+              >
+                <img
+                  alt=""
+                  decoding="async"
+                  height="600"
+                  loading="lazy"
+                  src="/art/earn-it.webp"
+                  width="1120"
+                />
+                <span
+                  class="illustrated-link__copy"
+                >
+                  <span
+                    class="section-label"
+                  >
+                    Interactive companion
+                  </span>
+                  <span
+                    class="illustrated-link__title"
+                  >
+                    Put your judgment to work.
+                  </span>
+                  <span>
+                    A customer needs an answer. You have an AI summary, the original meeting notes, and a decision to make.
+                  </span>
+                  <span
+                    class="illustrated-link__action"
+                  >
+                    Try the interactive exercises
+                    <span
+                      aria-hidden="true"
+                    >
+                       →
+                    </span>
+                  </span>
+                </span>
+              </a>
             </article>
           </div>
           <div

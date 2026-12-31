@@ -130,7 +130,8 @@
   margin-top: var(--space-12);
 }
 
-.forthcoming-book__hero + .forthcoming-book__section { margin-top: 0; }
+.forthcoming-book__hero + .forthcoming-book__section,
+.forthcoming-book > .illustrated-link + .forthcoming-book__section { margin-top: 0; }
 
 .forthcoming-book__section h2 { margin-bottom: var(--space-6); }
 

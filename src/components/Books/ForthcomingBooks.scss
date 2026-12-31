@@ -21,7 +21,7 @@
     &:hover { color: var(--copper-light); }
     &:focus-visible { outline: 2px solid var(--copper-light); outline-offset: 4px; }
   }
-  img { width: min(40%, 10rem); margin-bottom: var(--space-4); }
+  article > img { width: min(40%, 10rem); margin-bottom: var(--space-4); }
 
   &__titles {
     margin: var(--space-8) 0;
@@ -30,11 +30,18 @@
     gap: var(--space-12);
 
     article {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 0;
       border-top: 1px solid var(--copper);
       padding-top: var(--space-6);
       overflow-wrap: anywhere;
     }
 
+    .illustrated-link { margin-top: auto; padding-top: var(--space-6); }
+    article > p:last-of-type { margin-bottom: 0; }
+    article > p + a:not(.illustrated-link) { margin-top: var(--space-4); }
     p { max-width: 55ch; line-height: 1.75; }
 
     @media (max-width: 760px) {
@@ -64,13 +71,6 @@
 .Books-landing .forthcoming {
   margin-top: var(--space-8);
 
-  article {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  article > a:not(.btn-secondary) { margin-bottom: var(--space-4); }
-  article .btn-secondary { margin-top: auto; }
+  article .btn-secondary { margin-top: var(--space-6); }
   .btn-secondary:focus-visible { outline: 2px solid var(--copper-light); outline-offset: 4px; }
 }
