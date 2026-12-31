@@ -21,13 +21,18 @@
     &:hover { color: var(--copper-light); }
     &:focus-visible { outline: 2px solid var(--copper-light); outline-offset: 4px; }
   }
-  article > img { width: min(40%, 10rem); margin-bottom: var(--space-4); }
+  &__summary {
+    img { width: min(40%, 10rem); margin-bottom: var(--space-4); }
+    p { max-width: 55ch; line-height: 1.75; }
+    p:last-of-type { margin-bottom: 0; }
+    > a { display: inline-block; margin-top: var(--space-4); }
+  }
 
   &__titles {
     margin: var(--space-8) 0;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-12);
+    column-gap: var(--space-12);
 
     article {
       display: flex;
@@ -39,10 +44,28 @@
       overflow-wrap: anywhere;
     }
 
-    .illustrated-link { margin-top: auto; padding-top: var(--space-6); }
-    article > p:last-of-type { margin-bottom: 0; }
-    article > p + a:not(.illustrated-link) { margin-top: var(--space-4); }
-    p { max-width: 55ch; line-height: 1.75; }
+    .illustrated-link { margin-top: var(--space-6); }
+
+    @media (min-width: 761px) {
+      @supports (grid-template-rows: subgrid) {
+        // Share the summary, companion, and Goodreads rows across both books.
+        article {
+          display: grid;
+          grid-row: span 3;
+          grid-template-rows: subgrid;
+          grid-template-columns: minmax(0, 1fr);
+          justify-items: start;
+        }
+        .illustrated-link {
+          align-self: stretch;
+          grid-template-rows: auto 1fr;
+        }
+        .illustrated-link__copy {
+          align-self: stretch;
+          grid-template-rows: auto auto 1fr auto;
+        }
+      }
+    }
 
     @media (max-width: 760px) {
       grid-template-columns: 1fr;

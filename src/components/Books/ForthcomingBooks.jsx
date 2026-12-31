@@ -16,13 +16,15 @@ const ForthcomingBooks = ({ showGoodreads = false }) => {
       <div className='forthcoming__titles'>
         {forthcomingBooks.map(({ title, status, description, cover, companion, relatedReading, href, goodreadsUrl }) => (
           <article key={title}>
-            {cover && <img src={cover} alt='' loading='lazy' />}
-            {!sharedStatus && <p className='section-label'>{status}</p>}
-            <h3><BookTitle>{href?.startsWith('/') && !href.startsWith('//')
-              ? <Link to={href}>{title}</Link>
-              : href ? <a href={href}>{title}</a> : title}</BookTitle></h3>
-            <p><BookText>{description}</BookText></p>
-            {relatedReading && <a href={relatedReading}>Read the related essay →</a>}
+            <div className='forthcoming__summary'>
+              {cover && <img src={cover} alt='' loading='lazy' />}
+              {!sharedStatus && <p className='section-label'>{status}</p>}
+              <h3><BookTitle>{href?.startsWith('/') && !href.startsWith('//')
+                ? <Link to={href}>{title}</Link>
+                : href ? <a href={href}>{title}</a> : title}</BookTitle></h3>
+              <p><BookText>{description}</BookText></p>
+              {relatedReading && <a href={relatedReading}>Read the related essay →</a>}
+            </div>
             {companion && <IllustratedLink label='Interactive companion' {...companion} />}
             {showGoodreads && goodreadsUrl && (
               <a className='btn-secondary' href={goodreadsUrl} aria-label={`Add to Goodreads — ${title}`}>Add to Goodreads</a>

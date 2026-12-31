@@ -18,7 +18,7 @@ test.each([GeneralLanding, BooksLanding])('shows forthcoming titles on %s', (Pag
   expect(firstLink.closest('article')).toHaveTextContent('Through ten principles')
   expect(secondLink.closest('article')).toHaveTextContent('AI can make us faster without making our work better.')
   expect(within(section).getByRole('link', { name: 'Become an advance reader' })).toHaveAttribute('href', '/advance-readers')
-  expect(section.querySelector('button, article > img')).toBeNull()
+  expect(section.querySelector('button, .forthcoming__summary img')).toBeNull()
   const company = within(firstLink.closest('article')).getByRole('link', { name: /Enter The Fourth Company/ })
   const exercises = within(secondLink.closest('article')).getByRole('link', { name: /Try the interactive exercises/ })
   expect(company).toHaveAttribute('href', '/ccc')
