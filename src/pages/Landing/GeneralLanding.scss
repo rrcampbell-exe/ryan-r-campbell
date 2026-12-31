@@ -92,6 +92,8 @@
       object-fit: cover;
       margin-inline: calc(-1 * var(--space-6));
       background: var(--navy);
+
+      &.essay-art--square { aspect-ratio: 1; }
     }
 
     h3 { margin: var(--space-6) 0 var(--space-4); color: var(--cream); line-height: 1.15; }

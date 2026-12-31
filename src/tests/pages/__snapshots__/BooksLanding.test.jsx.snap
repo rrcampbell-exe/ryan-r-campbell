@@ -350,11 +350,6 @@ exports[`BooksLanding > default snapshot 1`] = `
                    explores a philosophy of leadership that takes human dignity, interdependence, and the consequences of corporate decisions seriously.
                 </p>
                 <a
-                  href="https://www.r-on-everything.com/p/what-happens-after-we-look-up"
-                >
-                  Read the related essay →
-                </a>
-                <a
                   aria-label="Add to Goodreads — The Cosmically Conscious Corporation"
                   class="btn-secondary"
                   href="https://www.goodreads.com/book/show/271109265-the-cosmically-conscious-corporation"
@@ -2259,11 +2254,6 @@ exports[`BooksLanding > default snapshot 1`] = `
                 </cite>
                  explores a philosophy of leadership that takes human dignity, interdependence, and the consequences of corporate decisions seriously.
               </p>
-              <a
-                href="https://www.r-on-everything.com/p/what-happens-after-we-look-up"
-              >
-                Read the related essay →
-              </a>
               <a
                 aria-label="Add to Goodreads — The Cosmically Conscious Corporation"
                 class="btn-secondary"

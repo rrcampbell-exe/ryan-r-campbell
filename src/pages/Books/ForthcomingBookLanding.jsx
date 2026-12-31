@@ -1,3 +1,4 @@
+import IllustratedLink from '../../components/IllustratedLink/IllustratedLink'
 import { BookText, BookTitle } from '../../components/Books/BookTitle'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
@@ -53,12 +54,6 @@ const ForthcomingBookLanding = ({ book }) => {
               <div><dt>Status</dt><dd>{book.status}</dd></div>
               <div><dt>Genre</dt><dd>{book.genre}</dd></div>
               <div><dt>Planned formats</dt><dd>{book.formats}</dd></div>
-              {book.companion && (
-                <div>
-                  <dt>Interactive companion</dt>
-                  <dd><Link className='forthcoming-book__text-link' to={book.companion.href}>{book.companion.title} →</Link></dd>
-                </div>
-              )}
             </dl>
           </aside>
         </header>
@@ -68,6 +63,7 @@ const ForthcomingBookLanding = ({ book }) => {
             {paragraphs.map(paragraph => <p key={paragraph}><BookText>{paragraph}</BookText></p>)}
           </div>
         </section>
+        {book.companion && <IllustratedLink label='Interactive companion' {...book.companion} />}
         <section className='forthcoming-book__section forthcoming-book__author' aria-labelledby='about-author'>
           <h2 id='about-author'>About the author</h2>
           <div className='forthcoming-book__author-content'>
@@ -108,7 +104,11 @@ ForthcomingBookLanding.propTypes = {
     goodreadsUrl: PropTypes.string,
     companion: PropTypes.shape({
       title: PropTypes.string.isRequired,
+      description: PropTypes.string.isRequired,
       href: PropTypes.string.isRequired,
+      action: PropTypes.string.isRequired,
+      image: PropTypes.string.isRequired,
+      imageHeight: PropTypes.number.isRequired,
     }),
     relatedReading: PropTypes.string,
   }).isRequired,

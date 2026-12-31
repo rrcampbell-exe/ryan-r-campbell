@@ -108,6 +108,12 @@
 
 .fc-paper p { font: 400 1.05rem/1.5 var(--font-body); margin-bottom: var(--space-4); }
 .fc-paper p:last-child { margin-bottom: 0; }
+.fc-orientation-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: var(--space-6);
+}
 .fc-letter p { font: 400 clamp(1.05rem, 1.55vw, 1.2rem)/1.52 Georgia, serif; }
 .fc-letter p:last-child { font-size: 1rem; }
 .fc-paper .fc-question { font-weight: 600; }

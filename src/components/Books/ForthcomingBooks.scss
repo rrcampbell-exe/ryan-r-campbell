@@ -30,12 +30,14 @@
     gap: var(--space-12);
 
     article {
+      min-width: 0;
       border-top: 1px solid var(--copper);
       padding-top: var(--space-6);
       overflow-wrap: anywhere;
     }
 
     p { max-width: 55ch; line-height: 1.75; }
+    p:last-child { margin-bottom: 0; }
 
     @media (max-width: 760px) {
       grid-template-columns: 1fr;
@@ -70,7 +72,7 @@
     align-items: flex-start;
   }
 
-  article > a:not(.btn-secondary) { margin-bottom: var(--space-4); }
+  article p:last-of-type { margin-bottom: var(--space-6); }
   article .btn-secondary { margin-top: auto; }
   .btn-secondary:focus-visible { outline: 2px solid var(--copper-light); outline-offset: 4px; }
 }

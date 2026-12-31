@@ -266,6 +266,84 @@ exports[`PodcastLanding > default snapshot 1`] = `
                 </a>
               </div>
             </div>
+            <section
+              aria-labelledby="podcast-picks"
+              class="Podcast__picks"
+            >
+              <h2
+                id="podcast-picks"
+              >
+                Start with an episode
+              </h2>
+              <ul>
+                <li>
+                  <a
+                    href="https://pnc.st/s/r-on-everything/8f13ee8d/why-people-resist-change-and-what-leaders-keep-getting-wrong"
+                  >
+                    <img
+                      alt=""
+                      decoding="async"
+                      height="1400"
+                      loading="lazy"
+                      src="https://storage.pinecast.net/podcasts/cc6f9b4c-c9af-457c-88a0-78a1e07b2fbc/covers/80640ac0-b57f-4b3e-9d7a-756ce90ad730/2026-09-17_ROE-003_Why-People-Resist-Change_Episode-Art.jpg"
+                      width="1400"
+                    />
+                    <span>
+                      Why People Resist Change—and What Leaders Keep Getting Wrong
+                      <span
+                        aria-hidden="true"
+                      >
+                         →
+                      </span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://pnc.st/s/r-on-everything/b2ba8eef/a-centaur-makes-this-podcast"
+                  >
+                    <img
+                      alt=""
+                      decoding="async"
+                      height="1400"
+                      loading="lazy"
+                      src="https://storage.pinecast.net/podcasts/cc6f9b4c-c9af-457c-88a0-78a1e07b2fbc/covers/82ed015f-dc30-4b2e-9f47-919a99df95ef/2026-10-01_ROE-004_A-Centaur-Makes-This-Podcast_Episode-Art.jpg"
+                      width="1400"
+                    />
+                    <span>
+                      A Centaur Makes This Podcast
+                      <span
+                        aria-hidden="true"
+                      >
+                         →
+                      </span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://pnc.st/s/r-on-everything/ccd6e64d/how-do-you-turn-someone-you-know-into-a-friend-"
+                  >
+                    <img
+                      alt=""
+                      decoding="async"
+                      height="1400"
+                      loading="lazy"
+                      src="https://storage.pinecast.net/podcasts/cc6f9b4c-c9af-457c-88a0-78a1e07b2fbc/covers/81702cd5-b991-4e99-8b75-3d90e429d063/2026-12-24_ROE-010_Friendship_Episode-Art.jpg"
+                      width="1400"
+                    />
+                    <span>
+                      How Do You Turn Someone You Know Into a Friend?
+                      <span
+                        aria-hidden="true"
+                      >
+                         →
+                      </span>
+                    </span>
+                  </a>
+                </li>
+              </ul>
+            </section>
             <div
               class="Podcast__platform-container"
             >
@@ -715,6 +793,84 @@ exports[`PodcastLanding > default snapshot 1`] = `
               </a>
             </div>
           </div>
+          <section
+            aria-labelledby="podcast-picks"
+            class="Podcast__picks"
+          >
+            <h2
+              id="podcast-picks"
+            >
+              Start with an episode
+            </h2>
+            <ul>
+              <li>
+                <a
+                  href="https://pnc.st/s/r-on-everything/8f13ee8d/why-people-resist-change-and-what-leaders-keep-getting-wrong"
+                >
+                  <img
+                    alt=""
+                    decoding="async"
+                    height="1400"
+                    loading="lazy"
+                    src="https://storage.pinecast.net/podcasts/cc6f9b4c-c9af-457c-88a0-78a1e07b2fbc/covers/80640ac0-b57f-4b3e-9d7a-756ce90ad730/2026-09-17_ROE-003_Why-People-Resist-Change_Episode-Art.jpg"
+                    width="1400"
+                  />
+                  <span>
+                    Why People Resist Change—and What Leaders Keep Getting Wrong
+                    <span
+                      aria-hidden="true"
+                    >
+                       →
+                    </span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://pnc.st/s/r-on-everything/b2ba8eef/a-centaur-makes-this-podcast"
+                >
+                  <img
+                    alt=""
+                    decoding="async"
+                    height="1400"
+                    loading="lazy"
+                    src="https://storage.pinecast.net/podcasts/cc6f9b4c-c9af-457c-88a0-78a1e07b2fbc/covers/82ed015f-dc30-4b2e-9f47-919a99df95ef/2026-10-01_ROE-004_A-Centaur-Makes-This-Podcast_Episode-Art.jpg"
+                    width="1400"
+                  />
+                  <span>
+                    A Centaur Makes This Podcast
+                    <span
+                      aria-hidden="true"
+                    >
+                       →
+                    </span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://pnc.st/s/r-on-everything/ccd6e64d/how-do-you-turn-someone-you-know-into-a-friend-"
+                >
+                  <img
+                    alt=""
+                    decoding="async"
+                    height="1400"
+                    loading="lazy"
+                    src="https://storage.pinecast.net/podcasts/cc6f9b4c-c9af-457c-88a0-78a1e07b2fbc/covers/81702cd5-b991-4e99-8b75-3d90e429d063/2026-12-24_ROE-010_Friendship_Episode-Art.jpg"
+                    width="1400"
+                  />
+                  <span>
+                    How Do You Turn Someone You Know Into a Friend?
+                    <span
+                      aria-hidden="true"
+                    >
+                       →
+                    </span>
+                  </span>
+                </a>
+              </li>
+            </ul>
+          </section>
           <div
             class="Podcast__platform-container"
           >

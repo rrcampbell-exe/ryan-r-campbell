@@ -124,6 +124,7 @@
   box-shadow: var(--shadow-md);
 }
 
+.forthcoming-book > .illustrated-link,
 .forthcoming-book__section {
   border-top: 1px solid var(--glass-border);
   padding-top: var(--space-12);
@@ -169,6 +170,7 @@
     padding: var(--space-8) 0 var(--space-12);
   }
   .forthcoming-book__details { margin-top: 0; }
+  .forthcoming-book > .illustrated-link,
   .forthcoming-book__section { margin-top: var(--space-8); padding-top: var(--space-8); }
 }
 
